@@ -1,10 +1,200 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Frankie's Projects</title>
+  <meta name="description" content="Games, music, worldbuilding and teaching projects by Frankie.">
+  <style>
+    /* Light mode colors. Each section has one color, used on its stripe, label and button. */
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1d2330;
+      --muted: #5c6475;
+      --border: #dde1e8;
+
+      --automation: #0f7b8a;
+      --education: #2f7d32;
+      --games: #c2410c;
+      --music: #9d2fa8;
+      --worldbuilding: #1d5fbf;
+      --ants: #b3261e;
+    }
+
+    /* Dark mode: same six colors, brightened so they read on a dark background. */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #12151b;
+        --card: #1b1f27;
+        --text: #e8ebf1;
+        --muted: #9aa3b5;
+        --border: #2c323d;
+
+        --automation: #3cc3d4;
+        --education: #6cc870;
+        --games: #ff8a4c;
+        --music: #db7be6;
+        --worldbuilding: #6fa8ff;
+        --ants: #ff6f66;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+
+    header h1 {
+      margin: 0 0 4px;
+      font-size: 2.2rem;
+    }
+
+    header p {
+      margin: 0 0 32px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    /* A card. --c is set per card to that section's color. */
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 6px solid var(--c);
+      border-radius: 10px;
+      padding: 18px 20px 20px;
+      color: inherit;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    a.card:hover, a.card:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+      outline: none;
+    }
+
+    .label {
+      color: var(--c);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .card h2 {
+      margin: 4px 0 8px;
+      font-size: 1.35rem;
+    }
+
+    .card p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      flex-grow: 1;
+    }
+
+    .button {
+      align-self: flex-start;
+      background: var(--c);
+      color: var(--card);
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+
+    /* Greyed out: not built yet. Keeps its color, just faded, and isn't a link. */
+    .soon {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    .soon .button {
+      background: transparent;
+      color: var(--c);
+      border: 1px solid var(--c);
+    }
+
+    footer {
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer a { color: inherit; }
+  </style>
 </head>
 <body>
-  <h1>Frankie's Projects</h1>
-  <p><a href="/nuitai/">Nuitai</a></p>
+  <main>
+    <header>
+      <h1>Frankie's Projects</h1>
+      <p>IT teacher, hobby programmer, lifelong learner.</p>
+    </header>
+
+    <div class="grid">
+      <div class="card soon" style="--c: var(--automation)">
+        <span class="label">Automation</span>
+        <h2>Automating with AI</h2>
+        <p>A journal of how I use AI to automate my work and my life.</p>
+        <span class="button">Coming soon</span>
+      </div>
+
+      <div class="card soon" style="--c: var(--education)">
+        <span class="label">Education</span>
+        <h2>For Teachers</h2>
+        <p>Guides, tutorials, classroom games and ideas.</p>
+        <span class="button">Coming soon</span>
+      </div>
+
+      <a class="card" href="/arcade-cabinet/" style="--c: var(--games)">
+        <span class="label">Games</span>
+        <h2>Coding Club Arcade</h2>
+        <p>Games made in Python with Pygame. Play them right in your browser.</p>
+        <span class="button">Play</span>
+      </a>
+
+      <div class="card soon" style="--c: var(--music)">
+        <span class="label">Music</span>
+        <h2>Music</h2>
+        <p>Songs and soundtracks I've made.</p>
+        <span class="button">Coming soon</span>
+      </div>
+
+      <a class="card" href="/nuitai/" style="--c: var(--worldbuilding)">
+        <span class="label">Worldbuilding</span>
+        <h2>Nuitai</h2>
+        <p>A tropical seafaring adventure where movement is magic.</p>
+        <span class="button">Explore</span>
+      </a>
+
+      <a class="card" href="/ant-sim/" style="--c: var(--ants)">
+        <span class="label">Ants</span>
+        <h2>AmpS</h2>
+        <p>A colony of red wood ants finding food and sharing it.</p>
+        <span class="button">Watch</span>
+      </a>
+    </div>
+
+    <footer>
+      Code on <a href="https://github.com/nintanuki">GitHub</a>.
+    </footer>
+  </main>
 </body>
 </html>
