@@ -10,7 +10,10 @@ specific to this repo. `PHILOSOPHY.md` outranks both of the rule files below.
 | `PHILOSOPHY.md` | Why the repo exists and how to weigh the rules. |
 | `STATUS.md` | What the site is right now and Frankie's calls about it. |
 | `HANDOFF.md` | The last session and what is next. Rewritten at clock out. |
-| `index.html` | The front page. The whole site is this one file plus `logo/`. |
+| `index.html` | The front page. |
+| `music/` | The Music page and the songs and scores it plays. |
+| `icons/` | The six 32x32 card icons. |
+| `sky.js` | The night sky and cloud button behind every page. |
 | `logo/` | The logo: `build.py` and `logo.py` draw it, the `.png` files are drafts and finals. |
 | `_config.yml` | Keeps the notes files off the live site (Pages builds with Jekyll). |
 | `.mcp.json` | Connects PixelLab. The key comes from the `PIXELLAB_API_KEY` user variable, never a file. |
