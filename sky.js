@@ -2,7 +2,8 @@
 // (some blink), and two layers of pixel clouds drifting to the right.
 // It draws on a small canvas (1 sky pixel = 4 screen pixels) that the page
 // stretches with image-rendering: pixelated, so every pixel stays square.
-// The clouds move for everyone, including computers set to reduce motion (Frankie, 12/10).
+// A small button in the corner starts and stops the clouds. It starts on the computer's own
+// reduce-motion setting and remembers the visitor's choice after that (Frankie, 12/10).
 
 (function () {
   const SCALE = 4;
@@ -17,7 +18,8 @@
   const FAR = { fill: "#5c6488", shade: "#484f73", speed: 2.5, per: 520 };
   const NEAR = { fill: "#e8eaf2", shade: "#b9bfd6", speed: 5, per: 760 };
 
-  const still = false;
+  const saved = localStorage.getItem("sky-motion");
+  let still = saved ? saved === "off" : window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cv = document.createElement("canvas");
   cv.setAttribute("aria-hidden", "true");
   cv.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;image-rendering:pixelated;";
@@ -72,6 +74,8 @@
   }
 
   let last = performance.now();
+  let raf = 0;
+  function kick() { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
   function draw(t) {
     const dt = Math.min(0.1, (t - last) / 1000);
     last = t;
@@ -89,14 +93,34 @@
       }
       g.drawImage(c.img, Math.round(c.x), Math.round(c.y));
     }
-    if (!still) requestAnimationFrame(draw);
+    if (!still) raf = requestAnimationFrame(draw);
   }
 
+  // the toggle: a small pixel-style button in the bottom right corner
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:10;font:600 13px system-ui,sans-serif;" +
+    "color:#e8ebf1;background:#1b1f27;border:2px solid #4a5270;border-radius:0;padding:6px 10px;cursor:pointer;" +
+    "box-shadow:3px 3px 0 #05061a;";
+  function label() {
+    btn.textContent = still ? "\u25B6 Move clouds" : "\u275A\u275A Stop clouds";
+    btn.setAttribute("aria-pressed", String(!still));
+  }
+  btn.addEventListener("click", () => {
+    still = !still;
+    localStorage.setItem("sky-motion", still ? "off" : "on");
+    label();
+    last = performance.now();
+    kick();
+  });
+  label();
+  document.body.append(btn);
+
   setup();
-  requestAnimationFrame(draw);
+  kick();
   let timer;
   window.addEventListener("resize", () => {
     clearTimeout(timer);
-    timer = setTimeout(() => { setup(); if (still) requestAnimationFrame(draw); }, 150);
+    timer = setTimeout(() => { setup(); kick(); }, 150);
   });
 })();
