@@ -1,0 +1,38 @@
+# CLAUDE.md, nintanuki.github.io
+
+The workspace root `CLAUDE.md` (Frankie's rulebook) is read first. This file wins on anything
+specific to this repo. `PHILOSOPHY.md` outranks both of the rule files below.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `PHILOSOPHY.md` | Why the repo exists and how to weigh the rules. |
+| `STATUS.md` | What the site is right now and Frankie's calls about it. |
+| `HANDOFF.md` | The last session and what is next. Rewritten at clock out. |
+| `index.html` | The front page. The whole site is this one file plus `logo/`. |
+| `logo/` | The logo: `build.py` and `logo.py` draw it, the `.png` files are drafts and finals. |
+| `_config.yml` | Keeps the notes files off the live site (Pages builds with Jekyll). |
+| `.mcp.json` | Connects PixelLab. The key comes from the `PIXELLAB_API_KEY` user variable, never a file. |
+| `.claude/skills/` | The `clock-in` and `clock-out` skills. |
+| `rules/sessions.md` | Pointers to the clock in and clock out skills. |
+| `rules/machines.md` | Machines and auto-sync. |
+| `tools/sync.py` | Auto-sync. Same as every other repo; its guard blocks keys and secrets. |
+| `inbox/` | What Frankie drops in. Never syncs (public repo). Filed and emptied at clock in or out. |
+| `outbox/` | Finished things that have to leave the repo. Empty is normal. |
+| `archive/` | Old handoffs. |
+
+## Rules for every session
+
+1. Read `HANDOFF.md`, then `STATUS.md`, at clock in.
+2. A push here is live on the web. Check the page in the browser pane before
+   any change to it is committed.
+3. Nothing private in any file, ever (`PHILOSOPHY.md`). Before a commit, look at what is going in.
+4. A project card links only to a page that exists and that Frankie means to share. A Pages site is
+   public even from a private repo.
+5. Frankie's calls go in `STATUS.md` with the date. Claude's choices are labeled as Claude's.
+
+## How rules get added
+
+- A workflow Frankie repeats can become a skill in `.claude/skills/<name>/SKILL.md`.
+  `python ../tools/spellsheet.py` rebuilds `Skills.html`.

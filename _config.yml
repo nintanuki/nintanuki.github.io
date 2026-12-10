@@ -1,0 +1,13 @@
+# GitHub Pages builds this site with Jekyll. These are the repo's working notes, not pages:
+# keep them off nintanuki.github.io. (They're still readable on GitHub, since the repo is public.)
+exclude:
+  - CLAUDE.md
+  - PHILOSOPHY.md
+  - HANDOFF.md
+  - STATUS.md
+  - README.md
+  - rules/
+  - inbox/
+  - outbox/
+  - archive/
+  - tools/

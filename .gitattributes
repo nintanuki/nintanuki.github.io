@@ -1,0 +1,22 @@
+# Line endings: LF in the repo and in every working copy, so the three machines hold the same
+# bytes and no git command needs -c core.autocrlf=input any more. Windows batch files are the
+# one exception: cmd.exe wants CRLF.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Never touch these.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.zip binary
+*.apkg binary
+*.xlsx binary
+*.docx binary
+*.pptx binary
+*.woff binary
+*.woff2 binary
+*.ttf binary

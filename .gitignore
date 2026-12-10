@@ -1,0 +1,19 @@
+# This repo is public. Nothing private is ever committed.
+.env
+*.key
+*.pem
+
+# The inbox never syncs: anything dropped in it would be public on GitHub.
+inbox/*
+!inbox/README.md
+
+# Auto-sync output
+_sync-status.txt
+_sync.log
+
+# Python
+__pycache__/
+
+# Claude Code: skills sync, local settings and worktrees do not
+.claude/settings.local.json
+.claude/worktrees/
