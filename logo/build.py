@@ -98,6 +98,31 @@ for y in range(N):
             cart.putpixel((x, y), px[y][x] + (255,))
 
 tail = Image.open(HERE / "tail-a-layer.png").convert("RGBA")
+
+# Clean the tail's edge so it holds up on a white page:
+# drop loose pixels (two or fewer solid neighbours), then add a dark brown outline.
+TO = (0x2E, 0x1C, 0x12, 255)   # tail outline, dark brown
+def solid(im, x, y):
+    return 0 <= x < N and 0 <= y < N and im.getpixel((x, y))[3] > 0
+for _ in range(2):
+    drop = []
+    for y in range(N):
+        for x in range(N):
+            if solid(tail, x, y):
+                n = sum(solid(tail, x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+                if n <= 1:
+                    drop.append((x, y))
+    for p in drop:
+        tail.putpixel(p, (0, 0, 0, 0))
+ring = []
+for y in range(N):
+    for x in range(N):
+        if not solid(tail, x, y) and not solid(cart, x, y):
+            if any(solid(tail, x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                ring.append((x, y))
+for p in ring:
+    tail.putpixel(p, TO)
+
 img = tail.copy()
 img.alpha_composite(cart)
 
