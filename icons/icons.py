@@ -163,32 +163,35 @@ L50.4 -96.6 L43.8 -101.2 L36.8 -105.4 L29.5 -109.2 L21.8 -112.4 L13.8 -115.2 L5.
 L-11.7 -119.9 L-20.6 -120.3 L-29.6 -120.0 L-38.7 -119.0"""
 
 def worldbuilding():
+    """A pixel nautilus: a round shell with the Nuitai spiral drawn in."""
+    import math
     c = ramp("worldbuilding")
-    big = 8                                            # draw 8x bigger, then shrink to pixels
-    im = Image.new("RGBA", (N * big, N * big), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    pts = [tuple(map(float, p)) for p in re.findall(r"(-?\d+\.?\d*) (-?\d+\.?\d*)", SPIRAL)]
-    s = 22.0 / 201.7 * big
-    ox = (N * big - 156.1 * s) / 2
-    f = lambda x, y: ((x + 58.8) * s + ox, (y + 126.3) * s + 1 * big)
-    xy = [f(x, y) for x, y in pts]
-    lip = [xy[-1], f(-33.1, -69.3), f(-12.9, -39.7)]
-    d.line(xy, fill=c["m"], width=int(1.6 * big), joint="curve")
-    d.line(lip, fill=c["m"], width=int(1.6 * big), joint="curve")
-    for x0, y0, x1, y1 in ((91.4, -14.5, 30.5, -4.8), (83.0, 22.3, 27.7, 7.4),
-                           (62.0, 50.4, 20.7, 16.8), (33.5, 66.2, 11.2, 22.1),
-                           (3.3, 68.9, 1.1, 23.0), (-23.3, 59.7, -7.8, 19.9),
-                           (-42.4, 41.8, -14.1, 13.9), (-51.8, 19.4, -17.3, 6.5),
-                           (-51.3, -3.2, -17.1, -1.1), (-42.3, -22.1, -14.1, -7.4)):
-        d.line((*f(x0, y0), *f(x1, y1)), fill=c["m"], width=int(0.9 * big))
-    small = im.resize((N, N), Image.BOX)
-    out, _ = canvas()
-    for y in range(N):
+    im, d = canvas()
+    d.ellipse((2, 3, 21, 21), fill=c["m"])             # shell
+    outline(im, c["d"])
+    keep = {(x, y) for y in range(N) for x in range(N) if im.getpixel((x, y))[3]}
+    cx, cy = 10.0, 12.5
+    # a growing spiral from the center outward, like the Nuitai logo
+    pts = []
+    for i in range(0, 600):
+        t = i / 600 * 1.8 * 2 * math.pi
+        r = 1.0 * math.exp(0.19 * t)
+        pts.append((cx + r * math.cos(t + 2.6), cy + r * math.sin(t + 2.6)))
+    d.line(pts, fill=c["d"])
+    # ribs across the outer whorl
+    for k in range(0):
+        t = (1.05 + k * 0.15) * 2 * math.pi
+        r0 = 1.0 * math.exp(0.19 * (t - 2 * math.pi))
+        r1 = 1.0 * math.exp(0.19 * t)
+        a = t + 2.6
+        d.line((cx + (r0 + 1) * math.cos(a), cy + (r0 + 1) * math.sin(a),
+                cx + (r1 - 1.5) * math.cos(a), cy + (r1 - 1.5) * math.sin(a)), fill=c["d"])
+    for y in range(N):                                 # nothing outside the shell
         for x in range(N):
-            if small.getpixel((x, y))[3] > 100:
-                out.putpixel((x, y), c["m"])
-    outline(out, c["d"])
-    return out
+            if (x, y) not in keep:
+                im.putpixel((x, y), (0, 0, 0, 0))
+    d.point([(6, 6), (7, 5), (5, 7), (8, 5)], fill=c["l"])  # shine
+    return im
 
 ICONS = [ants, automation, education, games, music, worldbuilding]
 

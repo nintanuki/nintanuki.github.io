@@ -96,9 +96,11 @@
       outline: none;
     }
 
+    /* 24x24 pixel art icons, shown at exactly 2x with no blur. */
     .icon {
-      font-size: 2.4rem;
-      line-height: 1;
+      width: 48px;
+      height: 48px;
+      image-rendering: pixelated;
       margin-bottom: 10px;
     }
 
@@ -163,7 +165,7 @@
 
     <div class="grid">
       <a class="card" href="/ant-sim/" style="--c: var(--ants)">
-        <span class="icon" aria-hidden="true">&#x1F41C;</span>
+        <img class="icon" src="icons/ants.png" alt="">
         <span class="label">Ants</span>
         <h2>AmpS</h2>
         <p>A love letter to SimAnt and a kid friendly Wiki with facts about ants.</p>
@@ -171,7 +173,7 @@
       </a>
 
       <div class="card soon" style="--c: var(--automation)">
-        <span class="icon" aria-hidden="true">&#x1F916;</span>
+        <img class="icon" src="icons/automation.png" alt="">
         <span class="label">Automation</span>
         <h2>Automating with AI</h2>
         <p>A journal of how I use AI to automate my work, my hobbies and my life.</p>
@@ -179,7 +181,7 @@
       </div>
 
       <div class="card soon" style="--c: var(--education)">
-        <span class="icon" aria-hidden="true">&#x1F34E;</span>
+        <img class="icon" src="icons/education.png" alt="">
         <span class="label">Education</span>
         <h2>For Teachers</h2>
         <p>Guides, tutorials, classroom games and ideas.</p>
@@ -187,7 +189,7 @@
       </div>
 
       <a class="card" href="/arcade-cabinet/" style="--c: var(--games)">
-        <span class="icon" aria-hidden="true">&#x1F3AE;</span>
+        <img class="icon" src="icons/games.png" alt="">
         <span class="label">Games</span>
         <h2>Coding Club Arcade</h2>
         <p>Games made in Python with Pygame. Play them right in your browser.</p>
@@ -195,7 +197,7 @@
       </a>
 
       <div class="card soon" style="--c: var(--music)">
-        <span class="icon" aria-hidden="true">&#x1F3B5;</span>
+        <img class="icon" src="icons/music.png" alt="">
         <span class="label">Music</span>
         <h2>Music</h2>
         <p>Songs and soundtracks I've made.</p>
@@ -203,7 +205,7 @@
       </div>
 
       <a class="card" href="/nuitai/" style="--c: var(--worldbuilding)">
-        <span class="icon" aria-hidden="true">&#x26F5;</span>
+        <img class="icon" src="icons/worldbuilding.png" alt="">
         <span class="label">Worldbuilding</span>
         <h2>Nuitai</h2>
         <p>A tropical seafaring adventure where movement is magic.</p>
