@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>nintanuki.github.io spellsheet</title>
+<style>
+:root{--bg:#fbf7ee;--card:#fffdf7;--ink:#1f1a14;--soft:#5b5246;--line:#d9cdb6}
+@media (prefers-color-scheme:dark){:root{--bg:#16130f;--card:#201c16;--ink:#f3ecdf;--soft:#b9ad9a;--line:#3a3329}}
+.k-opening{--c:#157347}
+@media (prefers-color-scheme:dark){.k-opening{--c:#5fd08e}}
+.k-closing{--c:#6f42c1}
+@media (prefers-color-scheme:dark){.k-closing{--c:#b794f4}}
+*{box-sizing:border-box}
+body{margin:0;padding:2rem 1rem 4rem;background:var(--bg);color:var(--ink);
+font:1.25rem/1.6 Georgia,"Palatino Linotype",serif}
+main{max-width:60rem;margin:0 auto}
+h1{font-size:2.4rem;margin:0 0 .25rem}
+.sub{color:var(--soft);margin:0 0 1rem}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(22rem,1fr));gap:1.5rem}
+.card{background:var(--card);border:4px solid var(--c);border-radius:14px;padding:1.25rem 1.5rem}
+.card h2{margin:.4rem 0 .75rem;font-size:1.9rem;color:var(--ink)}
+.tag{display:inline-block;margin:0;padding:.1rem .7rem;border:2px solid var(--c);border-radius:999px;
+color:var(--c);font:700 .95rem/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.cast,.effect{margin:.6rem 0}
+.cast b,.effect b{color:var(--c)}
+code{font:1.1rem ui-monospace,Consolas,monospace;background:transparent;border-bottom:2px solid var(--c)}
+</style></head><body><main>
+<h1>nintanuki.github.io spellsheet</h1>
+<p class="sub">2 skills. Made from the skill files; do not edit by hand.</p>
+<div class="legend"><span class="tag k-opening">Opening ritual</span><span class="tag k-closing">Closing ritual</span></div>
+<div class="grid">
+<article class="card k-opening"><p class="tag">Opening ritual</p><h2>clock-in</h2><p class="cast"><b>Cast it:</b> <code>/clock-in</code> or say &ldquo;clock in&rdquo;</p><p class="effect"><b>Effect:</b> Start of a work session in nintanuki.github.io, Frankie&#x27;s public website. Use when Frankie says &#x27;clock in&#x27; or types /clock-in. Checks the time, reads the handoff and sync status, files the inbox, and opens with the topic.</p></article>
+<article class="card k-closing"><p class="tag">Closing ritual</p><h2>clock-out</h2><p class="cast"><b>Cast it:</b> <code>/clock-out</code> or say &ldquo;clock out&rdquo;</p><p class="effect"><b>Effect:</b> End of a work session in nintanuki.github.io, Frankie&#x27;s public website. Use when Frankie says &#x27;clock out&#x27; or types /clock-out. Files the inbox, checks the live page, rewrites the handoff and status, commits, and reports synced or not.</p></article>
+</div></main></body></html>
