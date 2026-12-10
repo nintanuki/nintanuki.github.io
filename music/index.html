@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Music · Frankie's Projects</title>
+  <meta name="description" content="Music Frankie wrote for Nuitai.">
+  <link rel="icon" type="image/png" href="../logo/logo-64.png">
+  <style>
+    /* Same dark theme as the front page. Music's color is purple. */
+    :root {
+      color-scheme: dark;
+      --bg: #12151b;
+      --card: #1b1f27;
+      --text: #e8ebf1;
+      --muted: #9aa3b5;
+      --border: #2c323d;
+      --music: #db7be6;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .back {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .back:hover { color: var(--text); }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 20px 0 28px;
+    }
+
+    /* 32x32 pixel art, shown at exactly 2x with no blur. */
+    .pixel {
+      width: 64px;
+      height: 64px;
+      image-rendering: pixelated;
+      flex-shrink: 0;
+    }
+
+    .label {
+      color: var(--music);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .track {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--music);
+      border-radius: 10px;
+      padding: 16px 20px 18px;
+      margin-bottom: 16px;
+    }
+
+    .track h2 {
+      margin: 0 0 2px;
+      font-size: 1.25rem;
+    }
+
+    .track p {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+
+    audio {
+      width: 100%;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .score {
+      color: var(--music);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .score:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer a { color: inherit; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="../">&larr; Frankie's Projects</a>
+
+    <header>
+      <img class="pixel" src="../icons/music.png" alt="">
+      <div>
+        <span class="label">Music</span>
+        <h1>Music</h1>
+        <p>Songs I wrote in Flat for Nuitai.</p>
+      </div>
+    </header>
+
+    <section class="track">
+      <h2>Main Theme</h2>
+      <p>The title music for Nuitai.</p>
+      <audio controls preload="none" src="main-theme.mp3"></audio>
+      <a class="score" href="main-theme.pdf">Sheet music (PDF)</a>
+    </section>
+
+    <section class="track">
+      <h2>Spiny Shell</h2>
+      <p>The first fight in Nuitai.</p>
+      <audio controls preload="none" src="spiny-shell.ogg"></audio>
+      <a class="score" href="spiny-shell.pdf">Sheet music (PDF)</a>
+    </section>
+
+    <section class="track">
+      <h2>Boss Battle 1</h2>
+      <p>The fight with the Great Boar.</p>
+      <audio controls preload="none" src="boss-battle-1.mp3"></audio>
+      <a class="score" href="boss-battle-1.pdf">Sheet music (PDF)</a>
+    </section>
+
+    <section class="track">
+      <h2>Battle Theme</h2>
+      <p>Every ordinary fight. Still being written.</p>
+      <audio controls preload="none" src="battle-theme.mp3"></audio>
+      <a class="score" href="battle-theme.pdf">Sheet music (PDF)</a>
+    </section>
+
+    <footer>
+      More of the world these songs are for: <a href="../nuitai/">Nuitai</a>.
+    </footer>
+  </main>
+</body>
+</html>
