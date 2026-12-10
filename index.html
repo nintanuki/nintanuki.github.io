@@ -10,7 +10,7 @@
     /* Always dark. Each section has one color, used on its stripe, label and button. */
     :root {
       color-scheme: dark;
-      --bg: #12151b;
+      --bg: #0b0e24;   /* top band of the sky, shows before sky.js draws */
       --card: #1b1f27;
       --text: #e8ebf1;
       --muted: #9aa3b5;
@@ -134,8 +134,12 @@
 
     /* Greyed out: not built yet. Keeps its color, just faded, and isn't a link. */
     .soon {
-      opacity: 0.5;
       cursor: default;
+    }
+
+    /* Fade what's inside, not the card itself, so the sky never shows through. */
+    .soon > * {
+      opacity: 0.5;
     }
 
     .soon .button {
@@ -151,6 +155,10 @@
     }
 
     footer a { color: inherit; }
+    /* Text that sits on the sky gets a dark pixel outline, so a passing cloud never hides it. */
+    header, footer, .back {
+      text-shadow: 2px 0 0 #0b0e24, -2px 0 0 #0b0e24, 0 2px 0 #0b0e24, 0 -2px 0 #0b0e24;
+    }
   </style>
 </head>
 <body>
@@ -217,5 +225,6 @@
       Code on <a href="https://github.com/nintanuki">GitHub</a>.
     </footer>
   </main>
+  <script src="sky.js"></script>
 </body>
 </html>
