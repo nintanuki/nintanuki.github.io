@@ -3,8 +3,8 @@
 python build.py  -> logo-72.png and logo-576.png
 
 The cart is drawn on a 64px grid and placed at (4, 4) on a 72px canvas.
-The tail (tail-round-raw-72.png, from PixelLab) is clipped to a true circle
-so the logo's outer edge is round.
+The tail (tail-e-raw-72.png) is tail A from PixelLab with its cut-off edges
+redrawn on the bigger canvas. It is not trimmed: the tip is meant to stick out.
 """
 import math, sys
 from pathlib import Path
@@ -105,12 +105,11 @@ CC = (M - 1) / 2
 cart72 = Image.new("RGBA", (M, M), (0, 0, 0, 0))
 cart72.paste(cart, (OFF, OFF))
 
-raw = Image.open(HERE / "tail-round-raw-72.png").convert("RGBA")
+raw = Image.open(HERE / "tail-e-raw-72.png").convert("RGBA")
 tail = Image.new("RGBA", (M, M), (0, 0, 0, 0))
 for y in range(M):
     for x in range(M):
-        inside = (x - CC) ** 2 + (y - CC) ** 2 <= RAD * RAD
-        if inside and raw.getpixel((x, y))[3] and not cart72.getpixel((x, y))[3]:
+        if raw.getpixel((x, y))[3] and not cart72.getpixel((x, y))[3]:
             r, g, b, a = raw.getpixel((x, y))
             if max(r, g, b) > 120 and max(r, g, b) - min(r, g, b) < 30:
                 r, g, b = 0x27, 0x23, 0x20      # stray grey speck -> dark fur
