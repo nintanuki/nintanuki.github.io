@@ -7,7 +7,7 @@
 
 (function () {
   const SCALE = 4;
-  const BANDS = ["#05061a", "#080b24", "#0c1030", "#10163e"];
+  const BANDS = ["#04050f", "#060817", "#080b1f", "#0a0e27"];
   const CLOUDS = [
     ["......XXXX..........", "....XXXXXXXX..XXX...", "..XXXXXXXXXXXXXXXXX.", ".XXXXXXXXXXXXXXXXXXX", "XXXXXXXXXXXXXXXXXXXX", ".XXXXXXXXXXXXXXXXXX."],
     ["....XXX.......", "..XXXXXXX.XX..", ".XXXXXXXXXXXX.", "XXXXXXXXXXXXXX", ".XXXXXXXXXXXX."],
