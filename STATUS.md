@@ -5,19 +5,20 @@ work PC.
 
 ## The front page
 
-One page, `index.html`, always dark (Frankie, 12/10). Six cards in alphabetical order, each with
-its own color and symbol. Three link out, three are greyed out as "soon":
+One page, `index.html`, plus `music/`. A retro night sky (`sky.js`) behind both. Six cards in
+alphabetical order, each with its own color and a 32x32 pixel icon (`icons/`). Four link out,
+two are greyed out as "soon":
 
 | Card | Links to | Repo |
 |---|---|---|
 | AmpS (ants) | `/ant-sim/` | `nintanuki/ant-sim`, private, Pages on |
 | Automating with AI | soon | own repo later: AI workflow journal and wiki |
 | For Teachers | soon | own repo later: guides, tutorials, games, ideas |
-| Coding Club Arcade | `/arcade-cabinet/` | `nintanuki/arcade-cabinet` |
-| Music | soon | `nintanuki/music`, private, no Pages yet (link once it has an `index.html`) |
+| Game Corner | `/arcade-cabinet/` | `nintanuki/arcade-cabinet` |
+| Music | `/music/` | this repo; songs copied from `nuitai/music/` |
 | Nuitai | `/nuitai/` | `nintanuki/nuitai`, private, Pages on |
 
-The card blurbs are Claude's, from each project's own page; Frankie hasn't reviewed the wording.
+The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude's.
 
 ## Frankie's calls
 
@@ -32,6 +33,14 @@ The card blurbs are Claude's, from each project's own page; Frankie hasn't revie
   label cream #C8C6C2, Famicom gold #C9A24A, Famicom red #9E2A2B, tanuki brown #8A5A32. (12/10)
 - The first tail looked like a snake tail with no visible base; it has to be fat and fluffy with
   a wide base. (12/10)
+- **Logo final for now:** the NES cart (grip left, label right, arrow, narrower bottom) with
+  tail A, outlined. Not round: trimming the tail to a circle made it stop reading as a tail.
+  (12/10)
+- Icons are pixel art, 32x32 minimum. The ant is AmpS's own sprite. Apple is red. (12/10)
+- Games card is called **Game Corner**. (12/10)
+- Music page with four of his Nuitai songs and their scores. (12/10)
+- Sky: banded night (version A), dark, near black at the bottom, half the clouds, with a
+  button to start and stop them; default follows the computer's reduce-motion setting. (12/10)
 
 ## Limits to remember
 
