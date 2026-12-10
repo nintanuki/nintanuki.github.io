@@ -2,11 +2,11 @@
 // (some blink), and two layers of pixel clouds drifting to the right.
 // It draws on a small canvas (1 sky pixel = 4 screen pixels) that the page
 // stretches with image-rendering: pixelated, so every pixel stays square.
-// Anyone whose computer asks for reduced motion gets the same sky, standing still.
+// The clouds move for everyone, including computers set to reduce motion (Frankie, 12/10).
 
 (function () {
   const SCALE = 4;
-  const BANDS = ["#0b0e24", "#11163a", "#18205a", "#202a72"];
+  const BANDS = ["#05061a", "#080b24", "#0c1030", "#10163e"];
   const CLOUDS = [
     ["......XXXX..........", "....XXXXXXXX..XXX...", "..XXXXXXXXXXXXXXXXX.", ".XXXXXXXXXXXXXXXXXXX", "XXXXXXXXXXXXXXXXXXXX", ".XXXXXXXXXXXXXXXXXX."],
     ["....XXX.......", "..XXXXXXX.XX..", ".XXXXXXXXXXXX.", "XXXXXXXXXXXXXX", ".XXXXXXXXXXXX."],
@@ -14,10 +14,10 @@
     ["..XX....", ".XXXXXX.", "XXXXXXXX"],
   ];
   // far clouds: dim and slow; near clouds: white and a little faster (sky pixels per second)
-  const FAR = { fill: "#6f789e", shade: "#59618a", speed: 1.2, per: 260 };
-  const NEAR = { fill: "#e8eaf2", shade: "#b9bfd6", speed: 2.4, per: 380 };
+  const FAR = { fill: "#5c6488", shade: "#484f73", speed: 2.5, per: 520 };
+  const NEAR = { fill: "#e8eaf2", shade: "#b9bfd6", speed: 5, per: 760 };
 
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const still = false;
   const cv = document.createElement("canvas");
   cv.setAttribute("aria-hidden", "true");
   cv.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;image-rendering:pixelated;";
