@@ -1,7 +1,10 @@
-"""Builds the logo: an NES-shaped cart drawn here, plus the PixelLab tail (tail A).
+"""Builds the logo: an NES-shaped cart drawn here, plus the PixelLab tail.
 
-python build.py            -> logo-64.png, logo-512.png (tail behind the cart)
-python build.py front      -> tail wraps in front of the cart's lower corners
+python build.py  -> logo-72.png and logo-576.png
+
+The cart is drawn on a 64px grid and placed at (4, 4) on a 72px canvas.
+The tail (tail-round-raw-72.png, from PixelLab) is clipped to a true circle
+so the logo's outer edge is round.
 """
 import math, sys
 from pathlib import Path
@@ -97,52 +100,39 @@ for y in range(N):
         if px[y][x]:
             cart.putpixel((x, y), px[y][x] + (255,))
 
-tail = Image.open(HERE / "tail-a-layer.png").convert("RGBA")
+M, OFF, RAD = 72, 4, 34.0          # canvas, cart offset, circle radius
+CC = (M - 1) / 2
+cart72 = Image.new("RGBA", (M, M), (0, 0, 0, 0))
+cart72.paste(cart, (OFF, OFF))
 
-# Clean the tail's edge so it holds up on a white page:
-# drop loose pixels (two or fewer solid neighbours), then add a dark brown outline.
-TO = (0x2E, 0x1C, 0x12, 255)   # tail outline, dark brown
+raw = Image.open(HERE / "tail-round-raw-72.png").convert("RGBA")
+tail = Image.new("RGBA", (M, M), (0, 0, 0, 0))
+for y in range(M):
+    for x in range(M):
+        inside = (x - CC) ** 2 + (y - CC) ** 2 <= RAD * RAD
+        if inside and raw.getpixel((x, y))[3] and not cart72.getpixel((x, y))[3]:
+            r, g, b, a = raw.getpixel((x, y))
+            if max(r, g, b) > 120 and max(r, g, b) - min(r, g, b) < 30:
+                r, g, b = 0x27, 0x23, 0x20      # stray grey speck -> dark fur
+            tail.putpixel((x, y), (r, g, b, a))
+
+# Clean the edge: drop loose pixels, then add a dark brown outline.
+TO = (0x2E, 0x1C, 0x12, 255)
 def solid(im, x, y):
-    return 0 <= x < N and 0 <= y < N and im.getpixel((x, y))[3] > 0
+    return 0 <= x < M and 0 <= y < M and im.getpixel((x, y))[3] > 0
+NB = ((1, 0), (-1, 0), (0, 1), (0, -1))
 for _ in range(2):
-    drop = []
-    for y in range(N):
-        for x in range(N):
-            if solid(tail, x, y):
-                n = sum(solid(tail, x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-                if n <= 1:
-                    drop.append((x, y))
+    drop = [(x, y) for y in range(M) for x in range(M)
+            if solid(tail, x, y) and sum(solid(tail, x + dx, y + dy) for dx, dy in NB) <= 1]
     for p in drop:
         tail.putpixel(p, (0, 0, 0, 0))
-ring = []
-for y in range(N):
-    for x in range(N):
-        if not solid(tail, x, y) and not solid(cart, x, y):
-            if any(solid(tail, x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
-                ring.append((x, y))
+ring = [(x, y) for y in range(M) for x in range(M)
+        if not solid(tail, x, y) and not solid(cart72, x, y)
+        and any(solid(tail, x + dx, y + dy) for dx, dy in NB)]
 for p in ring:
     tail.putpixel(p, TO)
 
 img = tail.copy()
-img.alpha_composite(cart)
-
-if len(sys.argv) > 1 and sys.argv[1] == "front":
-    # tail wraps over the cart's lower corners along an arc
-    def edge(x):
-        dx = (x - 31.5) / 27
-        return 33 + 21 * math.sqrt(max(0.0, 1 - dx * dx))
-    for x in range(N):
-        e = edge(x)
-        for y in range(N):
-            t = tail.getpixel((x, y))
-            if y >= e and t[3]:
-                img.putpixel((x, y), t)
-        ye = round(e)
-        if cart.getpixel((x, ye))[3] and tail.getpixel((x, ye))[3]:
-            img.putpixel((x, ye), K + (255,))
-    name = "logo-front"
-else:
-    name = "logo"
-
-img.save(HERE / f"{name}-64.png")
-img.resize((N * 8, N * 8), Image.NEAREST).save(HERE / f"{name}-512.png")
+img.alpha_composite(cart72)
+img.save(HERE / "logo-72.png")
+img.resize((M * 8, M * 8), Image.NEAREST).save(HERE / "logo-576.png")
