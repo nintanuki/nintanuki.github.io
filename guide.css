@@ -1,0 +1,148 @@
+/* The two "AI for Not-Computer ..." guides share this file, so they look like a matched pair.
+   Always dark, like the rest of the site. Each chapter has its own color down its left side. */
+:root {
+  color-scheme: dark;
+  --bg: #04050f;   /* top band of the sky, shows before sky.js draws */
+  --card: #1b1f27;
+  --text: #e8ebf1;
+  --muted: #b4bad3;
+  --border: #2c323d;
+
+  --teal: #4fcfcb;  --teal-soft: #173634;
+  --coral: #ff7e86; --coral-soft: #3a1e24;
+  --sun: #ffc83d;   --sun-soft: #3a3017;
+  --grape: #b59bff; --grape-soft: #2a2244;
+  --sky: #7db6ff;   --sky-soft: #1b2a44;
+  --leaf: #74d184;  --leaf-soft: #1b3322;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+main { max-width: 800px; margin: 0 auto; padding: 32px 20px 64px; }
+h1, h2, h3 { line-height: 1.2; margin: 0; }
+a { color: var(--sky); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 6px; }
+
+/* Text that sits on the sky gets a dark pixel outline, so a passing cloud never hides it. */
+.hero h1, .hero .sub, .hero .note, .checked {
+  text-shadow: 2px 0 0 #04050f, -2px 0 0 #04050f, 0 2px 0 #04050f, 0 -2px 0 #04050f;
+}
+
+/* The top: title, one line on what it is, and a row of crossed-out chores. */
+.hero { padding: 8px 0 28px; }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); }
+.hero .sub { font-size: 1.25rem; color: var(--muted); margin: 0.8rem 0 1.6rem; max-width: 38ch; }
+.chores { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 0; padding: 0; list-style: none; }
+.chores li {
+  font-weight: 600; font-size: 1rem; padding: 0.8rem 1rem; border-radius: 4px; color: #1d2340;
+  box-shadow: 0 3px 0 rgb(0 0 0 / 0.4);
+  text-decoration: line-through; text-decoration-thickness: 3px;
+}
+.chores li:nth-child(1) { background: #ffd966; transform: rotate(-2deg); text-decoration-color: #d9434e; }
+.chores li:nth-child(2) { background: #9fe0dd; transform: rotate(1.5deg); text-decoration-color: #6d4bc0; }
+.chores li:nth-child(3) { background: #ffb3b8; transform: rotate(-1deg); text-decoration-color: #0e8c8a; }
+.chores li:nth-child(4) { background: #c9b8f5; transform: rotate(2deg); text-decoration-color: #d9434e; }
+.chores li:nth-child(5) { background: #b8d8ff; transform: rotate(-1.5deg); text-decoration-color: #2f8a3e; }
+.chores li:nth-child(6) { background: #bdebc4; transform: rotate(1deg); text-decoration-color: #6d4bc0; }
+.hero .note { margin-top: 1.4rem; color: var(--muted); }
+.checked { color: var(--muted); font-size: 0.95rem; margin: 0.4rem 0 0; }
+
+/* Table of contents */
+.toc, .ch, .brochure { background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+.toc { padding: 1.2rem 1.4rem; margin-bottom: 2rem; }
+.toc h2 { font-size: 1.3rem; margin-bottom: 0.6rem; }
+.toc ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.3rem 1rem; }
+.toc a { display: flex; gap: 0.6rem; align-items: baseline; text-decoration: none; color: var(--text); padding: 0.2rem 0; }
+.toc a:hover span:last-child { text-decoration: underline; }
+.toc .dot { font-weight: 700; color: var(--c); min-width: 1.6rem; }
+
+/* Chapters */
+.ch { border-left: 7px solid var(--c); padding: 1.2rem 1.4rem; margin: 0 0 2rem; }
+.ch-head { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.8rem; }
+.num {
+  flex: none; width: 2.8rem; height: 2.8rem; border-radius: 50%;
+  background: var(--c); color: var(--card);
+  display: grid; place-items: center; font-weight: 800; font-size: 1.3rem;
+}
+.ch h2 { font-size: clamp(1.5rem, 4vw, 2rem); color: var(--c); }
+.ch h3 { font-size: 1.25rem; margin: 1.6rem 0 0.4rem; }
+.ch p { margin: 0.8rem 0; }
+.ch ul, .ch ol { padding-left: 1.3rem; }
+.ch li { margin: 0.4rem 0; }
+.lead { font-size: 1.2rem; }
+
+/* Boxes: tip (yellow), warning (red), and the chapter's own color. */
+.box { border-radius: 10px; padding: 1rem 1.2rem; margin: 1.2rem 0; background: var(--bs); border: 2px solid var(--bc); }
+.box > :first-child { margin-top: 0; }
+.box > :last-child { margin-bottom: 0; }
+.box .label { font-weight: 700; font-size: 1.1rem; color: var(--bc); display: block; margin-bottom: 0.3rem; }
+.box.tip  { --bs: var(--sun-soft);   --bc: var(--sun); }
+.box.warn { --bs: var(--coral-soft); --bc: var(--coral); }
+.box.soft { --bs: var(--cs); --bc: var(--c); }
+
+/* Prompts to copy */
+.prompt { position: relative; background: #12151c; border: 2px dashed var(--c); border-radius: 10px; padding: 0.9rem 1.1rem; margin: 1rem 0; }
+.prompt .ptitle { font-weight: 700; color: var(--c); margin: 0 0 0.4rem; padding-right: 6rem; }
+.prompt .ptext { margin: 0; white-space: pre-wrap; font-style: italic; }
+.copy {
+  position: absolute; top: 0.6rem; right: 0.6rem; font: 600 0.9rem system-ui, sans-serif;
+  background: var(--c); color: var(--card); border: 0; border-radius: 99px; padding: 0.3rem 0.9rem; cursor: pointer;
+}
+
+/* Side by side */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin: 1.2rem 0; }
+.pair > div { border-radius: 10px; padding: 0.9rem 1.1rem; }
+.pair h3 { margin: 0 0 0.4rem; font-size: 1.15rem; }
+.pair p { margin: 0.4rem 0; }
+.pair ul { margin: 0; padding-left: 1.1rem; }
+.pair .left { background: var(--sky-soft); }
+.pair .left h3 { color: var(--sky); }
+.pair .right { background: var(--grape-soft); }
+.pair .right h3 { color: var(--grape); }
+
+/* Real-life examples: the old way, the new way, a prompt to try. */
+.story { border: 1px solid var(--border); border-radius: 10px; margin: 1.2rem 0; overflow: hidden; }
+.story h3 { margin: 0; padding: 0.8rem 1.1rem; background: var(--cs); font-size: 1.2rem; }
+.story .body { padding: 0.3rem 1.1rem 1rem; }
+.story .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.story .ba h4 { margin: 0.8rem 0 0.2rem; font-size: 1rem; }
+.story .ba .old h4 { color: var(--coral); }
+.story .ba .new h4 { color: var(--leaf); }
+.story .ba p { margin: 0; }
+.story .check { margin: 0.8rem 0 0; }
+.story .check b { color: var(--sun); }
+.story .prompt { margin-bottom: 0; }
+
+/* Bonus page */
+.brochure { --c: var(--grape); --cs: var(--grape-soft); border: 3px dashed var(--grape); padding: 1.6rem 1.4rem; margin: 0 0 2rem; }
+.brochure .badge { display: inline-block; font-weight: 700; font-size: 0.9rem; background: var(--grape); color: var(--card); padding: 0.2rem 0.8rem; border-radius: 99px; }
+.brochure h2 { font-size: clamp(1.5rem, 4vw, 2rem); color: var(--grape); margin: 0.7rem 0 0.4rem; }
+.brochure h3 { font-size: 1.2rem; margin: 1.5rem 0 0.4rem; }
+.words { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.7rem; margin: 1rem 0; }
+.words div { background: #12151c; border-radius: 10px; padding: 0.8rem 0.9rem; }
+.words b { color: var(--grape); display: block; font-size: 1.1rem; }
+
+/* Word list */
+.gloss dt { font-weight: 700; color: var(--c); font-size: 1.15rem; margin-top: 1rem; }
+.gloss dd { margin: 0.1rem 0 0; }
+
+.other { text-align: center; color: var(--muted); }
+
+@media (max-width: 600px) {
+  body { font-size: 1.05rem; }
+  .ch { padding: 1rem; border-left-width: 5px; }
+  .pair, .story .ba { grid-template-columns: 1fr; }
+}
+@media print {
+  .copy, .shell, .shell-bar { display: none; }
+  .ch, .story, .brochure { break-inside: avoid-page; }
+}
