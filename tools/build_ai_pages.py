@@ -217,10 +217,16 @@ def main():
         built.append((title, words, path, body))
 
     for n, (title, words, path, body) in enumerate(built):
-        links = ['<a href="../">All topics</a>']
+        # Previous and Next under every page (Frankie, 12/11). Before the first topic is the
+        # Introduction on the main page.
+        if n == 0:
+            links = [f'<a href="../">&larr; Previous: {intro_title}</a>']
+        else:
+            prev = built[n - 1][0]
+            links = [f'<a href="../{slug(prev)}/">&larr; Previous: {prev}</a>']
         if n + 1 < len(built):
             nxt = built[n + 1][0]
-            links.append(f'<a href="../{slug(nxt)}/">Next: {nxt}</a>')
+            links.append(f'<a class="next" href="../{slug(nxt)}/">Next: {nxt} &rarr;</a>')
         inner = f"""    <header>
       <img class="pixel ai" src="../../../icons/automation.png" alt="">
       <div>
@@ -250,7 +256,9 @@ def main():
 
 {contents_html(sections, notes, None)}
 
-{body}"""
+{body}
+
+    <nav class="pager"><a class="next" href="{slug(topics[0][0])}/">Next: {topics[0][0]} &rarr;</a></nav>"""
     # Old links like #creativity-and-art go to that topic's own page now.
     names = ", ".join(f'"{slug(t)}"' for t, _, _ in topics)
     extra = f"""

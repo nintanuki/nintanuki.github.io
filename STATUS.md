@@ -84,7 +84,7 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
   needs one gets a Wikipedia-style numbered citation.
 - Claude's choices with the split: sources a section lists but never cites show as "Further
   reading" under the numbered ones; old #section links on the main page jump to the new page; each
-  topic page ends with "All topics" and "Next".
+  topic page ends with Previous and Next links (Frankie, 12/11), and the main page with Next.
 - Contents at the top of every Thinking Out Loud page (12/11). On a topic page the open topic
   is in white with its subheadings listed under it (Claude's choice).
 
