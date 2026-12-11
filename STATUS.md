@@ -14,7 +14,7 @@ Automation, Education, Games, Music, Worldbuilding), each with its color and a 3
 |---|---|---|
 | AmpS (ants) | `/ant-sim/` | `nintanuki/ant-sim`, private, Pages on |
 | Automating with AI | `/automation/` | this repo; drafts in `claude-workspace` (private) |
-| For Teachers | soon | own repo later: guides, tutorials, games, ideas |
+| For Teachers | `/education/` | this repo for now (made 12/11); own repo later if it grows |
 | Game Corner | `/arcade-cabinet/` | `nintanuki/arcade-cabinet` |
 | Music | `/music/` | this repo; songs copied from `nuitai/music/` |
 | Nuitai | `/nuitai/` | `nintanuki/nuitai`, private, Pages on |
@@ -67,6 +67,8 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
   `credits/`.
 - **Front page is "What's new"** (12/11), not cards: the sidebar already lists the projects, and a
   big logo wouldn't look good. Entries before 12/11 were rebuilt from the git history.
+- **What's new is for things that are actually new** (12/11), "like a new game or page", or a
+  new feature. Not text changes, and not new sections of a page that already exists.
 - **Sidebar names are the kinds** (12/11): Ants, Automation, Education, Games, Music,
   Worldbuilding, not the project names.
 - Claude's choices with the sidebar (12/11): the AI art switch hides the five PixelLab icons and
@@ -83,6 +85,16 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
 - Claude's choices with the split: sources a section lists but never cites show as "Further
   reading" under the numbered ones; old #section links on the main page jump to the new page; each
   topic page ends with "All topics" and "Next".
+
+- **Guides** (12/11): two versions of one guide, "AI for Not-Computer People" (Automation's Guides
+  box) and "AI for Not-Computer Teachers" (Education). General enough for anyone to adapt: nothing
+  about how Frankie himself uses AI, no project names. Both stress that AI output must be checked:
+  if AI helps grade, the teacher checks every grade; it speeds things up but doesn't take the
+  responsibility. The Lesson Planning Punch List stays off the site.
+- Claude's choices with the guides (12/11): both share `guide.css` and `guide.js`; site dark theme
+  instead of the original artifact's light one; model names dropped (they go stale) in favor of
+  "start with the default, ask Claude"; a "Check it" line on every example; the Git bonus kept for
+  People only (teachers often can't install it on district machines); a "Last checked" date at the top.
 
 ## Limits to remember
 

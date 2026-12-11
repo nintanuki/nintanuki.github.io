@@ -1,4 +1,4 @@
-# Handoff, Fri 2026-12-11, cloud session, clocked out 2:50 PM
+# Handoff, Fri 2026-12-11, cloud session, clocked out 3:00 PM
 
 The session that gave the site Nuitai's sidebar and a What's new front page, and put two more
 games in Game Corner. The handoff before this one is `archive/HANDOFF-2026-12-11-voice.md`; its
@@ -26,6 +26,11 @@ games in Game Corner. The handoff before this one is `archive/HANDOFF-2026-12-11
   tested in Chromium. Amazons' restart no longer nests one game loop inside another. Changelogs
   in that repo updated.
 
+- **Merged in another session's work:** Creativity and Art (with the "Flower or Braid" fix) was
+  published to Thinking Out Loud by a parallel session. It kept the sidebar. It is not on
+  What's new: Frankie's rule is new games, pages and features only (see `STATUS.md`).
+- **`TODO.md`** started (Frankie): first item is `tools/check_site.py`.
+
 ## Things learned
 
 - Browsers keep Pages files up to 10 minutes. Frankie saw old pages and a blank Animation
@@ -49,7 +54,7 @@ Rule 4 says a menu entry links only to a page that exists, and this session adde
 every page loads `/shell.js` and `/shell.css`. A `tools/check_site.py` could read the `PROJECTS`
 links in `shell.js`, confirm each local one has an `index.html`, and confirm every `.html` page
 in the repo loads both files. It could also warn when the newest What's new date is older than
-the last commit that touched a page. Propose it, with last session's `check_voice.py`.
+the last commit that touched a page. It is on `TODO.md` now (Frankie, 12/11). `check_voice.py` from last session is still only a suggestion.
 
 ## Next
 
@@ -58,5 +63,6 @@ the last commit that touched a page. Propose it, with last session's `check_voic
    loop fix). The tribute copies of commercial games (Tetris, Flappy Bird, Space Invaders, Jezz
    Ball) carry takedown risk on a public page; he was told.
 3. From the last handoff, still open: Productivity's extra sources; coders who love coding
-   versus people who want to build things; interview him for the next section; file the
+   versus people who want to build things; interview him for the next section (Creativity and
+   Art is done now, so Education, Jobs or The Environment); file the
    r/antiai PDF; The Kid Who Loved Robots' missing part; the unpublished book list; "These pages".
