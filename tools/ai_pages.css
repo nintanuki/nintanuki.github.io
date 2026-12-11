@@ -121,3 +121,12 @@
 
 
     .sources li { margin-bottom: 8px; color: var(--muted); }
+    ol.sources { padding-left: 28px; }
+    .box h4 { margin: 14px 0 6px; font-size: 0.95rem; color: var(--muted); }
+
+    /* Wikipedia-style citations: a small [1] that jumps to the source. */
+    sup.cite { font-size: 0.7em; line-height: 0; }
+    sup.cite a { color: var(--automation); text-decoration: none; }
+    a.back { text-decoration: none; margin-right: 4px; }
+    .sources li:target, sup.cite:target { background: #2c323d; }
+    sup.cite, .sources li { scroll-margin-top: 16px; }

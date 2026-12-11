@@ -9,6 +9,12 @@ Run from this repo's root:
 
 Everything goes on one page, one box per section. A section's "Last updated" date
 only changes when its text does.
+
+Sources (Frankie, 12/11): all of them go in one box at the end of the page, each with a date.
+A source the text leans on is cited like Wikipedia: put [^key] in the writing where the
+citation goes, and start that source's line in the Sources list with [^key]. The page numbers
+citations in the order they first appear. Sources nobody cites are listed after them, under
+the name of their section, as further reading.
 """
 
 import datetime
@@ -45,20 +51,27 @@ def slug(title):
     return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
 
 
-def paragraph_html(text):
-    """A paragraph that starts with a quote mark is shown as a quote."""
+def paragraph_html(text, cite):
+    """A paragraph that starts with a quote mark is shown as a quote. [^key] becomes [1]."""
     safe = html.escape(text, quote=False)
+    safe = re.sub(r"\[\^([\w-]+)\]", lambda m: cite(m.group(1)), safe)
     if text.startswith('"'):
         return f"      <blockquote>{safe}</blockquote>"
     return f"      <p>{safe}</p>"
 
 
-def source_html(text):
+def split_key(source):
+    """'[^ebert] [Title](url): note' -> ('ebert', '[Title](url): note'). No key -> None."""
+    m = re.match(r"\[\^([\w-]+)\]\s*", source)
+    return (m.group(1), source[m.end():]) if m else (None, source)
+
+
+def source_html(text, attrs=""):
     """Turn [text](url) into a link and *text* into italics."""
     safe = html.escape(text, quote=False)
     safe = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', safe)
     safe = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", safe)
-    return f"        <li>{safe}</li>"
+    return f"        <li{attrs}>{safe}</li>"
 
 
 def old_date(old_page, section_id, body):
@@ -73,10 +86,10 @@ def old_date(old_page, section_id, body):
     return None
 
 
-def section_html(title, paragraphs, sources, old_page):
+def section_html(title, paragraphs, old_page, cite):
     section_id = slug(title)
     if paragraphs:
-        body = "\n".join(paragraph_html(p) for p in paragraphs)
+        body = "\n".join(paragraph_html(p, cite) for p in paragraphs)
         d = datetime.date.today()
         date = old_date(old_page, section_id, body) or f"{d:%B} {d.day}, {d.year}"
         status = f'      <p class="updated">Last updated {date}</p>'
@@ -84,17 +97,44 @@ def section_html(title, paragraphs, sources, old_page):
         body = '      <p class="muted">Not written yet.</p>'
         status = ""
 
-    source_list = ""
-    if sources:
-        items = "\n".join(source_html(x) for x in sources)
-        source_list = f'\n      <h3>Sources</h3>\n      <ul class="sources">\n{items}\n      </ul>'
-
     lines = [f'    <section class="box" id="{section_id}">', f"      <h2>{title}</h2>"]
     if status:
         lines.append(status)
-    lines.append(body + source_list)
+    lines.append(body)
     lines.append("    </section>")
     return "\n".join(lines)
+
+
+def sources_html(sections, order):
+    """One box at the end: cited sources numbered, then the rest by section."""
+    keyed = {}
+    for _, _, sources in sections:
+        for src in sources:
+            key, text = split_key(src)
+            if key:
+                keyed[key] = text
+    missing = [k for k in order if k not in keyed]
+    if missing:
+        sys.exit(f"Cited but not in any Sources list: {', '.join(missing)}")
+
+    parts = ['    <section class="box" id="sources">', "      <h2>Sources</h2>"]
+    if order:
+        items = "\n".join(
+            source_html(f"[^](#cite-{n}) " + keyed[k], f' id="ref-{n}"').replace(
+                '<a href="#cite-', '<a class="back" href="#cite-'
+            )
+            for n, k in enumerate(order, 1)
+        )
+        parts.append(f'      <ol class="sources">\n{items}\n      </ol>')
+    rest = [(t, [x for x in s if not split_key(x)[0]]) for t, _, s in sections]
+    rest = [(t, s) for t, s in rest if s]
+    if rest:
+        parts.append("      <h3>Further reading</h3>")
+        for t, s in rest:
+            items = "\n".join(source_html(x) for x in s)
+            parts.append(f'      <h4>{t}</h4>\n      <ul class="sources">\n{items}\n      </ul>')
+    parts.append("    </section>")
+    return "\n".join(parts)
 
 
 def main():
@@ -105,7 +145,21 @@ def main():
         f'        <li><a href="#{slug(t)}">{t}</a>{"" if p else " <span class=muted>(not written yet)</span>"}</li>'
         for t, p, _ in sections
     )
-    body = "\n\n".join(section_html(t, p, s, old_page) for t, p, s in sections)
+    order = []  # citation keys, in the order they first appear
+
+    def cite(key):
+        if key not in order:
+            order.append(key)
+        n = order.index(key) + 1
+        # Only the first citation of a source gets the id the reference links back to.
+        first = "" if f'id="cite-{n}"' in "".join(seen) else f' id="cite-{n}"'
+        seen.append(first)
+        return f'<sup class="cite"{first}><a href="#ref-{n}">[{n}]</a></sup>'
+
+    seen = []
+    body = "\n\n".join(section_html(t, p, old_page, cite) for t, p, s in sections)
+    body += "\n\n" + sources_html(sections, order)
+    contents += '\n        <li><a href="#sources">Sources</a></li>'
 
     page = f"""<!DOCTYPE html>
 <html lang="en">
