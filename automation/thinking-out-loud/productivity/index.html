@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Productivity · Thinking Out Loud About AI · Frankie's Projects</title>
+  <meta name="description" content="Frankie on AI: Productivity.">
+  <link rel="icon" type="image/png" href="../../../logo/logo-64.png">
+  <link rel="stylesheet" href="/shell.css">
+  <style>
+    /* Same dark theme as the front page. Automation's color is teal.
+       This file is read by build_ai_pages.py; edit it here, not in the pages. */
+    :root {
+      color-scheme: dark;
+      --bg: #04050f;   /* top band of the sky, shows before sky.js draws */
+      --card: #1b1f27;
+      --text: #e8ebf1;
+      --muted: #9aa3b5;
+      --border: #2c323d;
+      --automation: #3cc3d4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+
+    main header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 0 0 28px;
+    }
+
+    /* 32x32 pixel art, shown at exactly 2x with no blur. */
+    .pixel {
+      width: 64px;
+      height: 64px;
+      image-rendering: pixelated;
+      flex-shrink: 0;
+    }
+
+    .label {
+      color: var(--automation);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    main header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    main header p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* A box with Automation's color down its left side. */
+    .box {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--automation);
+      border-radius: 10px;
+      padding: 16px 20px 18px;
+      margin-bottom: 16px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .box h2 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+    }
+
+    .box p { margin: 0 0 12px; }
+    .box p:last-child { margin-bottom: 0; }
+    .muted { color: var(--muted); }
+
+    a.box:hover h2 { color: var(--automation); }
+
+    /* Not built yet: faded, not a link. */
+    .soon > * { opacity: 0.5; }
+
+    /* Text that sits on the sky gets a dark pixel outline, so a passing cloud never hides it. */
+    main header {
+      text-shadow: 2px 0 0 #04050f, -2px 0 0 #04050f, 0 2px 0 #04050f, 0 -2px 0 #04050f;
+    }
+
+    .updated {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: -2px 0 12px;
+    }
+
+    .box h3 {
+      margin: 18px 0 8px;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    /* A #link lands with a little room above the box. */
+    .box { scroll-margin-top: 16px; }
+
+    blockquote {
+      margin: 0 0 12px;
+      padding-left: 14px;
+      border-left: 3px solid var(--border);
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .box h2 + ul { margin-top: 8px; }
+    .box ul { margin: 0; padding-left: 20px; }
+    .box li a { color: var(--automation); }
+
+
+    .sources li { margin-bottom: 8px; color: var(--muted); }
+    ol.sources { padding-left: 28px; }
+
+    /* Wikipedia-style citations: a small [1] that jumps to the source. */
+    sup.cite { font-size: 0.7em; line-height: 0; }
+    sup.cite a { color: var(--automation); text-decoration: none; }
+    a.back { text-decoration: none; margin-right: 4px; }
+    .sources li:target, sup.cite:target { background: #2c323d; }
+    sup.cite, .sources li { scroll-margin-top: 16px; }
+
+    /* A subheading inside an essay. */
+    .box p + h3, .box blockquote + h3 { margin-top: 22px; color: #e8ebf2; font-size: 1.05rem; }
+
+    /* All topics and Next, under an essay. */
+    .pager { display: flex; justify-content: space-between; margin: 4px 2px 24px; }
+    .pager a { color: var(--automation); }
+  </style>
+</head>
+<body>
+  <script src="/shell.js"></script>
+  <main>
+    <header>
+      <img class="pixel ai" src="../../../icons/automation.png" alt="">
+      <div>
+        <h1>Productivity</h1>
+        <p><a href="../">Thinking Out Loud About AI</a></p>
+      </div>
+    </header>
+
+    <section class="box" id="productivity">
+      <h2>Productivity</h2>
+      <p class="updated">Last updated December 11, 2026</p>
+      <p>Before AI, keeping track of everything gave me anxiety. To be fair I am taking medication now and that helps, but I was always juggling multiple responsibilities in my head, racing against some clock, and frustrated with mind numbing repetitive tasks. I have ADHD and executive dysfunction, and lists and notepads and reminders didn't help. I needed TODO lists to remind me about my TODO lists. Some of these things I did automate, but that's because I have coding experience and not everyone can do that, and of course it takes time, I can't always do it and it's not perfect.</p>
+      <p>AI is now automating things for me I couldn't dream of before. It feels like I have the Star Trek computer as an interface, and a robot secretary that remembers things for me. It's been a godsend for emails. My inbox used to be a mess and I'd just leave things on read until they were "resolved" which is a nebulous state, and then they'd get lost. Now I have a system where I just open the app, say "clock in" and it reads my email, my calendar and the todo list, and tells me what's on the agenda and what is most time sensitive. It will say something like "So and so is still waiting for a reply, they want to know if X is still Y. I checked and X is indeed Y (and here is a link). Shall I draft a reply and cc this other person so they stay in the loop?" It catches late work students turn in on old assignments that would have flown under my radar, and small edits that matter. I also love how whenever it does make a mistake or something goes wrong, it suggests a fix, a new rule, a guardrail, etc. I don't have to worry as much about code or file and folder organization anymore, it worries about that for me, and I spend way less time troubleshooting and debugging.</p>
+      <p>The most wild thing about all this though is that I can use it to code. It used to be that you could use LLMs to help you work through bugs, and you can still use it that way if you want to learn, but it was bad at writing code itself. Some people still think that's the case but it isn't. I've even started having it make custom apps for me. If I don't want to learn how to use a software tool, I just tell it to make a custom one for me. This means that people without any coding experience can write their own software. This semester I started building a game and a website with AI as an experiment to see how far I could get, and so far I haven't hit a wall, at least not with coding anyway. It's been about two months and not once have I had to write or even look at the code, which is amazing but also makes me question the future of coding education. It was liberating, I was able to focus on creating and executing my ideas instead of bug hunting. On my own the same project would have taken me at least a year, and I could have done it with no background, it would have just been less good or taken longer. My IT knowledge helped more than my coding did, things like knowing what's possible, picking the right tools and guessing why something broke. So anyone can do it, but the more someone knows about technology the better the results will be. The limitations have mostly been with things like getting it to make good looking 3D models or animations.</p>
+      <p>Some people call that lazy or outsourcing thinking, but isn't that the point of having an assistant? Call my agent, they'll set something up. Online I see a lot of people asking what anyone even uses AI for, which is surreal to me that I still see posts like this. Among a few friends and family the anti-AI sentiment is mostly a reaction to images, but online it's louder, clearer and more in depth, and that's where it's made clear that they don't see a use case for it. I think that comes from not realizing what it can be used for, or thinking it's just for writing emails and making images, which to be fair is probably how most people are using it. When I talk to colleagues who ARE excited about AI and not prejudiced the only thing they really talk about is "it made me a flyer" and when I explain my system they are floored. But I also have experience with things like git, Copilot instructions, md files, etc.</p>
+      <p>I also think there is a blurry boundary between lazy and efficient. I always say the best engineers are lazy. The point was always automation, wasn't it? People learn to code to automate tasks and kick back while the robot does the work (or use that free time productively), and that's a good engineer. This morning I had to send out 35 emails to students, and some people might be offended that I would use AI to write an email. But I think they would picture me using it to word the email for me, like I'm cheating and "not doing my homework" (excuse me but I'm an adult), or that it's impersonal. But those emails were pretty much all the same thing. Hello STUDENT_NAME, you have X grade, you can do XYZ things to get your grade from NUMBER to NUMBER, I recommend starting with ASSIGNMENT_NUMBER, etc. That's a Python script with variables as placeholders. If someone has a problem with AI writing emails this way they should have a problem with me automating it with code. It's not poetry, it's not a college essay, or a love letter or an apology letter. It's email. There are 35 of them and they are practically identical. Why waste my time writing it all by hand?</p>
+      <p>People will also say the AI will make a mistake. I think they are thinking of hallucination, which is less common now, especially with more advanced models or when it's given context and files, but humans make mistakes too. I used to check everything Claude did meticulously, but it was almost never making mistakes and most of the time the mistake was mine, so my new rule is I only double check if it's irreversible or sensitive. Over time I've come to trust AI tools more and more because they are getting better and better, making mistakes less and less often. They still do dumb things, but it's never random, and I can't think of a single thing that would make me trust it less.</p>
+      <p>I tell my students about the Radiant AI system Bethesda bragged about when Oblivion was first coming out. As the story goes, the developers gave characters jobs and the tools to do them, like a rake for one and a broom for another, then swapped their inventory to see what they would do, and they ended up fighting to the death to get the right tool.<sup class="cite" id="cite-1"><a href="#ref-1">[1]</a></sup> So what we got in the actual game was dumbed down. Stories like this scare people but it's just technology doing what it's told. If AI ever takes over or exterminates humanity it will only be because a human programmed it with a goal and failed to put in a guardrail that says "if you compute that killing humans will achieve your goal, DON'T do that." That was the point of Asimov's laws of robotics. They only do what they are told and take things literally. With more skill and awareness the AI will make less mistakes, and so will the people using it.</p>
+      <p>I will say though that a lot of my time now is spent interacting with Claude, and a lot of that time is me trying to get Claude to automate things the way I want so that I don't have to interact with Claude as much. I don't know if it's working, because I still feel like I'm using Claude all day, but that could be because as my time is freed up I start using it for more things, and I feel like I want to get my money's worth. I've heard there is now a kind of addiction where people realize what is possible and how productive they can be, and just start project after project with AI. I can see how that can be a criticism, but at the same time it's the opposite of the "lazy" argument. This technology gives me energy. I want to try everything, see what I can do, how far I can go with it. This is all still an experiment.</p>
+    </section>
+
+    <section class="box" id="sources">
+      <h2>Sources</h2>
+      <ol class="sources">
+        <li id="ref-1"><a class="back" href="#cite-1">^</a> <a href="https://www.escapistmagazine.com/?p=44251">Chris McMullen, Oblivion NPCs Brought Their World to Life, Then They Nearly Killed It (The Escapist, March 2021)</a>: retells the story. A designer described a character killing another for its rake, and a programmer confirmed they had to stop characters attacking each other. The writer says to take the details with a pinch of salt.</li>
+      </ol>
+      <h3>Further reading</h3>
+      <ul class="sources">
+        <li><a href="https://digitaleconomy.stanford.edu/publication/generative-ai-at-work">Brynjolfsson, Li and Raymond, Generative AI at Work (2025)</a>: about 5,000 customer support agents. AI help raised output about 15%, and over 30% for the newest workers. Experienced workers barely gained.</li>
+        <li><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">METR, experienced open source developers study (July 2025)</a>: 16 skilled developers were 19% slower with AI tools, but believed they were 20% faster.</li>
+      </ul>
+    </section>
+
+    <nav class="pager"><a href="../">All topics</a> <a href="../creativity-and-art/">Next: Creativity and Art</a></nav>
+  </main>
+  <script src="/sky.js"></script>
+</body>
+</html>

@@ -122,7 +122,6 @@
 
     .sources li { margin-bottom: 8px; color: var(--muted); }
     ol.sources { padding-left: 28px; }
-    .box h4 { margin: 14px 0 6px; font-size: 0.95rem; color: var(--muted); }
 
     /* Wikipedia-style citations: a small [1] that jumps to the source. */
     sup.cite { font-size: 0.7em; line-height: 0; }
@@ -130,3 +129,10 @@
     a.back { text-decoration: none; margin-right: 4px; }
     .sources li:target, sup.cite:target { background: #2c323d; }
     sup.cite, .sources li { scroll-margin-top: 16px; }
+
+    /* A subheading inside an essay. */
+    .box p + h3, .box blockquote + h3 { margin-top: 22px; color: #e8ebf2; font-size: 1.05rem; }
+
+    /* All topics and Next, under an essay. */
+    .pager { display: flex; justify-content: space-between; margin: 4px 2px 24px; }
+    .pager a { color: var(--automation); }

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creativity and Art · Thinking Out Loud About AI · Frankie's Projects</title>
+  <meta name="description" content="Frankie on AI: Creativity and Art.">
+  <link rel="icon" type="image/png" href="../../../logo/logo-64.png">
+  <link rel="stylesheet" href="/shell.css">
+  <style>
+    /* Same dark theme as the front page. Automation's color is teal.
+       This file is read by build_ai_pages.py; edit it here, not in the pages. */
+    :root {
+      color-scheme: dark;
+      --bg: #04050f;   /* top band of the sky, shows before sky.js draws */
+      --card: #1b1f27;
+      --text: #e8ebf1;
+      --muted: #9aa3b5;
+      --border: #2c323d;
+      --automation: #3cc3d4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+
+    main header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 0 0 28px;
+    }
+
+    /* 32x32 pixel art, shown at exactly 2x with no blur. */
+    .pixel {
+      width: 64px;
+      height: 64px;
+      image-rendering: pixelated;
+      flex-shrink: 0;
+    }
+
+    .label {
+      color: var(--automation);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    main header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    main header p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* A box with Automation's color down its left side. */
+    .box {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--automation);
+      border-radius: 10px;
+      padding: 16px 20px 18px;
+      margin-bottom: 16px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .box h2 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+    }
+
+    .box p { margin: 0 0 12px; }
+    .box p:last-child { margin-bottom: 0; }
+    .muted { color: var(--muted); }
+
+    a.box:hover h2 { color: var(--automation); }
+
+    /* Not built yet: faded, not a link. */
+    .soon > * { opacity: 0.5; }
+
+    /* Text that sits on the sky gets a dark pixel outline, so a passing cloud never hides it. */
+    main header {
+      text-shadow: 2px 0 0 #04050f, -2px 0 0 #04050f, 0 2px 0 #04050f, 0 -2px 0 #04050f;
+    }
+
+    .updated {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: -2px 0 12px;
+    }
+
+    .box h3 {
+      margin: 18px 0 8px;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    /* A #link lands with a little room above the box. */
+    .box { scroll-margin-top: 16px; }
+
+    blockquote {
+      margin: 0 0 12px;
+      padding-left: 14px;
+      border-left: 3px solid var(--border);
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .box h2 + ul { margin-top: 8px; }
+    .box ul { margin: 0; padding-left: 20px; }
+    .box li a { color: var(--automation); }
+
+
+    .sources li { margin-bottom: 8px; color: var(--muted); }
+    ol.sources { padding-left: 28px; }
+
+    /* Wikipedia-style citations: a small [1] that jumps to the source. */
+    sup.cite { font-size: 0.7em; line-height: 0; }
+    sup.cite a { color: var(--automation); text-decoration: none; }
+    a.back { text-decoration: none; margin-right: 4px; }
+    .sources li:target, sup.cite:target { background: #2c323d; }
+    sup.cite, .sources li { scroll-margin-top: 16px; }
+
+    /* A subheading inside an essay. */
+    .box p + h3, .box blockquote + h3 { margin-top: 22px; color: #e8ebf2; font-size: 1.05rem; }
+
+    /* All topics and Next, under an essay. */
+    .pager { display: flex; justify-content: space-between; margin: 4px 2px 24px; }
+    .pager a { color: var(--automation); }
+  </style>
+</head>
+<body>
+  <script src="/shell.js"></script>
+  <main>
+    <header>
+      <img class="pixel ai" src="../../../icons/automation.png" alt="">
+      <div>
+        <h1>Creativity and Art</h1>
+        <p><a href="../">Thinking Out Loud About AI</a></p>
+      </div>
+    </header>
+
+    <section class="box" id="creativity-and-art">
+      <h2>Creativity and Art</h2>
+      <p class="updated">Last updated December 11, 2026</p>
+      <p>I've had an idea for a fictional world with original characters for a long time. I don't know how to draw, so until now what I've had in my head has stayed in my head or only been a text description. Now with this technology I can see my world come to life. I'm not making any money off it, and I am not claiming I drew any of these images by hand. I know I could if I put the time and effort into learning to draw, and maybe I will some day, but I have a full time job and other responsibilities, other hobbies and passions, etc, and honestly drawing is just not one of them right now.</p>
+      <p>These are my ideas though, these are my characters and this is my setting. AI didn't invent the idea, it just allowed me to take what was in my head and show it to me. I thought this was the stuff of science fiction, and it feels like the first step in Star Trek's holodeck.</p>
+      <p>When I first saw AI images I was disappointed and didn't use them. When I tried again a year later I was impressed. Other than the models just getting better I found the solution was to have a conversation with one model, give it context about the world and make lore decisions about clothing, a style guide, rules, etc. I had Claude create an art prompt generator as a tool I could use, and Claude walked me through how to fix the prompts to get the result I wanted. That was a game changer, and now my prompts generate consistent and accurate images.</p>
+      <p>Consistency was the biggest problem and that's mostly solved, at least for 2D non-pixel art. Every model handles everything differently, and Claude is bad at pixel art so I tried Pixel Lab, but it's not good at anything small and won't make anything smaller than 32x32, so those I have to do by hand, and anything I do by hand it can animate. I'm just starting to explore 3D and it's a challenge, and I'm trying to see how much I can automate before I am forced to learn Blender.</p>
+      <p>This is the part I think people may find weird about me. Most people would say learn, do it yourself, and that has merit and I don't disagree, but the coding teacher who wonders about the future of coding education and careers, and the curious technology enthusiast in me, is compelled to see just how far I can go with automation. I'm trying to push it to the limits on purpose. I think maybe that's why I get shell shocked when I see people with outdated views about what AI can do, and I'm just a consumer. I admit I might be getting addicted, but that's data too.</p>
+      <p>In Nuitai, the RPG I'm building, what feels most like mine is the game design, the story and the choices about what will happen, how and why. I have full control of the music, the battle system, the story direction and the level design. What feels less like mine, at least less than I'd like, is the visual art direction, because I don't have skills in that department and so I rely on free assets and AI generation, although some of the pixel work I do by hand.</p>
+      <p>I have an idea in my head but obviously it's not 100%, so the AI might be filling in details that I accept. There are details I realize I didn't think about that it asks me about, which is a good thing because now there are things I have to decide, but that probably means it's making decisions I'm not thinking about.</p>
+      <p>I also noticed it is biased, so anything that is not included in a prompt it decides for itself. My characters have dark skin, and it tends toward light skin. If I don't mention skin color it always makes them light skinned, every time, and I have to be specific about curly vs straight hair, etc. There is also prompt fatigue, and I make compromises out of frustration. After a while sometimes I'm like "it's fine I'll fix it later" and then I never do and it becomes canon. Even before AI sometimes mistakes or glitches became canon.</p>
+      <p>So I can see a danger here in the creative process. But I imagine it would be the same thing with a human, and in fact I know it would be. I've gone through this with a friend who could draw. I gave her my story idea and what she drew wasn't exactly what I wanted, but I just accepted it. I wasn't about to tell her to keep redrawing it over and over.</p>
+      <p>Most of my exhaustion with AI hate is with the hate for AI art, since that's the form it often takes. A great deal of the AI discourse online is about visual art, and it's sparking debate about what counts as art. It was never something I was personally invested in, but it's in my feed and I'm forced to think about it, and I can tell it's bringing out the worst in people. I remember when Roger Ebert said video games can never be art<sup class="cite" id="cite-1"><a href="#ref-1">[1]</a></sup>, and the response from people was to send him minimalist indie games like Flower or Braid instead of games with good storytelling or cinematic quality, when he was reviewing and lauding movies like Alien and Apocalypse Now, not The Red Balloon. I feel like the entire discussion is a waste of time.</p>
+      <p>What I think they really mean is that AI art lacks value because it didn't take the same effort or skill as picking up a pencil. I would agree with them if everyone using AI to generate images was bragging about art they made, calling themselves an artist and entering art contests, but I think most people are just having fun. It's great for concept art, and it's satisfying to wave a magic wand and see an image in my head materialize before me.</p>
+      <p>If I showed that to someone because I thought it was neat or wanted to know what they think, and they replied that I didn't make that, the computer did, I would think they weren't the most pleasant person. I think it's unfortunate that I feel there is now a taboo about sharing something I made with AI. It's the attitude, and the pat on the back that seems to come with speaking out against AI, that rubs me the wrong way. This is an emotional reaction, but it has a repellent effect on me toward their side of the debate. People have always said a side can have an image problem regardless of the value of its arguments, and I've always tried to dismiss that because it shouldn't matter or affect the value of the argument, but now I'm feeling it myself.</p>
+      <p>I don't know enough about how the models are trained to give the most informed answer, but I'm skeptical. Everything is derivative ultimately, and if I developed a style from learning and imitating other artists, I don't think anyone would call that stealing. Stealing to me would be if I tried to pass off someone else's work as my own, even if I just made a few edits and then slapped my name on it. The AI learned how to draw by looking at large amounts of a variety of human art, and then a human prompts for what they want and something original comes out. By original I don't mean good, or not derivative, or praise worthy, but something that wouldn't turn up in a Google search because it didn't exist before.</p>
+      <p>There are cases that do feel wrong to me, like someone typing a living artist's name to copy their style, or selling the output. I personally haven't seen that, but I'm sure it's happened. That is not what I see people protesting though, and I think the whole thing is overblown. I saw a funny edit of a video, most likely made with AI, and one of the comments said they stole the video. This person was not trying to pass the video off as their own, they were making their own version of a meme, which is what happens with memes all the time. If they did it with Photoshop no one would say they stole it, but because they used AI to make a funny version it turned into a copyright debate. I once asked someone what if a person doesn't profit off it, doesn't claim it's theirs, discloses AI use and is just doing it for fun or concept art, even if it's private and never made public, and they still said it was stealing from artists. At this point if a kid drew a picture of Moana in her bedroom she'd be stealing from Disney.</p>
+    </section>
+
+    <section class="box" id="sources">
+      <h2>Sources</h2>
+      <ol class="sources">
+        <li id="ref-1"><a class="back" href="#cite-1">^</a> <a href="https://www.rogerebert.com/roger-ebert/video-games-can-never-be-art">Roger Ebert, Video games can never be art (April 2010)</a>: the blog post where he said it, and the start of a long argument with gamers.</li>
+      </ol>
+      <h3>Further reading</h3>
+      <ul class="sources">
+        <li>Ted Chiang, <em>Why A.I. Isn't Going to Make Art</em> (The New Yorker, August 2024): the best-known case against. Art is a pile of small choices, and AI makes them for you.</li>
+        <li><a href="https://www.npr.org/2024/12/09/g-s1-37521/writer-ted-chiang-ai-grappling-big-ideas">Ted Chiang on NPR (December 2024)</a>: an interview where he explains it in plain speech.</li>
+        <li>Matteo Wong, <em>Ted Chiang Is Wrong About AI Art</em> (The Atlantic, September 2024): the reply. AI art is real art, just not revolutionary.</li>
+        <li><a href="https://www.copyright.gov/ai/">U.S. Copyright Office, Generative AI Training report (May 2025)</a>: the government's view on whether training on copyrighted work is legal. Short answer: it depends, case by case.</li>
+      </ul>
+    </section>
+
+    <nav class="pager"><a href="../">All topics</a> <a href="../education/">Next: Education</a></nav>
+  </main>
+  <script src="/sky.js"></script>
+</body>
+</html>

@@ -43,7 +43,7 @@
     }
     const open = here.startsWith(p.link);
     const list = (p.subs || []).map((s) =>
-      `<li><a href="${s.link}"${here === s.link ? ' class="on"' : ""}${words(s.name, s.about)}>${s.name}</a></li>`).join("");
+      `<li><a href="${s.link}"${here.startsWith(s.link) ? ' class="on"' : ""}${words(s.name, s.about)}>${s.name}</a></li>`).join("");
     return `<div class="shell-item${open ? " open" : ""}" style="--c:${p.color}">` +
       `<a href="${p.link}"${here === p.link ? ' class="on"' : ""}${tip}>${img}${p.name}</a>` +
       (list ? `<ul>${list}</ul>` : "") + `</div>`;
