@@ -12,6 +12,7 @@ specific to this repo. `PHILOSOPHY.md` outranks both of the rule files below.
 | `HANDOFF.md` | The last session and what is next. Rewritten at clock out. |
 | `index.html` | The front page. |
 | `music/` | The Music page and the songs and scores it plays. |
+| `automation/` | The Automation section. `thinking-out-loud/` is built from the private draft by `tools/build_ai_pages.py`. |
 | `icons/` | The six 32x32 card icons. |
 | `sky.js` | The night sky and cloud button behind every page. |
 | `logo/` | The logo: `build.py` and `logo.py` draw it, the `.png` files are drafts and finals. |
@@ -21,6 +22,7 @@ specific to this repo. `PHILOSOPHY.md` outranks both of the rule files below.
 | `rules/sessions.md` | Pointers to the clock in and clock out skills. |
 | `rules/machines.md` | Machines and auto-sync. |
 | `tools/sync.py` | Auto-sync. Same as every other repo; its guard blocks keys and secrets. |
+| `tools/build_ai_pages.py` | Builds the Thinking Out Loud About AI page from `claude-workspace`'s draft. Styles in `tools/ai_pages.css`. |
 | `inbox/` | What Frankie drops in. Never syncs (public repo). Filed and emptied at clock in or out. |
 | `outbox/` | Finished things that have to leave the repo. Empty is normal. |
 | `archive/` | Old handoffs. |
