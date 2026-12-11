@@ -3,6 +3,22 @@
 The session that opened the Automation section. The handoff before this one is
 `archive/HANDOFF-2026-12-10-site.md`; its "Next" list still stands.
 
+## Since then, same day, work PC (not a clock out)
+
+Nothing on the site changed. All of this is notes.
+
+- **His voice guide exists:** `docs/thinking-out-loud/voice.md` in `claude-workspace`. Read all of
+  it before writing or editing his text. It also says how the essays get written from here on,
+  and it ends with the questions still open for Frankie.
+- **How it was built:** the draft's history in `claude-workspace` separates his typing ("auto-sync"
+  commits) from Claude's edits (commits with a message). Keep it that way: commit any edit Claude
+  makes to the draft at once, with a message.
+- **The r/aiwars thread is filed** in the same folder, as a PDF and as notes sorted for the
+  Creativity and Art section. The draft's Notes don't mention it yet, because the draft was open
+  in his editor. The r/antiai PDF hasn't been dropped.
+- **The degree line in the Introduction** was asked about and answered on 12/11. His wording
+  stands; don't raise it again.
+
 ## What exists now (all live and checked)
 
 - **Front page:** the Automating with AI card is a link to `/automation/` ("Read").
@@ -42,10 +58,11 @@ own words (outside a link's title) and name the line. Not built; propose it.
 
 ## Next
 
-1. File the two Reddit PDFs from the claude-workspace inbox and add what's useful to the
-   draft's notes.
-2. Frankie writes Productivity next, from the plan in its notes (memory and executive dysfunction,
-   Claude as secretary, "what do people even use it for", the Star Trek computer and holodeck).
+1. Point the draft's Creativity and Art notes at the filed thread notes, once the draft isn't
+   open in his editor. File the r/antiai PDF the same way when he drops it.
+2. Productivity is next. Frankie gives his thoughts and they get organized the way the voice
+   guide says. The plan already in its notes is a start (memory and executive dysfunction, Claude
+   as secretary, "what do people even use it for", the Star Trek computer and holodeck).
 3. The Kid Who Loved Robots still needs the part it started with (excited, alone in it, the
    taboo), and the clanker skits. He may move the robot rights part to its own section.
 4. The book list at the bottom of the draft isn't published. Ask if it goes on the page.
