@@ -1,4 +1,4 @@
-# Handoff, Fri 2026-12-11, cloud session, clocked out 3:05 PM
+# Handoff, Fri 2026-12-11, cloud session, clocked out 3:00 PM
 
 The session that gave the site Nuitai's sidebar and a What's new front page, and put two more
 games in Game Corner. The handoff before this one is `archive/HANDOFF-2026-12-11-voice.md`; its
