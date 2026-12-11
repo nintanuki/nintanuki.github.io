@@ -7,7 +7,7 @@ stand.
 ## What exists now
 
 - **Live and checked:** `automation/thinking-out-loud/` has three written sections: Introduction,
-  The Kid Who Loved Robots, and Productivity (new today, about 1,300 words). The other four say
+  The Kid Who Loved Robots, and Productivity (new today, about 1,500 words). The other four say
   "Not written yet". The Education box gained its sources list today, because they were already
   in the draft.
 - **Voice guide:** `docs/thinking-out-loud/voice.md` in `claude-workspace`. Read all of it
