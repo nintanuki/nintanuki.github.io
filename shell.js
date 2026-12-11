@@ -9,30 +9,43 @@
   if (localStorage.getItem("ai-art") === "off") root.dataset.art = "off";
 
   // The menu: each project by its kind, as the old front page cards labeled them (Frankie, 12/11).
-  // Each entry: name, link, color, icon, made with AI.
-  // A link of null means "coming soon": shown faded, not clickable.
+  // Pointing at an entry shows the project's name and its description beside it.
+  // link: null means "coming soon": shown faded, not clickable. ai: the icon was made with AI.
   const PROJECTS = [
-    ["Ants", "/ant-sim/", "#ff6f66", "ants.png", false],
-    ["Automation", "/automation/", "#3cc3d4", "automation.png", true,
-      [["Thinking Out Loud About AI", "/automation/thinking-out-loud/"]]],
-    ["Education", null, "#6cc870", "education.png", true],
-    ["Games", "/arcade-cabinet/", "#ff8a4c", "games.png", true],
-    ["Music", "/music/", "#db7be6", "music.png", true],
-    ["Worldbuilding", "/nuitai/", "#6fa8ff", "worldbuilding.png", true],
+    { name: "Ants", link: "/ant-sim/", color: "#ff6f66", icon: "ants.png", ai: false,
+      title: "AmpS", about: "A love letter to SimAnt and a kid friendly Wiki with facts about ants." },
+    { name: "Automation", link: "/automation/", color: "#3cc3d4", icon: "automation.png", ai: true,
+      title: "Automating with AI", about: "A journal of how I use AI to automate my work, my hobbies and my life.",
+      subs: [{ name: "Thinking Out Loud About AI", link: "/automation/thinking-out-loud/",
+        about: "My developing view on the debate around AI: education, the environment, jobs, art and more." }] },
+    { name: "Education", link: null, color: "#6cc870", icon: "education.png", ai: true,
+      title: "For Teachers", about: "Guides, tutorials, classroom games and ideas. Coming soon." },
+    { name: "Games", link: "/arcade-cabinet/", color: "#ff8a4c", icon: "games.png", ai: true,
+      title: "Game Corner", about: "Games made in Python with Pygame. Play them right in your browser." },
+    { name: "Music", link: "/music/", color: "#db7be6", icon: "music.png", ai: true,
+      title: "Music", about: "Songs and soundtracks I've made." },
+    { name: "Worldbuilding", link: "/nuitai/", color: "#6fa8ff", icon: "worldbuilding.png", ai: true,
+      title: "Nuitai", about: "A tropical seafaring adventure where movement is magic." },
   ];
 
   const here = location.pathname.replace(/index\.html$/, "");
 
-  function entry([name, link, color, icon, ai, subs]) {
-    const img = `<img class="${ai ? "ai" : ""}" src="/icons/${icon}" alt="">`;
-    if (!link) {
-      return `<div class="shell-item soon" style="--c:${color}"><span>${img}${name}<small>soon</small></span></div>`;
+  // The words the hover box shows, kept on the entry itself.
+  function words(title, about) {
+    return ` data-title="${title}" data-about="${about.replace(/"/g, "&quot;")}"`;
+  }
+
+  function entry(p) {
+    const img = `<img class="${p.ai ? "ai" : ""}" src="/icons/${p.icon}" alt="">`;
+    const tip = words(p.title, p.about);
+    if (!p.link) {
+      return `<div class="shell-item soon" style="--c:${p.color}"><span${tip}>${img}${p.name}<small>soon</small></span></div>`;
     }
-    const open = here.startsWith(link);
-    const list = (subs || []).map(([n, l]) =>
-      `<li><a href="${l}"${here === l ? ' class="on"' : ""}>${n}</a></li>`).join("");
-    return `<div class="shell-item${open ? " open" : ""}" style="--c:${color}">` +
-      `<a href="${link}"${here === link ? ' class="on"' : ""}>${img}${name}</a>` +
+    const open = here.startsWith(p.link);
+    const list = (p.subs || []).map((s) =>
+      `<li><a href="${s.link}"${here === s.link ? ' class="on"' : ""}${words(s.name, s.about)}>${s.name}</a></li>`).join("");
+    return `<div class="shell-item${open ? " open" : ""}" style="--c:${p.color}">` +
+      `<a href="${p.link}"${here === p.link ? ' class="on"' : ""}${tip}>${img}${p.name}</a>` +
       (list ? `<ul>${list}</ul>` : "") + `</div>`;
   }
 
@@ -76,6 +89,26 @@
   });
   artLabel();
   // The animation button is wired up by sky.js, which owns the clouds.
+
+  // The hover box: one box, moved beside whichever entry the mouse (or keyboard) is on.
+  const tip = document.createElement("div");
+  tip.className = "shell-tip";
+  tip.setAttribute("role", "tooltip");
+  document.body.append(tip);
+  function showTip(el) {
+    const box = el.getBoundingClientRect();
+    tip.innerHTML = `<b>${el.dataset.title}</b>${el.dataset.about}`;
+    tip.style.top = box.top + "px";
+    tip.style.left = document.getElementById("shell").getBoundingClientRect().right + 10 + "px";
+    tip.style.borderColor = getComputedStyle(el.closest(".shell-item")).getPropertyValue("--c");
+    tip.classList.add("on");
+  }
+  document.querySelectorAll(".shell [data-about]").forEach((el) => {
+    el.addEventListener("mouseenter", () => showTip(el));
+    el.addEventListener("focus", () => showTip(el));
+    el.addEventListener("mouseleave", () => tip.classList.remove("on"));
+    el.addEventListener("blur", () => tip.classList.remove("on"));
+  });
 
   // On a phone the sidebar hides behind the Menu button and slides in.
   const body = document.body;

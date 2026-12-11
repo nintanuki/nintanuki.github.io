@@ -84,3 +84,15 @@ html[data-art="off"] .ai { display: none !important; }
   body.menu-open .shell-shade { display: block; position: fixed; inset: 80px 0 0 0; background: rgb(0 0 0 / .5); z-index: 10; }
   body.shelled > main { margin-top: 80px; }
 }
+
+/* The hover box beside a menu entry: the project's name and what it is. */
+.shell-tip {
+  position: fixed; z-index: 40; max-width: 280px; padding: 8px 12px; pointer-events: none;
+  background: #1b1f27; color: #9aa3b5; border: 1px solid; border-left-width: 5px; border-radius: 8px;
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  box-shadow: 0 6px 18px rgb(0 0 0 / .4); display: none;
+}
+.shell-tip.on { display: block; }
+.shell-tip b { display: block; color: #e8ebf1; font-size: 15px; }
+/* No hover on a phone, so no box. */
+@media (max-width: 860px) { .shell-tip { display: none !important; } }
