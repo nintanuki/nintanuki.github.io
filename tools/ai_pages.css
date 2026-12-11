@@ -95,15 +95,24 @@
     .soon > * { opacity: 0.5; }
 
     /* Text that sits on the sky gets a dark pixel outline, so a passing cloud never hides it. */
-    header, .back, .updated {
+    header, .back {
       text-shadow: 2px 0 0 #04050f, -2px 0 0 #04050f, 0 2px 0 #04050f, 0 -2px 0 #04050f;
     }
 
     .updated {
       color: var(--muted);
       font-size: 0.9rem;
-      margin: -16px 0 20px;
+      margin: -2px 0 12px;
     }
+
+    .box h3 {
+      margin: 18px 0 8px;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    /* A #link lands with a little room above the box. */
+    .box { scroll-margin-top: 16px; }
 
     blockquote {
       margin: 0 0 12px;
@@ -117,21 +126,5 @@
     .box ul { margin: 0; padding-left: 20px; }
     .box li a { color: var(--automation); }
 
-    /* Previous and next page links. */
-    .pager {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      margin-top: 8px;
-    }
-
-    .pager a {
-      color: var(--automation);
-      text-decoration: none;
-      text-shadow: 2px 0 0 #04050f, -2px 0 0 #04050f, 0 2px 0 #04050f, 0 -2px 0 #04050f;
-    }
-
-    .pager a:last-child { margin-left: auto; }
-    .pager a:hover { text-decoration: underline; }
 
     .sources li { margin-bottom: 8px; color: var(--muted); }

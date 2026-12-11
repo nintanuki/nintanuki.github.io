@@ -1,13 +1,14 @@
-"""Builds the Thinking Out Loud About AI pages from Frankie's draft file.
+"""Builds the Thinking Out Loud About AI page from Frankie's draft file.
 
-The drafts live in the private claude-workspace repo. Only the text between the two
-"====" bars under each "## Page:" heading is copied here; notes and sources stay private.
+The draft lives in the private claude-workspace repo. For each "## Page:" heading, the
+text between the two "====" bars and the "### Sources" list are copied here. The notes
+stay private.
 
 Run from this repo's root:
     python tools/build_ai_pages.py "../Thinking Out Loud About AI.md"
 
-Each page gets its own folder under automation/thinking-out-loud/. The Introduction is
-the section's front page. A page's "Last updated" date only changes when its text does.
+Everything goes on one page, one box per section. A section's "Last updated" date
+only changes when its text does.
 """
 
 import datetime
@@ -16,23 +17,13 @@ import re
 import sys
 from pathlib import Path
 
-OUT = Path("automation/thinking-out-loud")
-
-# Page title -> folder name. The Introduction is the section's own index page.
-SLUGS = {
-    "Introduction": "",
-    "The Kid Who Loved Robots": "kid-who-loved-robots",
-    "Education": "education",
-    "The Environment": "environment",
-    "Jobs and Livelihoods": "jobs",
-    "Creativity and Art": "creativity-and-art",
-    "Productivity": "productivity",
-}
+PAGE = Path("automation/thinking-out-loud/index.html")
+CSS = Path(__file__).with_name("ai_pages.css").read_text(encoding="utf-8")
 
 
-def read_pages(draft_text):
+def read_sections(draft_text):
     """Return a list of (title, paragraphs, sources) in the order they appear in the draft."""
-    pages = []
+    sections = []
     for chunk in draft_text.split("\n## Page: ")[1:]:
         title = chunk.split("\n", 1)[0].strip()
         # The writing sits between the second and third lines of "====".
@@ -45,8 +36,13 @@ def read_pages(draft_text):
             listing = chunk.split("\n### Sources\n", 1)[1].split("\n---", 1)[0]
             # Each source starts with "- "; its next lines are indented.
             sources = [" ".join(item.split()) for item in re.split(r"^- ", listing, flags=re.M)[1:]]
-        pages.append((title, paragraphs, sources))
-    return pages
+        sections.append((title, paragraphs, sources))
+    return sections
+
+
+def slug(title):
+    """'The Kid Who Loved Robots' -> 'the-kid-who-loved-robots', for #links."""
+    return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
 
 
 def paragraph_html(text):
@@ -65,114 +61,91 @@ def source_html(text):
     return f"        <li>{safe}</li>"
 
 
-def old_date(path, body):
-    """Keep the old date if this page's text hasn't changed."""
-    if not path.exists():
-        return None
-    old = path.read_text(encoding="utf-8")
-    if body not in old:
-        return None
-    match = re.search(r"Last updated ([A-Za-z]+ \d+, \d{4})", old)
-    return match.group(1) if match else None
+def old_date(old_page, section_id, body):
+    """Keep a section's old date if its text hasn't changed."""
+    match = re.search(
+        rf'<section class="box" id="{section_id}">.*?Last updated ([A-Za-z]+ \d+, \d{{4}})(.*?)</section>',
+        old_page,
+        re.S,
+    )
+    if match and body in match.group(2):
+        return match.group(1)
+    return None
 
 
-CSS = Path(__file__).with_name("ai_pages.css").read_text(encoding="utf-8")
-
-
-def build_page(title, paragraphs, sources, pages, index):
-    slug = SLUGS[title]
-    depth = 3 if slug else 2          # how many folders below the site root
-    root = "../" * depth
-    section = "./" if not slug else "../"
-    path = OUT / slug / "index.html"
-
+def section_html(title, paragraphs, sources, old_page):
+    section_id = slug(title)
     if paragraphs:
         body = "\n".join(paragraph_html(p) for p in paragraphs)
-        box = f'    <section class="box">\n{body}\n    </section>'
         d = datetime.date.today()
-        today = f"{d:%B} {d.day}, {d.year}"
-        date = old_date(path, body) or today
-        status = f"Last updated {date}"
+        date = old_date(old_page, section_id, body) or f"{d:%B} {d.day}, {d.year}"
+        status = f'      <p class="updated">Last updated {date}</p>'
     else:
-        box = '    <section class="box"><p class="muted">Not written yet.</p></section>'
+        body = '      <p class="muted">Not written yet.</p>'
         status = ""
 
-    # Previous and next page links along the bottom.
-    links = []
-    if index > 0:
-        prev = pages[index - 1][0]
-        links.append(f'<a href="{section}{SLUGS[prev] + "/" if SLUGS[prev] else ""}">&larr; {prev}</a>')
-    if index < len(pages) - 1:
-        nxt = pages[index + 1][0]
-        links.append(f'<a href="{section}{SLUGS[nxt]}/">{nxt} &rarr;</a>')
-    pager = '    <nav class="pager">' + "".join(links) + "</nav>"
-
-    # The Introduction also lists every page in the section.
-    contents = ""
-    if not slug:
-        items = "\n".join(
-            f'        <li><a href="{SLUGS[t]}/">{t}</a>{"" if p else " <span class=muted>(not written yet)</span>"}</li>'
-            for t, p, _ in pages[1:]
-        )
-        contents = f'\n    <section class="box">\n      <h2>Pages</h2>\n      <ul>\n{items}\n      </ul>\n    </section>\n'
-
-    source_box = ""
+    source_list = ""
     if sources:
         items = "\n".join(source_html(x) for x in sources)
-        source_box = f'\n    <section class="box sources">\n      <h2>Sources</h2>\n      <ul>\n{items}\n      </ul>\n    </section>\n'
+        source_list = f'\n      <h3>Sources</h3>\n      <ul class="sources">\n{items}\n      </ul>'
 
-    back = ("../", "Automating with AI") if not slug else ("../", "Thinking Out Loud About AI")
-    page_title = "Thinking Out Loud About AI" if not slug else f"{title} · Thinking Out Loud About AI"
-    heading = "Thinking Out Loud About AI" if not slug else title
-    sub = "A developing view, not a final answer." if not slug else "Thinking Out Loud About AI"
-    label = "Introduction · " if not slug else ""
-    updated = f'<p class="updated">{label}{status}</p>' if status else ""
+    lines = [f'    <section class="box" id="{section_id}">', f"      <h2>{title}</h2>"]
+    if status:
+        lines.append(status)
+    lines.append(body + source_list)
+    lines.append("    </section>")
+    return "\n".join(lines)
+
+
+def main():
+    sections = read_sections(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    old_page = PAGE.read_text(encoding="utf-8") if PAGE.exists() else ""
+
+    contents = "\n".join(
+        f'        <li><a href="#{slug(t)}">{t}</a>{"" if p else " <span class=muted>(not written yet)</span>"}</li>'
+        for t, p, _ in sections
+    )
+    body = "\n\n".join(section_html(t, p, s, old_page) for t, p, s in sections)
 
     page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{page_title} · Frankie's Projects</title>
+  <title>Thinking Out Loud About AI · Frankie's Projects</title>
   <meta name="description" content="Frankie's developing view on the debate around AI.">
-  <link rel="icon" type="image/png" href="{root}logo/logo-64.png">
+  <link rel="icon" type="image/png" href="../../logo/logo-64.png">
   <style>
 {CSS}  </style>
 </head>
 <body>
   <main>
-    <a class="back" href="{back[0]}">&larr; {back[1]}</a>
+    <a class="back" href="../">&larr; Automating with AI</a>
 
     <header>
-      <img class="pixel" src="{root}icons/automation.png" alt="">
+      <img class="pixel" src="../../icons/automation.png" alt="">
       <div>
-        <h1>{heading}</h1>
-        <p>{sub}</p>
+        <h1>Thinking Out Loud About AI</h1>
+        <p>A developing view, not a final answer.</p>
       </div>
     </header>
 
-    {updated}
+    <nav class="box">
+      <h2>Contents</h2>
+      <ul>
+{contents}
+      </ul>
+    </nav>
 
-{box}
-{contents}{source_box}
-{pager}
+{body}
   </main>
-  <script src="{root}sky.js"></script>
+  <script src="../../sky.js"></script>
 </body>
 </html>
 """
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(page, encoding="utf-8")
-    print(f"{status or 'Not written yet':32} {path}")
-
-
-def main():
-    draft = Path(sys.argv[1]).read_text(encoding="utf-8")
-    pages = read_pages(draft)
-    for i, (title, paragraphs, sources) in enumerate(pages):
-        if title not in SLUGS:
-            sys.exit(f"New page '{title}': add it to SLUGS at the top of this script.")
-        build_page(title, paragraphs, sources, pages, i)
+    PAGE.write_text(page, encoding="utf-8")
+    for t, p, _ in sections:
+        print(f"{'written' if p else 'empty':8} {t}")
 
 
 if __name__ == "__main__":
