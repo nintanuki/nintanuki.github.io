@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="logo/logo-64.png">
   <link rel="stylesheet" href="/shell.css">
   <style>
-    /* Always dark. Each section has one color, used on its stripe, label and button. */
+    /* Always dark. Each project keeps its color, here on its links. */
     :root {
       color-scheme: dark;
       --bg: #04050f;   /* top band of the sky, shows before sky.js draws */
@@ -18,11 +18,8 @@
       --border: #2c323d;
 
       --automation: #3cc3d4;
-      --education: #6cc870;
       --games: #ff8a4c;
       --music: #db7be6;
-      --worldbuilding: #6fa8ff;
-      --ants: #ff6f66;
     }
 
     * { box-sizing: border-box; }
@@ -36,7 +33,7 @@
     }
 
     main {
-      max-width: 960px;
+      max-width: 760px;
       margin: 0 auto;
       padding: 32px 28px 64px;
     }
@@ -53,83 +50,26 @@
       font-size: 2.2rem;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 18px;
-    }
-
-    /* A card. --c is set per card to that section's color. */
-    .card {
-      display: flex;
-      flex-direction: column;
+    /* One box per day, newest first. */
+    .day {
       background: var(--card);
       border: 1px solid var(--border);
-      border-top: 6px solid var(--c);
+      border-left: 6px solid var(--text);
       border-radius: 10px;
-      padding: 18px 20px 20px;
-      color: inherit;
-      text-decoration: none;
-      transition: transform 0.15s, box-shadow 0.15s;
+      padding: 14px 20px 16px;
+      margin-bottom: 16px;
     }
 
-    a.card:hover, a.card:focus-visible {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
-      outline: none;
-    }
-
-    /* 32x32 pixel art icons, shown at exactly 2x with no blur. */
-    .icon {
-      width: 64px;
-      height: 64px;
-      image-rendering: pixelated;
-      margin-bottom: 10px;
-    }
-
-    .label {
-      color: var(--c);
-      font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .card h2 {
-      margin: 4px 0 8px;
-      font-size: 1.35rem;
-    }
-
-    .card p {
-      margin: 0 0 16px;
+    .day h2 {
+      margin: 0 0 6px;
+      font-size: 1.1rem;
       color: var(--muted);
-      flex-grow: 1;
     }
 
-    .button {
-      align-self: flex-start;
-      background: var(--c);
-      color: var(--card);
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 6px;
-    }
-
-    /* Greyed out: not built yet. Keeps its color, just faded, and isn't a link. */
-    .soon {
-      cursor: default;
-    }
-
-    /* Fade what's inside, not the card itself, so the sky never shows through. */
-    .soon > * {
-      opacity: 0.5;
-    }
-
-    .soon .button {
-      background: transparent;
-      color: var(--c);
-      border: 1px solid var(--c);
-    }
+    .day ul { margin: 0; padding-left: 20px; }
+    .day li { margin: 4px 0; }
+    /* Each link is in its project's color. */
+    .day a { color: var(--c, var(--text)); }
 
     /* Text that sits on the sky gets a dark pixel outline, so a passing cloud never hides it. */
     main header {
@@ -141,58 +81,33 @@
   <script src="/shell.js"></script>
   <main>
     <header>
-      <h1>Projects</h1>
+      <h1>What's new</h1>
     </header>
 
-    <div class="grid">
-      <a class="card" href="/ant-sim/" style="--c: var(--ants)">
-        <img class="icon" src="icons/ants.png" alt="">
-        <span class="label">Ants</span>
-        <h2>AmpS</h2>
-        <p>A love letter to SimAnt and a kid friendly Wiki with facts about ants.</p>
-        <span class="button">Watch</span>
-      </a>
+    <!-- Newest first. Add a line here whenever something ships. -->
+    <section class="day">
+      <h2>December 11, 2026</h2>
+      <ul>
+        <li>A new look: a menu on the left of every page, with switches to hide the AI art and stop the clouds, and a <a href="/credits/">Credits and legal</a> page.</li>
+        <li><a href="/arcade-cabinet/" style="--c: var(--games)">Game Corner</a>: Ms. Fishy and Game of the Amazons added, plus a link to play Nuitai.</li>
+        <li><a href="/automation/thinking-out-loud/#productivity" style="--c: var(--automation)">Thinking Out Loud About AI</a>: the Productivity section.</li>
+        <li><a href="/automation/" style="--c: var(--automation)">Automating with AI</a> opened, with the first two sections of <a href="/automation/thinking-out-loud/" style="--c: var(--automation)">Thinking Out Loud About AI</a>: the Introduction and The Kid Who Loved Robots.</li>
+      </ul>
+    </section>
 
-      <a class="card" href="/automation/" style="--c: var(--automation)">
-        <img class="icon ai" src="icons/automation.png" alt="">
-        <span class="label">Automation</span>
-        <h2>Automating with AI</h2>
-        <p>A journal of how I use AI to automate my work, my hobbies and my life.</p>
-        <span class="button">Read</span>
-      </a>
+    <section class="day">
+      <h2>December 10, 2026</h2>
+      <ul>
+        <li>This site opened, with a <a href="/music/" style="--c: var(--music)">Music</a> page: four songs from Nuitai with their sheet music.</li>
+      </ul>
+    </section>
 
-      <div class="card soon" style="--c: var(--education)">
-        <img class="icon ai" src="icons/education.png" alt="">
-        <span class="label">Education</span>
-        <h2>For Teachers</h2>
-        <p>Guides, tutorials, classroom games and ideas.</p>
-        <span class="button">Coming soon</span>
-      </div>
-
-      <a class="card" href="/arcade-cabinet/" style="--c: var(--games)">
-        <img class="icon ai" src="icons/games.png" alt="">
-        <span class="label">Games</span>
-        <h2>Game Corner</h2>
-        <p>Games made in Python with Pygame. Play them right in your browser.</p>
-        <span class="button">Play</span>
-      </a>
-
-      <a class="card" href="/music/" style="--c: var(--music)">
-        <img class="icon ai" src="icons/music.png" alt="">
-        <span class="label">Music</span>
-        <h2>Music</h2>
-        <p>Songs and soundtracks I've made.</p>
-        <span class="button">Listen</span>
-      </a>
-
-      <a class="card" href="/nuitai/" style="--c: var(--worldbuilding)">
-        <img class="icon ai" src="icons/worldbuilding.png" alt="">
-        <span class="label">Worldbuilding</span>
-        <h2>Nuitai</h2>
-        <p>A tropical seafaring adventure where movement is magic.</p>
-        <span class="button">Explore</span>
-      </a>
-    </div>
+    <section class="day">
+      <h2>October 18, 2026</h2>
+      <ul>
+        <li><a href="/arcade-cabinet/" style="--c: var(--games)">Game Corner</a>: Star Hero, Dungeon Digger, Typing Hero and Digital Logic Simulator became playable in the browser.</li>
+      </ul>
+    </section>
   </main>
   <script src="/sky.js"></script>
 </body>
