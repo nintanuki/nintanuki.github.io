@@ -5,9 +5,10 @@ work PC.
 
 ## The front page
 
-One page, `index.html`, plus `music/` and `automation/`. A retro night sky (`sky.js`) behind both. Six cards in
-alphabetical order, each with its own color and a 32x32 pixel icon (`icons/`). Five link out,
-one is greyed out as "soon":
+`index.html` is a "What's new" list, newest first, one box per day (Frankie, 12/11); add a line
+whenever something ships. The projects are in the sidebar (`shell.js`), named by kind (Ants,
+Automation, Education, Games, Music, Worldbuilding), each with its color and a 32x32 icon
+(`icons/`). A retro night sky (`sky.js`) behind every page. Five link out, one is "soon":
 
 | Card | Links to | Repo |
 |---|---|---|
@@ -64,6 +65,10 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
   the projects as a menu, and at its foot an AI art switch, an animation switch (the clouds), and
   "Credits and legal" with the date. Drawn by `shell.js` and `shell.css`. The credits page is
   `credits/`.
+- **Front page is "What's new"** (12/11), not cards: the sidebar already lists the projects, and a
+  big logo wouldn't look good. Entries before 12/11 were rebuilt from the git history.
+- **Sidebar names are the kinds** (12/11): Ants, Automation, Education, Games, Music,
+  Worldbuilding, not the project names.
 - Claude's choices with the sidebar (12/11): the AI art switch hides the five PixelLab icons and
   the logo (its tail is PixelLab's); the ant stays. The date is when Pages last published, read
   from the browser. The back links and the front page's big logo header went, since the sidebar

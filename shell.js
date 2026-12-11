@@ -8,16 +8,17 @@
   const root = document.documentElement;
   if (localStorage.getItem("ai-art") === "off") root.dataset.art = "off";
 
-  // The menu, in the front page's order. Each entry: name, link, color, icon, made with AI.
+  // The menu: each project by its kind, as the old front page cards labeled them (Frankie, 12/11).
+  // Each entry: name, link, color, icon, made with AI.
   // A link of null means "coming soon": shown faded, not clickable.
   const PROJECTS = [
-    ["AmpS", "/ant-sim/", "#ff6f66", "ants.png", false],
-    ["Automating with AI", "/automation/", "#3cc3d4", "automation.png", true,
+    ["Ants", "/ant-sim/", "#ff6f66", "ants.png", false],
+    ["Automation", "/automation/", "#3cc3d4", "automation.png", true,
       [["Thinking Out Loud About AI", "/automation/thinking-out-loud/"]]],
-    ["For Teachers", null, "#6cc870", "education.png", true],
-    ["Game Corner", "/arcade-cabinet/", "#ff8a4c", "games.png", true],
+    ["Education", null, "#6cc870", "education.png", true],
+    ["Games", "/arcade-cabinet/", "#ff8a4c", "games.png", true],
     ["Music", "/music/", "#db7be6", "music.png", true],
-    ["Nuitai", "/nuitai/", "#6fa8ff", "worldbuilding.png", true],
+    ["Worldbuilding", "/nuitai/", "#6fa8ff", "worldbuilding.png", true],
   ];
 
   const here = location.pathname.replace(/index\.html$/, "");
