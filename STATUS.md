@@ -5,14 +5,14 @@ work PC.
 
 ## The front page
 
-One page, `index.html`, plus `music/`. A retro night sky (`sky.js`) behind both. Six cards in
-alphabetical order, each with its own color and a 32x32 pixel icon (`icons/`). Four link out,
-two are greyed out as "soon":
+One page, `index.html`, plus `music/` and `automation/`. A retro night sky (`sky.js`) behind both. Six cards in
+alphabetical order, each with its own color and a 32x32 pixel icon (`icons/`). Five link out,
+one is greyed out as "soon":
 
 | Card | Links to | Repo |
 |---|---|---|
 | AmpS (ants) | `/ant-sim/` | `nintanuki/ant-sim`, private, Pages on |
-| Automating with AI | soon | own repo later: AI workflow journal and wiki |
+| Automating with AI | `/automation/` | this repo; drafts in `claude-workspace` (private) |
 | For Teachers | soon | own repo later: guides, tutorials, games, ideas |
 | Game Corner | `/arcade-cabinet/` | `nintanuki/arcade-cabinet` |
 | Music | `/music/` | this repo; songs copied from `nuitai/music/` |
@@ -41,6 +41,21 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
 - Music page with four of his Nuitai songs and their scores. (12/10)
 - Sky: banded night (version A), dark, near black at the bottom, half the clouds, with a
   button to start and stop them; default follows the computer's reduce-motion setting. (12/10)
+- **Automation section** (12/11): three parts, How I Use AI, Guides and Tutorials, and
+  **Thinking Out Loud About AI**, his developing view on the AI debate with as much nuance and
+  fairness as he can. He writes it himself; Claude scaffolds, gives sources and edits on request.
+- Thinking Out Loud is **one page**, not a page per topic. Order: Introduction, The Kid Who Loved
+  Robots, Productivity, Creativity and Art, Education, Jobs and Livelihoods, The Environment
+  (environment last). Empty sections are published as "Not written yet", with their sources.
+  (12/11)
+- Drafts live in one file at the root of the private `claude-workspace` repo, so he can write from
+  any machine. (12/11)
+- Name the groups wary of AI by what they care about, not left or right: "teachers,
+  environmentalists, people who distrust big tech companies, and fellow nerds who play tabletop
+  RPGs." The ADHD mention stays public. (12/11)
+- Deliberate, keep as written: the "hard R" comparison for "clanker", and the whole Deacon quote
+  from Fallout 4. (12/11)
+- Claude's one-line source summaries go public with the sources. (Claude's choice, 12/11)
 
 ## Limits to remember
 
