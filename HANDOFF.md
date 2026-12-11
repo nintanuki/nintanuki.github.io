@@ -1,61 +1,62 @@
-# Handoff, Fri 2026-12-11, work PC, clocked out 12:57 PM
+# Handoff, Fri 2026-12-11, cloud session, clocked out 2:50 PM
 
-The session that wrote Frankie's voice guide and published Productivity. The handoff before this
-one is `archive/HANDOFF-2026-12-11-automation.md`; its notes on how the page is built still
-stand.
+The session that gave the site Nuitai's sidebar and a What's new front page, and put two more
+games in Game Corner. The handoff before this one is `archive/HANDOFF-2026-12-11-voice.md`; its
+"Next" list for Thinking Out Loud still stands (copied below).
 
-## What exists now
+## What exists now (all live and checked)
 
-- **Live and checked:** `automation/thinking-out-loud/` has three written sections: Introduction,
-  The Kid Who Loved Robots, and Productivity (new today, about 1,500 words). The other four say
-  "Not written yet". The Education box gained its sources list today, because they were already
-  in the draft.
-- **Voice guide:** `docs/thinking-out-loud/voice.md` in `claude-workspace`. Read all of it
-  before writing or editing his text.
-- **How sections get written now (Frankie, 12/11):** Claude interviews him, one question at a
-  time, and saves his answers word for word; then builds the section from his own sentences.
-  Productivity's interview, the draft built from it, and the sources found are in
-  `docs/thinking-out-loud/interview-productivity.md`. He then edits the draft file himself.
-- **Lessons from Productivity, already in the guide:** the reader never sees the questions, so
-  answers that only talk back to a question get cut or set up. His big example (building a game
-  and site without code) was missing until he noticed, because it was in his email and never
-  came up in the interview. Before writing, check the section's plan against the answers.
-- **The r/aiwars thread** is filed in `docs/thinking-out-loud/` as a PDF and as sorted notes.
-  Creativity's notes point to them.
-- **Publishing:** `python tools/build_ai_pages.py "../Thinking Out Loud About AI.md"`, check the
-  page in the browser pane, commit, push, then check the live page. Pages takes about a minute.
-  The sandbox's curl can't see the live site (it gets an empty reply); use the browser pane.
+- **Sidebar on every page:** `shell.js` draws it and `shell.css` styles it; each page loads
+  `/shell.js` first thing in `<body>`. Logo and name at the top, the projects by kind (Ants,
+  Automation, Education, Games, Music, Worldbuilding), hover boxes with each project's name and
+  description, and at the foot the AI art and Animation switches, Credits and legal, and the
+  date (from `document.lastModified`, which is when Pages last published). Phones get a Menu bar.
+  The project list is the `PROJECTS` array at the top of `shell.js`.
+- **`sky.js`** no longer makes its own button; it uses the sidebar's `#motion-btn`.
+- **Front page** is "What's new", one box per day, newest first. Entries before today were
+  rebuilt from git history. Add a line whenever something ships.
+- **`credits/`**: Frankie's own work, how AI was used, tools. Modeled on Nuitai's credits page.
+- **Automation page:** Guides, How I Use AI, Thinking Out Loud (that order, Frankie).
+- **`tools/build_ai_pages.py`** writes the sidebar into the essay page too. Not re-run this
+  session (the draft is in `claude-workspace`); the generated page was edited to match by hand,
+  and `tools/ai_pages.css` still matches the page's inline CSS.
+- **Game Corner** (`nintanuki/arcade-cabinet`, merged to main): renamed from Coding Club Arcade on
+  the website only, Ms. Fishy and Game of the Amazons playable in the browser, and a card linking
+  to `/nuitai/game.html` ("A game in the style of a classic 16-bit SNES-era JRPG"). Both games
+  tested in Chromium. Amazons' restart no longer nests one game loop inside another. Changelogs
+  in that repo updated.
 
-## Clock-out suggestion (a rule a script could check)
+## Things learned
 
-The voice guide's "Check before he sees it" is mostly mechanical: no em dashes, semicolons or
-exclamation marks, no banned words, no comma before a plain list's "and", no "you" in source
-summaries (last handoff's suggestion, still not built). A `tools/check_voice.py` could run on a
-section before `build_ai_pages.py` publishes it and list the lines that break a rule. It should
-only flag, never fix: his own words may break a rule on purpose ("honestly" is his). Propose it.
+- Browsers keep Pages files up to 10 minutes. Frankie saw old pages and a blank Animation
+  button until a hard refresh (Ctrl+F5). Expect it after every publish.
+- Arcade deploys: never "re-run failed jobs" on its Pages workflow. The re-run uploads a second
+  `github-pages` artifact and the deploy refuses. Start a fresh run instead (workflow_dispatch).
+  The first failure was GitHub's own ("try again later").
+- The cloud sandbox's curl and Playwright could reach the live site this time.
 
 ## Not raised with Frankie
 
-- Draft edits: commit Claude's edit to the draft at once with a message, so the history keeps his
-  typing ("auto-sync" commits) apart from Claude's. Check that VS Code shows no unsaved marker
-  first. Today no conflicts happened.
-- A test agent wrote Productivity from notes alone using the guide: mechanics right, voice flat.
-  That's why the guide now says interview first. Its smaller gripes (numerals, hyphens in tool
-  names, quote punctuation) wait until a real section raises them.
-- `pocock-transcript.txt` is still in the workspace root's `inbox/`. Not this repo's; left alone.
+- The AI art switch hides the logo too (its tail is PixelLab's). Said once, he didn't object.
+- The credits page says "All rights reserved" for his words and music. Asked once, no answer.
+- The cabinet launcher at school still says "Coding Club Arcade". Asked twice, no answer; leave it.
+- Offered: putting the sidebar on the Game Corner page (same domain, so `/shell.js` would load);
+  it would need a dark menu template. Not answered.
+
+## Clock-out suggestion (a rule a script could check)
+
+Rule 4 says a menu entry links only to a page that exists, and this session added a second rule:
+every page loads `/shell.js` and `/shell.css`. A `tools/check_site.py` could read the `PROJECTS`
+links in `shell.js`, confirm each local one has an `index.html`, and confirm every `.html` page
+in the repo loads both files. It could also warn when the newest What's new date is older than
+the last commit that touched a page. Propose it, with last session's `check_voice.py`.
 
 ## Next
 
-1. Productivity's sources list still has only the two studies from before. The Oblivion and
-   "AI addiction" sources are in the interview file; read the addiction ones before they go on.
-   Open: whether the Oblivion paragraph moves to a later safety section (asked once, not
-   answered; don't ask again unless he brings it up).
-2. His point about coders who love coding versus people who just want to build things: saved for
-   Jobs and Livelihoods or Education.
-3. Next section: interview him for one of Creativity and Art, Education, Jobs, The Environment.
-   Creativity already has his r/aiwars words to start from.
-4. File the r/antiai PDF like the r/aiwars one when he drops it.
-5. The Kid Who Loved Robots still needs the part it started with (excited, alone in it, the
-   taboo), and the clanker skits.
-6. The book list at the bottom of the draft isn't published. Ask if it goes on the page.
-7. The Introduction says "These pages"; it's one page now. His words, so he decides.
+1. Ask about the sidebar on Game Corner, if he brings Game Corner up.
+2. More Game Corner games: Breakout, Pong, Snake, Runner are the easy ones (each needs the async
+   loop fix). The tribute copies of commercial games (Tetris, Flappy Bird, Space Invaders, Jezz
+   Ball) carry takedown risk on a public page; he was told.
+3. From the last handoff, still open: Productivity's extra sources; coders who love coding
+   versus people who want to build things; interview him for the next section; file the
+   r/antiai PDF; The Kid Who Loved Robots' missing part; the unpublished book list; "These pages".
