@@ -58,11 +58,12 @@ own words (outside a link's title) and name the line. Not built; propose it.
 
 ## Next
 
-1. Point the draft's Creativity and Art notes at the filed thread notes, once the draft isn't
-   open in his editor. File the r/antiai PDF the same way when he drops it.
-2. Productivity is next. Frankie gives his thoughts and they get organized the way the voice
-   guide says. The plan already in its notes is a start (memory and executive dysfunction, Claude
-   as secretary, "what do people even use it for", the Star Trek computer and holodeck).
+1. Productivity has a draft in the draft file (12/11), built from an interview with Frankie
+   (`docs/thinking-out-loud/interview-productivity.md`). He's editing it himself. Not published.
+   Open: whether the Oblivion paragraph moves to a later safety section, and reading the two
+   addiction sources before they go on the page.
+2. File the r/antiai PDF like the r/aiwars one when he drops it. Creativity's notes already
+   point to the r/aiwars notes.
 3. The Kid Who Loved Robots still needs the part it started with (excited, alone in it, the
    taboo), and the clanker skits. He may move the robot rights part to its own section.
 4. The book list at the bottom of the draft isn't published. Ask if it goes on the page.
