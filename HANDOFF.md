@@ -58,10 +58,11 @@ own words (outside a link's title) and name the line. Not built; propose it.
 
 ## Next
 
-1. Productivity has a draft in the draft file (12/11), built from an interview with Frankie
-   (`docs/thinking-out-loud/interview-productivity.md`). He's editing it himself. Not published.
-   Open: whether the Oblivion paragraph moves to a later safety section, and reading the two
-   addiction sources before they go on the page.
+1. Productivity is live (12/11, Frankie said publish), written from an interview with him
+   (`docs/thinking-out-loud/interview-productivity.md`) and edited by him. Its sources list
+   still has only the two studies from before; the Oblivion and "AI addiction" sources in the
+   interview file aren't on the page and the addiction ones haven't been read yet. Open: whether
+   the Oblivion paragraph moves to a later safety section.
 2. File the r/antiai PDF like the r/aiwars one when he drops it. Creativity's notes already
    point to the r/aiwars notes.
 3. The Kid Who Loved Robots still needs the part it started with (excited, alone in it, the
