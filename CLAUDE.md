@@ -10,6 +10,7 @@ specific to this repo. `PHILOSOPHY.md` outranks both of the rule files below.
 | `PHILOSOPHY.md` | Why the repo exists and how to weigh the rules. |
 | `STATUS.md` | What the site is right now and Frankie's calls about it. |
 | `HANDOFF.md` | The last session and what is next. Rewritten at clock out. |
+| `TODO.md` | Things Frankie asked to keep on the list. |
 | `index.html` | The front page. |
 | `music/` | The Music page and the songs and scores it plays. |
 | `automation/` | The Automation section. `thinking-out-loud/` is built from the private draft by `tools/build_ai_pages.py`. |
