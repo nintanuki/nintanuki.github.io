@@ -146,6 +146,12 @@
     /* All topics and Next, under an essay. */
     .pager { display: flex; justify-content: space-between; margin: 4px 2px 24px; }
     .pager a { color: var(--automation); }
+
+    /* The contents box: the page you're on is white, its subheadings indented under it. */
+    .contents a.on { color: #e8ebf2; font-weight: 600; text-decoration: none; }
+    .contents ul ul { margin: 4px 0 2px; }
+    .contents li { margin-bottom: 4px; }
+    .box h3[id] { scroll-margin-top: 16px; }
   </style>
 </head>
 <body>
@@ -158,6 +164,19 @@
         <p><a href="../">Thinking Out Loud About AI</a></p>
       </div>
     </header>
+
+    <nav class="box contents">
+      <h2>Contents</h2>
+      <ul>
+        <li><a href="../">Introduction</a></li>
+        <li><a href="../the-kid-who-loved-robots/">The Kid Who Loved Robots</a> <span class=muted>(Last updated December 11, 2026)</span></li>
+        <li><a href="../productivity/">Productivity</a> <span class=muted>(Last updated December 11, 2026)</span></li>
+        <li><a href="../creativity-and-art/">Creativity and Art</a> <span class=muted>(Last updated December 11, 2026)</span></li>
+        <li><a href="../education/">Education</a> <span class=muted>(Not written yet)</span></li>
+        <li><a href="#" class="on">Jobs and Livelihoods</a> <span class=muted>(Not written yet)</span></li>
+        <li><a href="../the-environment/">The Environment</a> <span class=muted>(Not written yet)</span></li>
+      </ul>
+    </nav>
 
     <section class="box" id="jobs-and-livelihoods">
       <h2>Jobs and Livelihoods</h2>

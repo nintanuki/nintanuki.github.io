@@ -136,3 +136,9 @@
     /* All topics and Next, under an essay. */
     .pager { display: flex; justify-content: space-between; margin: 4px 2px 24px; }
     .pager a { color: var(--automation); }
+
+    /* The contents box: the page you're on is white, its subheadings indented under it. */
+    .contents a.on { color: #e8ebf2; font-weight: 600; text-decoration: none; }
+    .contents ul ul { margin: 4px 0 2px; }
+    .contents li { margin-bottom: 4px; }
+    .box h3[id] { scroll-margin-top: 16px; }
