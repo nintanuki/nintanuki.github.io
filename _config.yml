@@ -6,6 +6,7 @@ exclude:
   - HANDOFF.md
   - STATUS.md
   - README.md
+  - TODO.md
   - rules/
   - inbox/
   - outbox/
