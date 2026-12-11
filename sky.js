@@ -2,7 +2,7 @@
 // (some blink), and two layers of pixel clouds drifting to the right.
 // It draws on a small canvas (1 sky pixel = 4 screen pixels) that the page
 // stretches with image-rendering: pixelated, so every pixel stays square.
-// A small button in the corner starts and stops the clouds. It starts on the computer's own
+// The sidebar's Animation button starts and stops the clouds. It starts on the computer's own
 // reduce-motion setting and remembers the visitor's choice after that (Frankie, 12/10).
 
 (function () {
@@ -96,14 +96,10 @@
     if (!still) raf = requestAnimationFrame(draw);
   }
 
-  // the toggle: a small pixel-style button in the bottom right corner
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:10;font:600 13px system-ui,sans-serif;" +
-    "color:#e8ebf1;background:#1b1f27;border:2px solid #4a5270;border-radius:0;padding:6px 10px;cursor:pointer;" +
-    "box-shadow:3px 3px 0 #05061a;";
+  // The Animation button is in the sidebar, drawn by shell.js.
+  const btn = document.getElementById("motion-btn");
   function label() {
-    btn.textContent = still ? "\u25B6 Move clouds" : "\u275A\u275A Stop clouds";
+    btn.textContent = still ? "Animation: off" : "Animation: on";
     btn.setAttribute("aria-pressed", String(!still));
   }
   btn.addEventListener("click", () => {
@@ -114,7 +110,6 @@
     kick();
   });
   label();
-  document.body.append(btn);
 
   setup();
   kick();

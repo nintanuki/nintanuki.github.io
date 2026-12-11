@@ -6,6 +6,7 @@
   <title>Music · Frankie's Projects</title>
   <meta name="description" content="Music Frankie wrote for Nuitai.">
   <link rel="icon" type="image/png" href="../logo/logo-64.png">
+  <link rel="stylesheet" href="/shell.css">
   <style>
     /* Same dark theme as the front page. Music's color is purple. */
     :root {
@@ -34,19 +35,12 @@
       padding: 32px 20px 64px;
     }
 
-    .back {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.95rem;
-    }
 
-    .back:hover { color: var(--text); }
-
-    header {
+    main header {
       display: flex;
       align-items: center;
       gap: 16px;
-      margin: 20px 0 28px;
+      margin: 0 0 28px;
     }
 
     /* 32x32 pixel art, shown at exactly 2x with no blur. */
@@ -65,12 +59,12 @@
       text-transform: uppercase;
     }
 
-    header h1 {
+    main header h1 {
       margin: 0;
       font-size: 2rem;
     }
 
-    header p {
+    main header p {
       margin: 0;
       color: var(--muted);
     }
@@ -108,25 +102,24 @@
 
     .score:hover { text-decoration: underline; }
 
-    footer {
+    main footer {
       margin-top: 32px;
       color: var(--muted);
       font-size: 0.9rem;
     }
 
-    footer a { color: inherit; }
+    main footer a { color: inherit; }
     /* Text that sits on the sky gets a dark pixel outline, so a passing cloud never hides it. */
-    header, footer, .back {
+    main header, main footer {
       text-shadow: 2px 0 0 #04050f, -2px 0 0 #04050f, 0 2px 0 #04050f, 0 -2px 0 #04050f;
     }
   </style>
 </head>
 <body>
+  <script src="/shell.js"></script>
   <main>
-    <a class="back" href="../">&larr; Frankie's Projects</a>
-
     <header>
-      <img class="pixel" src="../icons/music.png" alt="">
+      <img class="pixel ai" src="../icons/music.png" alt="">
       <div>
         <h1>Music</h1>
         <p>Songs I wrote in Flat for Nuitai.</p>
@@ -165,6 +158,6 @@
       More of the world these songs are for: <a href="../nuitai/">Nuitai</a>.
     </footer>
   </main>
-  <script src="../sky.js"></script>
+  <script src="/sky.js"></script>
 </body>
 </html>

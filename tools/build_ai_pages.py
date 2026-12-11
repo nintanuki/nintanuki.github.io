@@ -115,15 +115,15 @@ def main():
   <title>Thinking Out Loud About AI · Frankie's Projects</title>
   <meta name="description" content="Frankie's developing view on the debate around AI.">
   <link rel="icon" type="image/png" href="../../logo/logo-64.png">
+  <link rel="stylesheet" href="/shell.css">
   <style>
 {CSS}  </style>
 </head>
 <body>
+  <script src="/shell.js"></script>
   <main>
-    <a class="back" href="../">&larr; Automating with AI</a>
-
     <header>
-      <img class="pixel" src="../../icons/automation.png" alt="">
+      <img class="pixel ai" src="../../icons/automation.png" alt="">
       <div>
         <h1>Thinking Out Loud About AI</h1>
         <p>A developing view, not a final answer.</p>
@@ -139,7 +139,7 @@ def main():
 
 {body}
   </main>
-  <script src="../../sky.js"></script>
+  <script src="/sky.js"></script>
 </body>
 </html>
 """

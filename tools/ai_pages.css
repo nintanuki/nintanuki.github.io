@@ -26,19 +26,12 @@
       padding: 32px 20px 64px;
     }
 
-    .back {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.95rem;
-    }
 
-    .back:hover { color: var(--text); }
-
-    header {
+    main header {
       display: flex;
       align-items: center;
       gap: 16px;
-      margin: 20px 0 28px;
+      margin: 0 0 28px;
     }
 
     /* 32x32 pixel art, shown at exactly 2x with no blur. */
@@ -57,12 +50,12 @@
       text-transform: uppercase;
     }
 
-    header h1 {
+    main header h1 {
       margin: 0;
       font-size: 2rem;
     }
 
-    header p {
+    main header p {
       margin: 0;
       color: var(--muted);
     }
@@ -95,7 +88,7 @@
     .soon > * { opacity: 0.5; }
 
     /* Text that sits on the sky gets a dark pixel outline, so a passing cloud never hides it. */
-    header, .back {
+    main header {
       text-shadow: 2px 0 0 #04050f, -2px 0 0 #04050f, 0 2px 0 #04050f, 0 -2px 0 #04050f;
     }
 
