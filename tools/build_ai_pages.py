@@ -31,7 +31,7 @@ SLUGS = {
 
 
 def read_pages(draft_text):
-    """Return a list of (title, paragraphs) in the order they appear in the draft."""
+    """Return a list of (title, paragraphs, sources) in the order they appear in the draft."""
     pages = []
     for chunk in draft_text.split("\n## Page: ")[1:]:
         title = chunk.split("\n", 1)[0].strip()
@@ -40,7 +40,12 @@ def read_pages(draft_text):
         words = chunk[chunk.index("\n", bars[1]) + 1 : bars[2]].strip()
         # A blank line starts a new paragraph; a single line break doesn't.
         paragraphs = [" ".join(p.split()) for p in re.split(r"\n\s*\n", words) if p.strip()]
-        pages.append((title, paragraphs))
+        sources = []
+        if "\n### Sources\n" in chunk:
+            listing = chunk.split("\n### Sources\n", 1)[1].split("\n---", 1)[0]
+            # Each source starts with "- "; its next lines are indented.
+            sources = [" ".join(item.split()) for item in re.split(r"^- ", listing, flags=re.M)[1:]]
+        pages.append((title, paragraphs, sources))
     return pages
 
 
@@ -50,6 +55,14 @@ def paragraph_html(text):
     if text.startswith('"'):
         return f"      <blockquote>{safe}</blockquote>"
     return f"      <p>{safe}</p>"
+
+
+def source_html(text):
+    """Turn [text](url) into a link and *text* into italics."""
+    safe = html.escape(text, quote=False)
+    safe = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', safe)
+    safe = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", safe)
+    return f"        <li>{safe}</li>"
 
 
 def old_date(path, body):
@@ -66,7 +79,7 @@ def old_date(path, body):
 CSS = Path(__file__).with_name("ai_pages.css").read_text(encoding="utf-8")
 
 
-def build_page(title, paragraphs, pages, index):
+def build_page(title, paragraphs, sources, pages, index):
     slug = SLUGS[title]
     depth = 3 if slug else 2          # how many folders below the site root
     root = "../" * depth
@@ -99,9 +112,14 @@ def build_page(title, paragraphs, pages, index):
     if not slug:
         items = "\n".join(
             f'        <li><a href="{SLUGS[t]}/">{t}</a>{"" if p else " <span class=muted>(not written yet)</span>"}</li>'
-            for t, p in pages[1:]
+            for t, p, _ in pages[1:]
         )
         contents = f'\n    <section class="box">\n      <h2>Pages</h2>\n      <ul>\n{items}\n      </ul>\n    </section>\n'
+
+    source_box = ""
+    if sources:
+        items = "\n".join(source_html(x) for x in sources)
+        source_box = f'\n    <section class="box sources">\n      <h2>Sources</h2>\n      <ul>\n{items}\n      </ul>\n    </section>\n'
 
     back = ("../", "Automating with AI") if not slug else ("../", "Thinking Out Loud About AI")
     page_title = "Thinking Out Loud About AI" if not slug else f"{title} · Thinking Out Loud About AI"
@@ -136,7 +154,7 @@ def build_page(title, paragraphs, pages, index):
     {updated}
 
 {box}
-{contents}
+{contents}{source_box}
 {pager}
   </main>
   <script src="{root}sky.js"></script>
@@ -151,10 +169,10 @@ def build_page(title, paragraphs, pages, index):
 def main():
     draft = Path(sys.argv[1]).read_text(encoding="utf-8")
     pages = read_pages(draft)
-    for i, (title, paragraphs) in enumerate(pages):
+    for i, (title, paragraphs, sources) in enumerate(pages):
         if title not in SLUGS:
             sys.exit(f"New page '{title}': add it to SLUGS at the top of this script.")
-        build_page(title, paragraphs, pages, i)
+        build_page(title, paragraphs, sources, pages, i)
 
 
 if __name__ == "__main__":
