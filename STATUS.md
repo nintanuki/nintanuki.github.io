@@ -45,7 +45,7 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
 - **Automation section** (12/11): three parts, How I Use AI, Guides and Tutorials, and
   **Thinking Out Loud About AI**, his developing view on the AI debate with as much nuance and
   fairness as he can. He writes it himself; Claude scaffolds, gives sources and edits on request.
-- Thinking Out Loud is **one page**, not a page per topic. Order: Introduction, The Kid Who Loved
+- Topic order: Introduction, The Kid Who Loved
   Robots, Productivity, Creativity and Art, Education, Jobs and Livelihoods, The Environment
   (environment last). Empty sections are published as "Not written yet", with their sources.
   (12/11)
@@ -76,6 +76,13 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
 - No promise to give both sides on every topic. The Introduction keeps only humility (not an
   expert, a developing opinion) and promises he will eventually address every argument and
   aspect of the AI conversation. (12/11)
+- **Thinking Out Loud is split up** (12/11, replacing "one page"): the main page has the
+  Introduction and a list of topics, and each topic is its own page. Long sections get a few
+  subheadings. Every source has a date, sources go at the end of each page, and a claim that
+  needs one gets a Wikipedia-style numbered citation.
+- Claude's choices with the split: sources a section lists but never cites show as "Further
+  reading" under the numbered ones; old #section links on the main page jump to the new page; each
+  topic page ends with "All topics" and "Next".
 
 ## Limits to remember
 

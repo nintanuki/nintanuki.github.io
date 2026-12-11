@@ -7,14 +7,16 @@ stay private.
 Run from this repo's root:
     python tools/build_ai_pages.py "../Thinking Out Loud About AI.md"
 
-Everything goes on one page, one box per section. A section's "Last updated" date
-only changes when its text does.
+The Introduction and a list of topics go on the main page. Every other section gets its own
+page in a folder named after it (Frankie, 12/11: "Let's do both", pages and subheadings).
+A line in the writing that starts with "#### " is a subheading. A section's "Last updated"
+date only changes when its text does.
 
-Sources (Frankie, 12/11): all of them go in one box at the end of the page, each with a date.
+Sources (Frankie, 12/11): they go in one box at the end of each page, each with a date.
 A source the text leans on is cited like Wikipedia: put [^key] in the writing where the
 citation goes, and start that source's line in the Sources list with [^key]. The page numbers
-citations in the order they first appear. Sources nobody cites are listed after them, under
-the name of their section, as further reading.
+citations in the order they first appear. Sources nobody cites are listed after them as
+further reading.
 """
 
 import datetime
@@ -23,7 +25,7 @@ import re
 import sys
 from pathlib import Path
 
-PAGE = Path("automation/thinking-out-loud/index.html")
+HOME = Path("automation/thinking-out-loud")
 CSS = Path(__file__).with_name("ai_pages.css").read_text(encoding="utf-8")
 
 
@@ -55,6 +57,8 @@ def paragraph_html(text, cite):
     """A paragraph that starts with a quote mark is shown as a quote. [^key] becomes [1]."""
     safe = html.escape(text, quote=False)
     safe = re.sub(r"\[\^([\w-]+)\]", lambda m: cite(m.group(1)), safe)
+    if text.startswith("#### "):
+        return f"      <h3>{safe[5:]}</h3>"
     if text.startswith('"'):
         return f"      <blockquote>{safe}</blockquote>"
     return f"      <p>{safe}</p>"
@@ -96,79 +100,50 @@ def section_html(title, paragraphs, old_page, cite):
     else:
         body = '      <p class="muted">Not written yet.</p>'
         status = ""
-
     lines = [f'    <section class="box" id="{section_id}">', f"      <h2>{title}</h2>"]
     if status:
         lines.append(status)
     lines.append(body)
     lines.append("    </section>")
-    return "\n".join(lines)
+    return "\n".join(lines), (date if paragraphs else None)
 
 
-def sources_html(sections, order):
-    """One box at the end: cited sources numbered, then the rest by section."""
-    keyed = {}
-    for _, _, sources in sections:
-        for src in sources:
-            key, text = split_key(src)
-            if key:
-                keyed[key] = text
+def sources_html(sources, order):
+    """One box at the end of a page: cited sources numbered, then the rest."""
+    keyed = dict(split_key(x) for x in sources if split_key(x)[0])
     missing = [k for k in order if k not in keyed]
     if missing:
-        sys.exit(f"Cited but not in any Sources list: {', '.join(missing)}")
-
+        sys.exit(f"Cited but not in that page's Sources list: {', '.join(missing)}")
+    rest = [x for x in sources if not split_key(x)[0]]
+    if not sources:
+        return ""
     parts = ['    <section class="box" id="sources">', "      <h2>Sources</h2>"]
     if order:
         items = "\n".join(
-            source_html(f"[^](#cite-{n}) " + keyed[k], f' id="ref-{n}"').replace(
-                '<a href="#cite-', '<a class="back" href="#cite-'
-            )
+            source_html(keyed[k], f' id="ref-{n}"').replace(
+                "<li", f'<li', 1).replace(">", f'><a class="back" href="#cite-{n}">^</a> ', 1)
             for n, k in enumerate(order, 1)
         )
         parts.append(f'      <ol class="sources">\n{items}\n      </ol>')
-    rest = [(t, [x for x in s if not split_key(x)[0]]) for t, _, s in sections]
-    rest = [(t, s) for t, s in rest if s]
     if rest:
-        parts.append("      <h3>Further reading</h3>")
-        for t, s in rest:
-            items = "\n".join(source_html(x) for x in s)
-            parts.append(f'      <h4>{t}</h4>\n      <ul class="sources">\n{items}\n      </ul>')
+        if order:
+            parts.append("      <h3>Further reading</h3>")
+        items = "\n".join(source_html(x) for x in rest)
+        parts.append(f'      <ul class="sources">\n{items}\n      </ul>')
     parts.append("    </section>")
     return "\n".join(parts)
 
 
-def main():
-    sections = read_sections(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    old_page = PAGE.read_text(encoding="utf-8") if PAGE.exists() else ""
-
-    contents = "\n".join(
-        f'        <li><a href="#{slug(t)}">{t}</a>{"" if p else " <span class=muted>(not written yet)</span>"}</li>'
-        for t, p, _ in sections
-    )
-    order = []  # citation keys, in the order they first appear
-
-    def cite(key):
-        if key not in order:
-            order.append(key)
-        n = order.index(key) + 1
-        # Only the first citation of a source gets the id the reference links back to.
-        first = "" if f'id="cite-{n}"' in "".join(seen) else f' id="cite-{n}"'
-        seen.append(first)
-        return f'<sup class="cite"{first}><a href="#ref-{n}">[{n}]</a></sup>'
-
-    seen = []
-    body = "\n\n".join(section_html(t, p, old_page, cite) for t, p, s in sections)
-    body += "\n\n" + sources_html(sections, order)
-    contents += '\n        <li><a href="#sources">Sources</a></li>'
-
-    page = f"""<!DOCTYPE html>
+def render(title, about, depth, inner, extra=""):
+    up = "../" * depth
+    return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Thinking Out Loud About AI · Frankie's Projects</title>
-  <meta name="description" content="Frankie's developing view on the debate around AI.">
-  <link rel="icon" type="image/png" href="../../logo/logo-64.png">
+  <title>{title} · Frankie's Projects</title>
+  <meta name="description" content="{about}">
+  <link rel="icon" type="image/png" href="{up}logo/logo-64.png">
   <link rel="stylesheet" href="/shell.css">
   <style>
 {CSS}  </style>
@@ -176,7 +151,70 @@ def main():
 <body>
   <script src="/shell.js"></script>
   <main>
-    <header>
+{inner}
+  </main>
+  <script src="/sky.js"></script>{extra}
+</body>
+</html>
+"""
+
+
+def page_body(title, paragraphs, sources, old_page):
+    """A section box and its Sources box, with citations numbered for this page."""
+    order, seen = [], set()
+
+    def cite(key):
+        if key not in order:
+            order.append(key)
+        n = order.index(key) + 1
+        # Only the first citation of a source gets the id its reference links back to.
+        first = "" if n in seen else f' id="cite-{n}"'
+        seen.add(n)
+        return f'<sup class="cite"{first}><a href="#ref-{n}">[{n}]</a></sup>'
+
+    box, date = section_html(title, paragraphs, old_page, cite)
+    refs = sources_html(sources, order)
+    return box + ("\n\n" + refs if refs else ""), date
+
+
+def main():
+    sections = read_sections(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    index = HOME / "index.html"
+    old_index = index.read_text(encoding="utf-8") if index.exists() else ""
+
+    (intro_title, intro_words, intro_sources), topics = sections[0], sections[1:]
+    rows = []
+    for n, (title, words, sources) in enumerate(topics):
+        path = HOME / slug(title) / "index.html"
+        old = (path.read_text(encoding="utf-8") if path.exists() else "") + old_index
+        body, date = page_body(title, words, sources, old)
+        links = ['<a href="../">All topics</a>']
+        if n + 1 < len(topics):
+            nxt = topics[n + 1][0]
+            links.append(f'<a href="../{slug(nxt)}/">Next: {nxt}</a>')
+        inner = f"""    <header>
+      <img class="pixel ai" src="../../../icons/automation.png" alt="">
+      <div>
+        <h1>{title}</h1>
+        <p><a href="../">Thinking Out Loud About AI</a></p>
+      </div>
+    </header>
+
+{body}
+
+    <nav class="pager">{" ".join(links)}</nav>"""
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(render(f"{title} · Thinking Out Loud About AI",
+                               f"Frankie on AI: {title}.", 3, inner), encoding="utf-8")
+        note = f"Last updated {date}" if date else "Not written yet"
+        rows.append(f'        <li><a href="{slug(title)}/">{title}</a> <span class=muted>({note})</span></li>')
+        print(f"{'written' if words else 'empty':8} {title}")
+
+    body, _ = page_body(intro_title, intro_words, intro_sources, old_index)
+    body = body.replace('    <section class="box" id="sources">',
+                        '    <nav class="box">\n      <h2>Topics</h2>\n      <ul>\n' + "\n".join(rows)
+                        + '\n      </ul>\n    </nav>\n\n    <section class="box" id="sources">', 1)
+    inner = f"""    <header>
       <img class="pixel ai" src="../../icons/automation.png" alt="">
       <div>
         <h1>Thinking Out Loud About AI</h1>
@@ -184,22 +222,17 @@ def main():
       </div>
     </header>
 
-    <nav class="box">
-      <h2>Contents</h2>
-      <ul>
-{contents}
-      </ul>
-    </nav>
-
-{body}
-  </main>
-  <script src="/sky.js"></script>
-</body>
-</html>
-"""
-    PAGE.write_text(page, encoding="utf-8")
-    for t, p, _ in sections:
-        print(f"{'written' if p else 'empty':8} {t}")
+{body}"""
+    # Old links like #creativity-and-art go to that topic's own page now.
+    names = ", ".join(f'"{slug(t)}"' for t, _, _ in topics)
+    extra = f"""
+  <script>
+    if ([{names}].includes(location.hash.slice(1))) location.replace(location.hash.slice(1) + "/");
+  </script>"""
+    index.write_text(render("Thinking Out Loud About AI",
+                            "Frankie's developing view on the debate around AI.", 2, inner, extra),
+                     encoding="utf-8")
+    print(f"{'written':8} {intro_title} (main page)")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Education · Thinking Out Loud About AI · Frankie's Projects</title>
+  <meta name="description" content="Frankie on AI: Education.">
+  <link rel="icon" type="image/png" href="../../../logo/logo-64.png">
+  <link rel="stylesheet" href="/shell.css">
+  <style>
+    /* Same dark theme as the front page. Automation's color is teal.
+       This file is read by build_ai_pages.py; edit it here, not in the pages. */
+    :root {
+      color-scheme: dark;
+      --bg: #04050f;   /* top band of the sky, shows before sky.js draws */
+      --card: #1b1f27;
+      --text: #e8ebf1;
+      --muted: #9aa3b5;
+      --border: #2c323d;
+      --automation: #3cc3d4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+
+    main header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 0 0 28px;
+    }
+
+    /* 32x32 pixel art, shown at exactly 2x with no blur. */
+    .pixel {
+      width: 64px;
+      height: 64px;
+      image-rendering: pixelated;
+      flex-shrink: 0;
+    }
+
+    .label {
+      color: var(--automation);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    main header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    main header p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* A box with Automation's color down its left side. */
+    .box {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--automation);
+      border-radius: 10px;
+      padding: 16px 20px 18px;
+      margin-bottom: 16px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .box h2 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+    }
+
+    .box p { margin: 0 0 12px; }
+    .box p:last-child { margin-bottom: 0; }
+    .muted { color: var(--muted); }
+
+    a.box:hover h2 { color: var(--automation); }
+
+    /* Not built yet: faded, not a link. */
+    .soon > * { opacity: 0.5; }
+
+    /* Text that sits on the sky gets a dark pixel outline, so a passing cloud never hides it. */
+    main header {
+      text-shadow: 2px 0 0 #04050f, -2px 0 0 #04050f, 0 2px 0 #04050f, 0 -2px 0 #04050f;
+    }
+
+    .updated {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: -2px 0 12px;
+    }
+
+    .box h3 {
+      margin: 18px 0 8px;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    /* A #link lands with a little room above the box. */
+    .box { scroll-margin-top: 16px; }
+
+    blockquote {
+      margin: 0 0 12px;
+      padding-left: 14px;
+      border-left: 3px solid var(--border);
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .box h2 + ul { margin-top: 8px; }
+    .box ul { margin: 0; padding-left: 20px; }
+    .box li a { color: var(--automation); }
+
+
+    .sources li { margin-bottom: 8px; color: var(--muted); }
+    ol.sources { padding-left: 28px; }
+
+    /* Wikipedia-style citations: a small [1] that jumps to the source. */
+    sup.cite { font-size: 0.7em; line-height: 0; }
+    sup.cite a { color: var(--automation); text-decoration: none; }
+    a.back { text-decoration: none; margin-right: 4px; }
+    .sources li:target, sup.cite:target { background: #2c323d; }
+    sup.cite, .sources li { scroll-margin-top: 16px; }
+
+    /* A subheading inside an essay. */
+    .box p + h3, .box blockquote + h3 { margin-top: 22px; color: #e8ebf2; font-size: 1.05rem; }
+
+    /* All topics and Next, under an essay. */
+    .pager { display: flex; justify-content: space-between; margin: 4px 2px 24px; }
+    .pager a { color: var(--automation); }
+  </style>
+</head>
+<body>
+  <script src="/shell.js"></script>
+  <main>
+    <header>
+      <img class="pixel ai" src="../../../icons/automation.png" alt="">
+      <div>
+        <h1>Education</h1>
+        <p><a href="../">Thinking Out Loud About AI</a></p>
+      </div>
+    </header>
+
+    <section class="box" id="education">
+      <h2>Education</h2>
+      <p class="muted">Not written yet.</p>
+    </section>
+
+    <section class="box" id="sources">
+      <h2>Sources</h2>
+      <ul class="sources">
+        <li><a href="https://csteachers.org/resources-library/ai-and-beyond-updates-to-the-2026-csta-standards/">CSTA, AI and Beyond: updates to the 2026 CSTA standards (webinar, December 2025)</a>: the first update to the K-12 computer science standards since 2017, with AI throughout.</li>
+        <li><a href="https://csteachers.org/the-2025-cs-teacher-landscape-insights-into-a-profession-facing-isolation-ai-uncertainty-and-exhaustion/">CSTA, The 2025 CS Teacher Landscape (March 2026)</a>: a survey of computer science teachers on isolation, AI uncertainty and exhaustion.</li>
+        <li><a href="https://www.edweek.org/technology/ai-can-generate-code-is-that-a-threat-to-computer-science-education/2025/09">Education Week, AI Can Generate Code. Is That a Threat to Computer Science Education? (September 2025)</a></li>
+        <li><a href="https://cs.wellesley.edu/~pmwh/advice/aiDontTeachVibes.html">Peter Mawhorter, Why the Computer Science Curriculum Shouldn't Include Vibe Coding (Wellesley College, August 2025)</a></li>
+        <li><a href="https://codehs.com/blog/post-cmrdwyb2h000y01xed7kukgv5">CodeHS, a vibe coding course for high school (July 2026)</a></li>
+        <li><a href="https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education">Bastani et al., Generative AI without guardrails can harm learning (PNAS, 2025)</a>: about 1,000 high school math students. Plain ChatGPT access: 17% worse on the exam after it was taken away. A tutor version built to guide, not answer: no harm.</li>
+        <li><a href="https://www.media.mit.edu/publications/your-brain-on-chatgpt/">Kosmyna et al., Your Brain on ChatGPT (MIT Media Lab, 2025)</a>: essay writers using ChatGPT showed less brain engagement and remembered less of their own essays. Small study (54 people), not peer reviewed at the time.</li>
+      </ul>
+    </section>
+
+    <nav class="pager"><a href="../">All topics</a> <a href="../jobs-and-livelihoods/">Next: Jobs and Livelihoods</a></nav>
+  </main>
+  <script src="/sky.js"></script>
+</body>
+</html>
