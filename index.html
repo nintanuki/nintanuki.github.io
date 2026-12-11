@@ -6,6 +6,7 @@
   <title>Frankie's Projects</title>
   <meta name="description" content="Games, music, worldbuilding and teaching projects by Frankie.">
   <link rel="icon" type="image/png" href="logo/logo-64.png">
+  <link rel="stylesheet" href="/shell.css">
   <style>
     /* Always dark. Each section has one color, used on its stripe, label and button. */
     :root {
@@ -37,37 +38,19 @@
     main {
       max-width: 960px;
       margin: 0 auto;
-      padding: 48px 20px 64px;
+      padding: 32px 28px 64px;
     }
 
-    header {
+    main header {
       display: flex;
       align-items: center;
       gap: 18px;
       margin-bottom: 32px;
     }
 
-    /* The logo is 64x64 pixel art: shown at exactly 2x, with no blur. */
-    .logo {
-      width: 128px;
-      height: 128px;
-      image-rendering: pixelated;
-      flex-shrink: 0;
-    }
-
-    header h1 {
-      margin: 0 0 4px;
-      font-size: 2.2rem;
-    }
-
-    header p {
+    main header h1 {
       margin: 0;
-      color: var(--muted);
-    }
-
-    @media (max-width: 480px) {
-      .logo { width: 64px; height: 64px; }
-      header h1 { font-size: 1.7rem; }
+      font-size: 2.2rem;
     }
 
     .grid {
@@ -148,27 +131,17 @@
       border: 1px solid var(--c);
     }
 
-    footer {
-      margin-top: 40px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    footer a { color: inherit; }
     /* Text that sits on the sky gets a dark pixel outline, so a passing cloud never hides it. */
-    header, footer, .back {
+    main header {
       text-shadow: 2px 0 0 #04050f, -2px 0 0 #04050f, 0 2px 0 #04050f, 0 -2px 0 #04050f;
     }
   </style>
 </head>
 <body>
+  <script src="/shell.js"></script>
   <main>
     <header>
-      <img class="logo" src="logo/logo-64.png" alt="A game cartridge with a music note on its label, wrapped in a fluffy striped tail">
-      <div>
-        <h1>Frankie's Projects</h1>
-        <p>IT teacher, hobby programmer, lifelong learner.</p>
-      </div>
+      <h1>Projects</h1>
     </header>
 
     <div class="grid">
@@ -181,7 +154,7 @@
       </a>
 
       <a class="card" href="/automation/" style="--c: var(--automation)">
-        <img class="icon" src="icons/automation.png" alt="">
+        <img class="icon ai" src="icons/automation.png" alt="">
         <span class="label">Automation</span>
         <h2>Automating with AI</h2>
         <p>A journal of how I use AI to automate my work, my hobbies and my life.</p>
@@ -189,7 +162,7 @@
       </a>
 
       <div class="card soon" style="--c: var(--education)">
-        <img class="icon" src="icons/education.png" alt="">
+        <img class="icon ai" src="icons/education.png" alt="">
         <span class="label">Education</span>
         <h2>For Teachers</h2>
         <p>Guides, tutorials, classroom games and ideas.</p>
@@ -197,7 +170,7 @@
       </div>
 
       <a class="card" href="/arcade-cabinet/" style="--c: var(--games)">
-        <img class="icon" src="icons/games.png" alt="">
+        <img class="icon ai" src="icons/games.png" alt="">
         <span class="label">Games</span>
         <h2>Game Corner</h2>
         <p>Games made in Python with Pygame. Play them right in your browser.</p>
@@ -205,7 +178,7 @@
       </a>
 
       <a class="card" href="/music/" style="--c: var(--music)">
-        <img class="icon" src="icons/music.png" alt="">
+        <img class="icon ai" src="icons/music.png" alt="">
         <span class="label">Music</span>
         <h2>Music</h2>
         <p>Songs and soundtracks I've made.</p>
@@ -213,18 +186,14 @@
       </a>
 
       <a class="card" href="/nuitai/" style="--c: var(--worldbuilding)">
-        <img class="icon" src="icons/worldbuilding.png" alt="">
+        <img class="icon ai" src="icons/worldbuilding.png" alt="">
         <span class="label">Worldbuilding</span>
         <h2>Nuitai</h2>
         <p>A tropical seafaring adventure where movement is magic.</p>
         <span class="button">Explore</span>
       </a>
     </div>
-
-    <footer>
-      Code on <a href="https://github.com/nintanuki">GitHub</a>.
-    </footer>
   </main>
-  <script src="sky.js"></script>
+  <script src="/sky.js"></script>
 </body>
 </html>

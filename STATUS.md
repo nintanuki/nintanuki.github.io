@@ -60,6 +60,14 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
 - Deliberate, keep as written: the "hard R" comparison for "clanker", and the whole Deacon quote
   from Fallout 4. (12/11)
 - Claude's one-line source summaries go public with the sources. (Claude's choice, 12/11)
+- **Sidebar like Nuitai's** (12/11): a left column on every page that stays put, the logo top left,
+  the projects as a menu, and at its foot an AI art switch, an animation switch (the clouds), and
+  "Credits and legal" with the date. Drawn by `shell.js` and `shell.css`. The credits page is
+  `credits/`.
+- Claude's choices with the sidebar (12/11): the AI art switch hides the five PixelLab icons and
+  the logo (its tail is PixelLab's); the ant stays. The date is when Pages last published, read
+  from the browser. The back links and the front page's big logo header went, since the sidebar
+  does both jobs. The credits page says "All rights reserved" for his words and music, like Nuitai's.
 
 ## Limits to remember
 

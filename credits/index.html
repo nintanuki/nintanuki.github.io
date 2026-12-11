@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Credits and Legal · Frankie's Projects</title>
+  <meta name="description" content="Who made what on Frankie's Projects, and how AI was used.">
+  <link rel="icon" type="image/png" href="../logo/logo-64.png">
+  <link rel="stylesheet" href="/shell.css">
+  <style>
+    /* Same dark theme as the front page. Modeled on Nuitai's credits page (Frankie, 12/11). */
+    :root {
+      color-scheme: dark;
+      --bg: #04050f;
+      --card: #1b1f27;
+      --text: #e8ebf1;
+      --muted: #9aa3b5;
+      --border: #2c323d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 2rem;
+      text-shadow: 2px 0 0 #04050f, -2px 0 0 #04050f, 0 2px 0 #04050f, 0 -2px 0 #04050f;
+    }
+
+    /* A box with a color down its left side, like the Automation page. */
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--c);
+      border-radius: 10px;
+      padding: 16px 20px 18px;
+      margin-bottom: 16px;
+    }
+
+    section h2 { margin: 0 0 8px; font-size: 1.25rem; color: var(--c); }
+    section p, section ul { margin: 0 0 10px; }
+    section :last-child { margin-bottom: 0; }
+    a { color: #8fd8e2; }
+
+    .intro {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 20px;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <script src="/shell.js"></script>
+  <main>
+    <h1>Credits and legal</h1>
+    <p class="intro">A hobby site. Nothing here is sold and nothing makes money. This page says who made what and how AI was used.</p>
+
+    <section style="--c: #db7be6">
+      <h2>Frankie's own work</h2>
+      <p>The essays in Thinking Out Loud About AI, the music and its sheet music, and the design of the logo. All rights reserved.</p>
+      <p>Each project in the menu (AmpS, Game Corner, Nuitai) has its own page and its own credits.</p>
+    </section>
+
+    <section style="--c: #3cc3d4">
+      <h2>How AI was used</h2>
+      <ul>
+        <li><b>The icons:</b> five of the six project icons were made with <a href="https://www.pixellab.ai/">PixelLab</a>. The ant is AmpS's own sprite.</li>
+        <li><b>The logo:</b> Frankie's design. The cartridge was drawn in code, and the tail was made with PixelLab, then cleaned up.</li>
+        <li><b>The code</b> for this site was written with Claude, to Frankie's design.</li>
+        <li><b>The essays</b> are Frankie's words. Claude interviews him, arranges his answers into a draft, and he edits it. The one-line summaries of the sources are Claude's.</li>
+      </ul>
+      <p>The AI art switch at the bottom of the menu hides every picture made with PixelLab, the logo included.</p>
+      <p>Under current United States Copyright Office guidance, a picture made entirely by a generator is not protected by copyright.</p>
+    </section>
+
+    <section style="--c: #6fa8ff">
+      <h2>Tools</h2>
+      <p>Plain HTML, CSS and JavaScript, hosted on <a href="https://pages.github.com/">GitHub Pages</a>. The logo is built with <a href="https://www.python.org/">Python</a> and <a href="https://python-pillow.org/">Pillow</a>. The music was written in <a href="https://flat.io/">Flat</a>. The code is on <a href="https://github.com/nintanuki">GitHub</a>.</p>
+    </section>
+  </main>
+  <script src="/sky.js"></script>
+</body>
+</html>
