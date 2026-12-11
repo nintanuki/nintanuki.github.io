@@ -27,8 +27,8 @@ games in Game Corner. The handoff before this one is `archive/HANDOFF-2026-12-11
   in that repo updated.
 
 - **Merged in another session's work:** Creativity and Art (with the "Flower or Braid" fix) was
-  published to Thinking Out Loud by a parallel session. It kept the sidebar. What's new now has
-  a line for it.
+  published to Thinking Out Loud by a parallel session. It kept the sidebar. It is not on
+  What's new: Frankie's rule is new games, pages and features only (see `STATUS.md`).
 - **`TODO.md`** started (Frankie): first item is `tools/check_site.py`.
 
 ## Things learned

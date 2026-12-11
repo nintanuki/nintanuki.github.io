@@ -67,8 +67,8 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
   `credits/`.
 - **Front page is "What's new"** (12/11), not cards: the sidebar already lists the projects, and a
   big logo wouldn't look good. Entries before 12/11 were rebuilt from the git history.
-- **What's new is for new things only** (12/11): a new section, page, game or feature. Small
-  text changes and fixes don't get a line.
+- **What's new is for things that are actually new** (12/11), "like a new game or page", or a
+  new feature. Not text changes, and not new sections of a page that already exists.
 - **Sidebar names are the kinds** (12/11): Ants, Automation, Education, Games, Music,
   Worldbuilding, not the project names.
 - Claude's choices with the sidebar (12/11): the AI art switch hides the five PixelLab icons and
