@@ -60,6 +60,8 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
 - Deliberate, keep as written: the "hard R" comparison for "clanker", and the whole Deacon quote
   from Fallout 4. (12/11)
 - Claude's one-line source summaries go public with the sources. (Claude's choice, 12/11)
+- No promise to give both sides on every topic. The Introduction keeps only humility (not an
+  expert, a developing opinion). The arguments get listed and answered later. (12/11)
 
 ## Limits to remember
 
