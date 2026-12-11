@@ -146,6 +146,12 @@
     /* All topics and Next, under an essay. */
     .pager { display: flex; justify-content: space-between; margin: 4px 2px 24px; }
     .pager a { color: var(--automation); }
+
+    /* The contents box: the page you're on is white, its subheadings indented under it. */
+    .contents a.on { color: #e8ebf2; font-weight: 600; text-decoration: none; }
+    .contents ul ul { margin: 4px 0 2px; }
+    .contents li { margin-bottom: 4px; }
+    .box h3[id] { scroll-margin-top: 16px; }
   </style>
 </head>
 <body>
@@ -159,26 +165,47 @@
       </div>
     </header>
 
+    <nav class="box contents">
+      <h2>Contents</h2>
+      <ul>
+        <li><a href="../">Introduction</a></li>
+        <li><a href="../the-kid-who-loved-robots/">The Kid Who Loved Robots</a> <span class=muted>(Last updated December 11, 2026)</span></li>
+        <li><a href="../productivity/">Productivity</a> <span class=muted>(Last updated December 11, 2026)</span></li>
+        <li><a href="#" class="on">Creativity and Art</a> <span class=muted>(Last updated December 11, 2026)</span>
+          <ul>
+            <li><a href="#push-it-to-the-limit">Push it to the limit</a></li>
+            <li><a href="#the-decision-process">The decision process</a></li>
+            <li><a href="#the-art-debate">The "art" debate</a></li>
+            <li><a href="#the-new-cultural-taboo">The new cultural taboo</a></li>
+            <li><a href="#is-it-stealing">Is it stealing?</a></li>
+          </ul>
+        </li>
+        <li><a href="../education/">Education</a> <span class=muted>(Not written yet)</span></li>
+        <li><a href="../jobs-and-livelihoods/">Jobs and Livelihoods</a> <span class=muted>(Not written yet)</span></li>
+        <li><a href="../the-environment/">The Environment</a> <span class=muted>(Not written yet)</span></li>
+      </ul>
+    </nav>
+
     <section class="box" id="creativity-and-art">
       <h2>Creativity and Art</h2>
       <p class="updated">Last updated December 11, 2026</p>
       <p>I've had an idea for a fictional world with original characters for a long time. I don't know how to draw, so until now what I've had in my head has stayed in my head or only been a text description. Now with this technology I can see my world come to life. I'm not making any money off it, and I am not claiming I drew any of these images by hand. I know I could if I put the time and effort into learning to draw, and maybe I will some day, but I have a full time job and other responsibilities, other hobbies and passions, etc, and honestly drawing is just not one of them right now.</p>
       <p>These are my ideas though, these are my characters and this is my setting. AI didn't invent the idea, it just allowed me to take what was in my head and show it to me. I thought this was the stuff of science fiction, and it feels like the first step in Star Trek's holodeck.</p>
-      <h3>Push it to the limit</h3>
+      <h3 id="push-it-to-the-limit">Push it to the limit</h3>
       <p>When I first saw AI images I was disappointed and didn't use them. When I tried again a year later I was impressed. Other than the models just getting better I found the solution was to have a conversation with one model, give it context about the world and make lore decisions about clothing, a style guide, rules, etc. I had Claude create an art prompt generator as a tool I could use, and Claude walked me through how to fix the prompts to get the result I wanted. That was a game changer, and now my prompts generate consistent and accurate images.</p>
       <p>Consistency was the biggest problem and that's mostly solved, at least for 2D non-pixel art. Every model handles everything differently, and Claude is bad at pixel art so I tried Pixel Lab, but it's not good at anything small and won't make anything smaller than 32x32, so those I have to do by hand, and anything I do by hand it can animate. I'm just starting to explore 3D and it's a challenge, and I'm trying to see how much I can automate before I am forced to learn Blender.</p>
       <p>This is the part I think people may find weird about me. Most people would say learn, do it yourself, and that has merit and I don't disagree, but the coding teacher who wonders about the future of coding education and careers, and the curious technology enthusiast in me, is compelled to see just how far I can go with automation. I'm trying to push it to the limits on purpose. I think maybe that's why I get shell shocked when I see people with outdated views about what AI can do, and I'm just a consumer. I admit I might be getting addicted, but that's data too.</p>
-      <h3>The decision process</h3>
+      <h3 id="the-decision-process">The decision process</h3>
       <p>In Nuitai, the RPG I'm building, what feels most like mine is the game design, the story and the choices about what will happen, how and why. I have full control of the music, the battle system, the story direction and the level design. What feels less like mine, at least less than I'd like, is the visual art direction, because I don't have skills in that department and so I rely on free assets and AI generation, although some of the pixel work I do by hand.</p>
       <p>I have an idea in my head but obviously it's not 100%, so the AI might be filling in details that I accept. There are details I realize I didn't think about that it asks me about, which is a good thing because now there are things I have to decide, but that probably means it's making decisions I'm not thinking about.</p>
       <p>I also noticed it is biased, so anything that is not included in a prompt it decides for itself. My characters have dark skin, and it tends toward light skin. If I don't mention skin color it always makes them light skinned, every time, and I have to be specific about curly vs straight hair, etc. There is also prompt fatigue, and I make compromises out of frustration. After a while sometimes I'm like "it's fine I'll fix it later" and then I never do and it becomes canon. Even before AI sometimes mistakes or glitches became canon.</p>
       <p>So I can see a danger here in the creative process. But I imagine it would be the same thing with a human, and in fact I know it would be. I've gone through this with a friend who could draw. I gave her my story idea and what she drew wasn't exactly what I wanted, but I just accepted it. I wasn't about to tell her to keep redrawing it over and over.</p>
-      <h3>The "art" debate</h3>
+      <h3 id="the-art-debate">The "art" debate</h3>
       <p>Most of my exhaustion with AI hate is with the hate for AI art, since that's the form it often takes. A great deal of the AI discourse online is about visual art, and it's sparking debate about what counts as art. It was never something I was personally invested in, but it's in my feed and I'm forced to think about it, and I can tell it's bringing out the worst in people. I remember when Roger Ebert said video games can never be art<sup class="cite" id="cite-1"><a href="#ref-1">[1]</a></sup>, and the response from people was to send him minimalist indie games like Flower or Braid instead of games with good storytelling or cinematic quality, when he was reviewing and lauding movies like Alien and Apocalypse Now, not The Red Balloon. I feel like the entire discussion is a waste of time.</p>
       <p>What I think they really mean is that AI art lacks value because it didn't take the same effort or skill as picking up a pencil. I would agree with them if everyone using AI to generate images was bragging about art they made, calling themselves an artist and entering art contests, but I think most people are just having fun. It's great for concept art, and it's satisfying to wave a magic wand and see an image in my head materialize before me.</p>
-      <h3>The new cultural taboo</h3>
+      <h3 id="the-new-cultural-taboo">The new cultural taboo</h3>
       <p>If I showed that to someone because I thought it was neat or wanted to know what they think, and they replied that I didn't make that, the computer did, I would think they weren't the most pleasant person. I think it's unfortunate that I feel there is now a taboo about sharing something I made with AI. It's the attitude, and the pat on the back that seems to come with speaking out against AI, that rubs me the wrong way. This is an emotional reaction, but it has a repellent effect on me toward their side of the debate. People have always said a side can have an image problem regardless of the value of its arguments, and I've always tried to dismiss that because it shouldn't matter or affect the value of the argument, but now I'm feeling it myself.</p>
-      <h3>Is it stealing?</h3>
+      <h3 id="is-it-stealing">Is it stealing?</h3>
       <p>I don't know enough about how the models are trained to give the most informed answer, but I'm skeptical. Everything is derivative ultimately, and if I developed a style from learning and imitating other artists, I don't think anyone would call that stealing. Stealing to me would be if I tried to pass off someone else's work as my own, even if I just made a few edits and then slapped my name on it. The AI learned how to draw by looking at large amounts of a variety of human art, and then a human prompts for what they want and something original comes out. By original I don't mean good, or not derivative, or praise worthy, but something that wouldn't turn up in a Google search because it didn't exist before.</p>
       <p>There are cases that do feel wrong to me, like someone typing a living artist's name to copy their style, or selling the output. I personally haven't seen that, but I'm sure it's happened. That is not what I see people protesting though, and I think the whole thing is overblown. I saw a funny edit of a video, most likely made with AI, and one of the comments said they stole the video. This person was not trying to pass the video off as their own, they were making their own version of a meme, which is what happens with memes all the time. If they did it with Photoshop no one would say they stole it, but because they used AI to make a funny version it turned into a copyright debate. I once asked someone what if a person doesn't profit off it, doesn't claim it's theirs, discloses AI use and is just doing it for fun or concept art, even if it's private and never made public, and they still said it was stealing from artists. At this point if a kid drew a picture of Moana in her bedroom she'd be stealing from Disney.</p>
     </section>

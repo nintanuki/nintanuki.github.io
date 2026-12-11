@@ -58,7 +58,7 @@ def paragraph_html(text, cite):
     safe = html.escape(text, quote=False)
     safe = re.sub(r"\[\^([\w-]+)\]", lambda m: cite(m.group(1)), safe)
     if text.startswith("#### "):
-        return f"      <h3>{safe[5:]}</h3>"
+        return f'      <h3 id="{slug(text[5:])}">{safe[5:]}</h3>'
     if text.startswith('"'):
         return f"      <blockquote>{safe}</blockquote>"
     return f"      <p>{safe}</p>"
@@ -177,20 +177,49 @@ def page_body(title, paragraphs, sources, old_page):
     return box + ("\n\n" + refs if refs else ""), date
 
 
+def contents_html(sections, notes, here):
+    """The contents box at the top of every page (Frankie, 12/11). 'here' is the open page's
+    title, or None on the main page. The open page also lists its own subheadings."""
+    up = "" if here is None else "../"
+    rows = []
+    for n, (title, words, _) in enumerate(sections):
+        if n == 0:
+            link = "#introduction" if here is None else "../"
+        else:
+            link = "#" if title == here else f"{up}{slug(title)}/"
+        on = ' class="on"' if title == here or (n == 0 and here is None) else ""
+        note = f" <span class=muted>({notes[title]})</span>" if notes.get(title) else ""
+        row = f'        <li><a href="{link}"{on}>{title}</a>{note}'
+        if title == here:
+            subs = [p[5:] for p in words if p.startswith("#### ")]
+            if subs:
+                row += "\n          <ul>\n" + "\n".join(
+                    f'            <li><a href="#{slug(h)}">{html.escape(h, quote=False)}</a></li>' for h in subs
+                ) + "\n          </ul>\n        "
+        rows.append(row + "</li>")
+    return '    <nav class="box contents">\n      <h2>Contents</h2>\n      <ul>\n' + "\n".join(rows) + "\n      </ul>\n    </nav>"
+
+
 def main():
     sections = read_sections(Path(sys.argv[1]).read_text(encoding="utf-8"))
     index = HOME / "index.html"
     old_index = index.read_text(encoding="utf-8") if index.exists() else ""
 
     (intro_title, intro_words, intro_sources), topics = sections[0], sections[1:]
-    rows = []
-    for n, (title, words, sources) in enumerate(topics):
+
+    # First pass: each topic's body and date, so every page's contents can show the dates.
+    built, notes = [], {}
+    for title, words, sources in topics:
         path = HOME / slug(title) / "index.html"
         old = (path.read_text(encoding="utf-8") if path.exists() else "") + old_index
         body, date = page_body(title, words, sources, old)
+        notes[title] = f"Last updated {date}" if date else "Not written yet"
+        built.append((title, words, path, body))
+
+    for n, (title, words, path, body) in enumerate(built):
         links = ['<a href="../">All topics</a>']
-        if n + 1 < len(topics):
-            nxt = topics[n + 1][0]
+        if n + 1 < len(built):
+            nxt = built[n + 1][0]
             links.append(f'<a href="../{slug(nxt)}/">Next: {nxt}</a>')
         inner = f"""    <header>
       <img class="pixel ai" src="../../../icons/automation.png" alt="">
@@ -200,20 +229,17 @@ def main():
       </div>
     </header>
 
+{contents_html(sections, notes, title)}
+
 {body}
 
     <nav class="pager">{" ".join(links)}</nav>"""
         path.parent.mkdir(exist_ok=True)
         path.write_text(render(f"{title} · Thinking Out Loud About AI",
                                f"Frankie on AI: {title}.", 3, inner), encoding="utf-8")
-        note = f"Last updated {date}" if date else "Not written yet"
-        rows.append(f'        <li><a href="{slug(title)}/">{title}</a> <span class=muted>({note})</span></li>')
         print(f"{'written' if words else 'empty':8} {title}")
 
     body, _ = page_body(intro_title, intro_words, intro_sources, old_index)
-    body = body.replace('    <section class="box" id="sources">',
-                        '    <nav class="box">\n      <h2>Topics</h2>\n      <ul>\n' + "\n".join(rows)
-                        + '\n      </ul>\n    </nav>\n\n    <section class="box" id="sources">', 1)
     inner = f"""    <header>
       <img class="pixel ai" src="../../icons/automation.png" alt="">
       <div>
@@ -221,6 +247,8 @@ def main():
         <p>A developing view, not a final answer.</p>
       </div>
     </header>
+
+{contents_html(sections, notes, None)}
 
 {body}"""
     # Old links like #creativity-and-art go to that topic's own page now.

@@ -146,6 +146,12 @@
     /* All topics and Next, under an essay. */
     .pager { display: flex; justify-content: space-between; margin: 4px 2px 24px; }
     .pager a { color: var(--automation); }
+
+    /* The contents box: the page you're on is white, its subheadings indented under it. */
+    .contents a.on { color: #e8ebf2; font-weight: 600; text-decoration: none; }
+    .contents ul ul { margin: 4px 0 2px; }
+    .contents li { margin-bottom: 4px; }
+    .box h3[id] { scroll-margin-top: 16px; }
   </style>
 </head>
 <body>
@@ -159,18 +165,10 @@
       </div>
     </header>
 
-    <section class="box" id="introduction">
-      <h2>Introduction</h2>
-      <p class="updated">Last updated December 11, 2026</p>
-      <p>I've worked in IT for about 10 years and before transitioning to a career in teaching IT and coding to high school students for the last few years. I'm also currently finishing a masters degree in computer science. I am an educator, technology enthusiast, hobby programmer and gamer with ADHD. For better or for worse, AI touches all of these parts of my life. I am not an expert on AI. I'm just one person trying to make sense of it.</p>
-      <p>When ChatGPT first came out I was blown away by what it could do and very quickly found use cases and fun experiments to do with it, but it wasn't long before concerns such as student cheating, misinformation, and AI confidently making things up (hallucinations) became hot button topics. Years later this technology has made huge leaps and I use it every day to enhance my life, for work and for play, but depressingly I am finding myself blindsided by a wave of negative sentiment and taboo around the entire subject, especially within my own social circle: teachers, environmentalists, people who distrust big tech companies, and fellow nerds who like to play tabletop RPGs.</p>
-      <p>These pages are for me to clarify my thoughts about the consequences and controversies surrounding AI: the benefits, the downsides, and what is to be done about it. This is not an argument, though I do hope to land somewhere. I'm trying to navigate this new landscape, educate myself, and do my best to adapt my moral framework and my educational strategies to it. I will eventually try to address every argument and aspect of the AI conversation, because I want to consider everything.</p>
-      <p>I'll try to be honest about what I don't know, and my view will change as I learn more. AI has already advanced faster than anyone expected, and my own lectures about its limitations from only a year ago are now outdated. Every page is dated, and I'll update it as my thinking changes.</p>
-    </section>
-
-    <nav class="box">
-      <h2>Topics</h2>
+    <nav class="box contents">
+      <h2>Contents</h2>
       <ul>
+        <li><a href="#introduction" class="on">Introduction</a></li>
         <li><a href="the-kid-who-loved-robots/">The Kid Who Loved Robots</a> <span class=muted>(Last updated December 11, 2026)</span></li>
         <li><a href="productivity/">Productivity</a> <span class=muted>(Last updated December 11, 2026)</span></li>
         <li><a href="creativity-and-art/">Creativity and Art</a> <span class=muted>(Last updated December 11, 2026)</span></li>
@@ -179,6 +177,15 @@
         <li><a href="the-environment/">The Environment</a> <span class=muted>(Not written yet)</span></li>
       </ul>
     </nav>
+
+    <section class="box" id="introduction">
+      <h2>Introduction</h2>
+      <p class="updated">Last updated December 11, 2026</p>
+      <p>I've worked in IT for about 10 years and before transitioning to a career in teaching IT and coding to high school students for the last few years. I'm also currently finishing a masters degree in computer science. I am an educator, technology enthusiast, hobby programmer and gamer with ADHD. For better or for worse, AI touches all of these parts of my life. I am not an expert on AI. I'm just one person trying to make sense of it.</p>
+      <p>When ChatGPT first came out I was blown away by what it could do and very quickly found use cases and fun experiments to do with it, but it wasn't long before concerns such as student cheating, misinformation, and AI confidently making things up (hallucinations) became hot button topics. Years later this technology has made huge leaps and I use it every day to enhance my life, for work and for play, but depressingly I am finding myself blindsided by a wave of negative sentiment and taboo around the entire subject, especially within my own social circle: teachers, environmentalists, people who distrust big tech companies, and fellow nerds who like to play tabletop RPGs.</p>
+      <p>These pages are for me to clarify my thoughts about the consequences and controversies surrounding AI: the benefits, the downsides, and what is to be done about it. This is not an argument, though I do hope to land somewhere. I'm trying to navigate this new landscape, educate myself, and do my best to adapt my moral framework and my educational strategies to it. I will eventually try to address every argument and aspect of the AI conversation, because I want to consider everything.</p>
+      <p>I'll try to be honest about what I don't know, and my view will change as I learn more. AI has already advanced faster than anyone expected, and my own lectures about its limitations from only a year ago are now outdated. Every page is dated, and I'll update it as my thinking changes.</p>
+    </section>
 
     <section class="box" id="sources">
       <h2>Sources</h2>

@@ -85,6 +85,8 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
 - Claude's choices with the split: sources a section lists but never cites show as "Further
   reading" under the numbered ones; old #section links on the main page jump to the new page; each
   topic page ends with "All topics" and "Next".
+- Contents at the top of every Thinking Out Loud page (12/11). On a topic page the open topic
+  is in white with its subheadings listed under it (Claude's choice).
 
 - **Guides** (12/11): two versions of one guide, "AI for Not-Computer People" (Automation's Guides
   box) and "AI for Not-Computer Teachers" (Education). General enough for anyone to adapt: nothing
