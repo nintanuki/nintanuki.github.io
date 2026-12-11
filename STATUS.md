@@ -14,7 +14,7 @@ Automation, Education, Games, Music, Worldbuilding), each with its color and a 3
 |---|---|---|
 | AmpS (ants) | `/ant-sim/` | `nintanuki/ant-sim`, private, Pages on |
 | Automating with AI | `/automation/` | this repo; drafts in `claude-workspace` (private) |
-| For Teachers | soon | own repo later: guides, tutorials, games, ideas |
+| For Teachers | `/education/` | this repo for now (made 12/11); own repo later if it grows |
 | Game Corner | `/arcade-cabinet/` | `nintanuki/arcade-cabinet` |
 | Music | `/music/` | this repo; songs copied from `nuitai/music/` |
 | Nuitai | `/nuitai/` | `nintanuki/nuitai`, private, Pages on |
@@ -73,6 +73,16 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
   the logo (its tail is PixelLab's); the ant stays. The date is when Pages last published, read
   from the browser. The back links and the front page's big logo header went, since the sidebar
   does both jobs. The credits page says "All rights reserved" for his words and music, like Nuitai's.
+
+- **Guides** (12/11): two versions of one guide, "AI for Not-Computer People" (Automation's Guides
+  box) and "AI for Not-Computer Teachers" (Education). General enough for anyone to adapt: nothing
+  about how Frankie himself uses AI, no project names. Both stress that AI output must be checked:
+  if AI helps grade, the teacher checks every grade; it speeds things up but doesn't take the
+  responsibility. The Lesson Planning Punch List stays off the site.
+- Claude's choices with the guides (12/11): both share `guide.css` and `guide.js`; site dark theme
+  instead of the original artifact's light one; model names dropped (they go stale) in favor of
+  "start with the default, ask Claude"; a "Check it" line on every example; the Git bonus kept for
+  People only (teachers often can't install it on district machines); a "Last checked" date at the top.
 
 ## Limits to remember
 
