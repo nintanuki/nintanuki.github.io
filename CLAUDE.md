@@ -23,6 +23,7 @@ specific to this repo. `PHILOSOPHY.md` outranks both of the rule files below.
 | `rules/machines.md` | Machines and auto-sync. |
 | `tools/sync.py` | Auto-sync. Same as every other repo; its guard blocks keys and secrets. |
 | `tools/build_ai_pages.py` | Builds the Thinking Out Loud About AI page from `claude-workspace`'s draft. Styles in `tools/ai_pages.css`. |
+| `docs/thinking-out-loud/voice.md` in `claude-workspace` | Frankie's essay voice. Read all of it before writing or editing a word of his text. Reference files for the essays are in the same folder. |
 | `inbox/` | What Frankie drops in. Never syncs (public repo). Filed and emptied at clock in or out. |
 | `outbox/` | Finished things that have to leave the repo. Empty is normal. |
 | `archive/` | Old handoffs. |

@@ -50,6 +50,8 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
   (12/11)
 - Drafts live in one file at the root of the private `claude-workspace` repo, so he can write from
   any machine. (12/11)
+- The essays follow his voice guide, `docs/thinking-out-loud/voice.md` in `claude-workspace`.
+  His calls about how the writing gets done are recorded there, not here. (12/11)
 - Name the groups wary of AI by what they care about, not left or right: "teachers,
   environmentalists, people who distrust big tech companies, and fellow nerds who play tabletop
   RPGs." The ADHD mention stays public. (12/11)
