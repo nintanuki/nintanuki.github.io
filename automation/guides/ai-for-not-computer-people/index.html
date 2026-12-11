@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI for Not-Computer People · Frankie's Projects</title>
+  <meta name="description" content="A friendly guide to handing your boring chores to an AI helper. No tech skills needed.">
+  <link rel="icon" type="image/png" href="/logo/logo-64.png">
+  <link rel="stylesheet" href="/shell.css">
+  <link rel="stylesheet" href="/guide.css">
+</head>
+<body>
+<script src="/shell.js"></script>
+<main>
+
+<header class="hero">
+  <h1>AI for Not-Computer People</h1>
+  <p class="sub">A friendly guide to handing your boring chores to an AI helper, so you can get your evenings back.</p>
+  <ul class="chores" aria-label="Examples of chores AI can help with">
+    <li>Rename 400 vacation photos</li>
+    <li>Sort a year of receipts</li>
+    <li>Type up Grandma's recipe cards</li>
+    <li>Clean up the Downloads folder</li>
+    <li>Compare three insurance plans</li>
+    <li>Track who owes what for the trip</li>
+  </ul>
+  <p class="note">No tech skills needed. If you can send an email and make a folder, you can do this.</p>
+  <p class="checked">Last checked December 2026. Apps change fast, so some buttons may have moved.</p>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <h2>What's inside</h2>
+  <ol>
+    <li><a href="#s1" style="--c:var(--teal)"><span class="dot">1</span><span>Chatting vs. getting help</span></a></li>
+    <li><a href="#s2" style="--c:var(--coral)"><span class="dot">2</span><span>Safety first</span></a></li>
+    <li><a href="#s3" style="--c:var(--sun)"><span class="dot">3</span><span>The right tool for the job</span></a></li>
+    <li><a href="#s4" style="--c:var(--grape)"><span class="dot">4</span><span>Tokens and model sizes</span></a></li>
+    <li><a href="#s5" style="--c:var(--sky)"><span class="dot">5</span><span>Setting up Cowork</span></a></li>
+    <li><a href="#s6" style="--c:var(--leaf)"><span class="dot">6</span><span>How to ask well</span></a></li>
+    <li><a href="#s7" style="--c:var(--coral)"><span class="dot">7</span><span>When AI gets it wrong</span></a></li>
+    <li><a href="#s8" style="--c:var(--teal)"><span class="dot">8</span><span>Keep sessions short</span></a></li>
+    <li><a href="#s9" style="--c:var(--grape)"><span class="dot">9</span><span>Let Claude keep the notes</span></a></li>
+    <li><a href="#s10" style="--c:var(--sun)"><span class="dot">10</span><span>Real-life examples</span></a></li>
+    <li><a href="#s11" style="--c:var(--sky)"><span class="dot">11</span><span>Starter prompts</span></a></li>
+    <li><a href="#s12" style="--c:var(--leaf)"><span class="dot">12</span><span>Word list</span></a></li>
+    <li><a href="#bonus" style="--c:var(--grape)"><span class="dot">+</span><span>Bonus: Git and GitHub</span></a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<section class="ch" id="s1" style="--c:var(--teal); --cs:var(--teal-soft)">
+  <div class="ch-head"><span class="num">1</span><h2>Chatting vs. getting help</h2></div>
+  <p class="lead">If you've used ChatGPT, you've probably used it like a very smart search box. You ask a question, it gives an answer, and you do the rest yourself.</p>
+  <p>Newer AI tools can do more than talk. They can open your files, read them, sort them, and create new documents for you. This is called an <strong>AI agent</strong>. It's the difference between these two things:</p>
+  <div class="pair">
+    <div class="left">
+      <h3>Chatting</h3>
+      <p>You call a friend and ask, "How should I organize my garage?" They give good advice. Then you hang up and do all the work.</p>
+    </div>
+    <div class="right">
+      <h3>An agent</h3>
+      <p>The friend comes over, looks at the garage, makes a plan, checks it with you, and helps sort the boxes.</p>
+    </div>
+  </div>
+  <p>This guide uses <strong>Claude</strong>, made by a company called Anthropic, and its feature called <strong>Cowork</strong>. Cowork is the "friend who comes over" version. You point it at a folder, describe the job, and it does the work while you watch and approve. Other companies make agents too, and almost everything here works the same way with them.</p>
+  <div class="box tip">
+    <span class="label">Best tip in this whole guide</span>
+    <p>You can ask Claude how to use Claude. If you're stuck, just type: <em>"I'm new to this. How do I do ___ ?"</em> It will walk you through it, step by step, as many times as you need. No question is too basic.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="ch" id="s2" style="--c:var(--coral); --cs:var(--coral-soft)">
+  <div class="ch-head"><span class="num">2</span><h2>Safety first</h2></div>
+  <p class="lead">An agent can move, rename, and delete files. That's what makes it useful. It's also why you follow a few simple rules.</p>
+
+  <h3>The three golden rules</h3>
+  <ol>
+    <li><strong>Practice on a copy.</strong> Before you let Claude reorganize anything, copy the folder and let it work on the copy. If something goes wrong, the original is safe.</li>
+    <li><strong>Read before you click "Allow."</strong> Claude will often tell you what it's about to do and ask permission. Take five seconds to read it. If it says "delete," make sure you meant that.</li>
+    <li><strong>Check everything that matters.</strong> Money, dates, medical info, legal info. AI is fast and usually right, but "usually" isn't good enough for your taxes.</li>
+  </ol>
+
+  <div class="box soft">
+    <span class="label">You're still in charge</span>
+    <p>AI can do the work faster. It can't take the blame. If it puts a wrong number in your budget and you send it to the bank, that's your mistake, not the AI's. Treat everything it makes as a first draft that you check before you use it.</p>
+  </div>
+
+  <div class="box warn">
+    <span class="label">Never put these in a folder you share with AI</span>
+    <ul>
+      <li>Passwords or PINs</li>
+      <li>Full credit card, bank account, or Social Security numbers</li>
+      <li>Other people's private information that isn't yours to share</li>
+      <li>Anything your job says must stay private (patient, client, or student records). Check your workplace rules first.</li>
+    </ul>
+    <p>Bank statements are fine to organize if you black out or remove the account numbers first. Claude only needs the amounts and dates.</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="ch" id="s3" style="--c:var(--sun); --cs:var(--sun-soft)">
+  <div class="ch-head"><span class="num">3</span><h2>The right tool for the job</h2></div>
+  <p class="lead">You don't hire a moving truck to carry one lamp. Same idea here.</p>
+  <p>Claude with Cowork is a paid service, and your plan has a usage limit (more on that in the next section). So save it for the big jobs. For quick stuff, the <strong>free versions</strong> of ChatGPT or Google Gemini work great.</p>
+
+  <div class="pair">
+    <div class="left">
+      <h3>Use a free AI for...</h3>
+      <ul>
+        <li>Quick questions</li>
+        <li>Recipes and meal ideas</li>
+        <li>"What is this plant?"</li>
+        <li>Rewording a text or email</li>
+        <li>Pulling text out of a photo</li>
+      </ul>
+    </div>
+    <div class="right">
+      <h3>Use Claude Cowork for...</h3>
+      <ul>
+        <li>Jobs with lots of files</li>
+        <li>Organizing folders</li>
+        <li>Building spreadsheets and reports</li>
+        <li>Finding patterns in piles of info</li>
+        <li>Projects that last days or weeks</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>The relay race trick</h3>
+  <p>You can use the free AI and Claude together, like passing a baton.</p>
+  <ol>
+    <li>Take a photo of something with text on it: a receipt, a handwritten note, a recipe card, a whiteboard.</li>
+    <li>Give the photo to free ChatGPT or Gemini and say: <em>"Type out all the text in this image exactly as written."</em></li>
+    <li>Read it over against the photo. AI can misread messy handwriting.</li>
+    <li>Copy that text into a document and save it in your Claude folder.</li>
+    <li>Now Claude has clean text to work with, and you saved your Claude allowance for the hard part: sorting, totaling, and organizing.</li>
+  </ol>
+  <div class="box warn">
+    <span class="label">Heads up</span>
+    <p>Free AI tools may keep what you type and use it to improve their product. The safety rules from section 2 apply to them too. Remove account numbers before you upload a photo.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="ch" id="s4" style="--c:var(--grape); --cs:var(--grape-soft)">
+  <div class="ch-head"><span class="num">4</span><h2>Tokens and model sizes</h2></div>
+  <p class="lead">Think of your Claude plan like a phone data plan. You get an allowance, and it refills over time.</p>
+
+  <h3>What's a token?</h3>
+  <p>AI doesn't read whole words. It reads small chunks called <strong>tokens</strong>. A token is roughly three-quarters of a word, so 100 tokens is about 75 words.</p>
+  <p>Everything uses tokens: what you type, every file Claude reads, and everything Claude writes back. A big folder of documents uses a lot. A short question uses very little.</p>
+
+  <h3>Model sizes</h3>
+  <p>Claude comes in different sizes, called <strong>models</strong>. You can pick one from a menu near the message box, and the menu says a little about each. Bigger models are smarter, but they use up your allowance faster. Smaller ones are faster and cheaper, and plenty for simple sorting and short summaries.</p>
+  <div class="box tip">
+    <span class="label">Simple rule</span>
+    <p>Start with the one the app picks for you. Only switch to a bigger one if the results aren't good enough. The names change every few months, so if you're unsure which is which, ask Claude.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="ch" id="s5" style="--c:var(--sky); --cs:var(--sky-soft)">
+  <div class="ch-head"><span class="num">5</span><h2>Setting up Cowork</h2></div>
+  <p class="lead">Cowork needs a paid Claude plan (Pro or higher). It works on the website, the phone app, and the desktop app, but to work with files on your own computer, use the desktop app.</p>
+  <ol>
+    <li><strong>Sign up</strong> for a Claude plan at claude.ai.</li>
+    <li><strong>Download the desktop app</strong> from claude.com/download and sign in.</li>
+    <li><strong>Make a project folder</strong> on your computer, like "Tax Stuff 2026." Put copies of the files you want help with inside.</li>
+    <li><strong>Pick Cowork.</strong> In the message box, choose "Cowork." In some newer versions there's no switch at all. You just describe your task and Claude takes it from there.</li>
+    <li><strong>Choose your folder</strong> when Claude asks where to work.</li>
+    <li><strong>Describe the job</strong> in plain words.</li>
+    <li><strong>Watch and approve.</strong> Claude will show you its plan and ask before doing big things. Keep the app open while it works on your files.</li>
+  </ol>
+  <div class="box tip">
+    <span class="label">Screens change</span>
+    <p>Apps get updated, so buttons may move. If something doesn't match this guide, ask Claude: <em>"How do I start a Cowork task and give you access to a folder?"</em></p>
+  </div>
+  <div class="prompt">
+    <p class="ptitle">A safe first task</p>
+    <p class="ptext">Look through this folder and tell me what's in it. Don't change anything yet. Then suggest how you would organize it, and wait for my OK.</p>
+    <button class="copy" type="button">Copy</button>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="ch" id="s6" style="--c:var(--leaf); --cs:var(--leaf-soft)">
+  <div class="ch-head"><span class="num">6</span><h2>How to ask well</h2></div>
+  <p class="lead">Treat Claude like a very smart new assistant on their first day. They know a lot about the world, but nothing about you.</p>
+  <p>The way you ask is called a <strong>prompt</strong>. Good prompts get good results. Here's what makes a prompt good:</p>
+  <ul>
+    <li><strong>Say the goal.</strong> Not just what to do, but why.</li>
+    <li><strong>Give background.</strong> Who it's for, what you've tried, what matters to you.</li>
+    <li><strong>Describe "done."</strong> A spreadsheet? A one-page summary? Folders by year?</li>
+    <li><strong>Say what not to do.</strong> "Don't delete anything." "Don't rename the originals."</li>
+    <li><strong>Ask for the plan first.</strong> "Tell me your plan before you start."</li>
+    <li><strong>One job at a time.</strong> Big jobs go better in small steps.</li>
+  </ul>
+
+  <div class="pair">
+    <div class="left">
+      <h3>Weak prompt</h3>
+      <p><em>"Organize my files."</em></p>
+      <p>Organize them how? By date? By type? For what purpose? Claude has to guess.</p>
+    </div>
+    <div class="right">
+      <h3>Strong prompt</h3>
+      <p><em>"These are my household bills from 2025. I want to see what I spend each month on utilities. Sort them into folders by month, then make a simple spreadsheet with the total for each bill type. Don't delete anything. Show me your plan first."</em></p>
+    </div>
+  </div>
+  <div class="box tip">
+    <span class="label">Stuck on how to ask?</span>
+    <p>Tell Claude what you want in messy, everyday words, then add: <em>"Help me write a better version of this request."</em></p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="ch" id="s7" style="--c:var(--coral); --cs:var(--coral-soft)">
+  <div class="ch-head"><span class="num">7</span><h2>When AI gets it wrong</h2></div>
+  <p class="lead">AI makes mistakes, and it can sound very sure of itself while making them. Knowing the three common ones helps you catch them.</p>
+
+  <h3>Problem 1: Making things up</h3>
+  <p>When AI doesn't know something, it sometimes fills the gap with a confident guess. The tech word for this is <strong>hallucination</strong>. It might invent a number, a date, or a fact that sounds right.</p>
+  <p><strong>The fix:</strong> Ask "Where did you find that?" Tell it upfront: "If you're not sure, say so. Don't guess."</p>
+
+  <h3>Problem 2: Saying it read everything when it didn't</h3>
+  <p>With a big pile of files, Claude may skim, skip some, or fail to open one, and still say "I've reviewed all your files." It usually isn't lying on purpose. It's cutting corners. If you ask directly, it will often admit it didn't read everything.</p>
+  <p><strong>The fix:</strong> Ask it to list every file it opened and any it couldn't open. Then spot-check: pick one file and ask a specific question about it.</p>
+
+  <h3>Problem 3: Bad info in the pile</h3>
+  <p>Claude trusts what you give it. If your folder has an old, outdated version of a document, or if it made a mistake early in the conversation, it may treat that as true and build on it. The tech word is <strong>context poisoning</strong>. One bad ingredient spoils the soup.</p>
+  <p><strong>The fix:</strong> Remove old files or rename them with "OLD" in the name. If a conversation goes off track, don't argue with it for twenty messages. Start a fresh session (see section 8).</p>
+
+  <div class="prompt">
+    <p class="ptitle">Honesty rules (paste at the start of a job)</p>
+    <p class="ptext">Before you start: read every file in this folder completely. When you're done, list each file you read, and tell me about any file you couldn't open or only partly read. If you're not sure about something, say so instead of guessing. Tell me where each fact came from.</p>
+    <button class="copy" type="button">Copy</button>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="ch" id="s8" style="--c:var(--teal); --cs:var(--teal-soft)">
+  <div class="ch-head"><span class="num">8</span><h2>Keep sessions short</h2></div>
+  <p class="lead">Long conversations get expensive and messy. Short ones stay sharp.</p>
+  <p>Here's why. Every time you send a message, Claude re-reads the <em>whole</em> conversation from the top. A long chat means it re-reads a lot, which burns through your allowance. And like a whiteboard that's too full, things start to blur. Claude may forget your rules or mix up details.</p>
+  <div class="box soft">
+    <span class="label">Signs a session is too long</span>
+    <ul>
+      <li>It repeats itself or asks things you already answered</li>
+      <li>It forgets instructions you gave earlier</li>
+      <li>It contradicts something it said before</li>
+      <li>Answers get slower or sloppier</li>
+    </ul>
+  </div>
+  <h3>The handoff trick</h3>
+  <p>When a session is getting long, or you're done for the day, ask Claude to write everything down. Then start a brand new session and have it read those notes. It's like a shift change at a hospital: the next person reads the chart and picks right up.</p>
+  <div class="prompt">
+    <p class="ptitle">Step 1: End the old session</p>
+    <p class="ptext">We're wrapping up this session. Update the project notes with everything we did today, decisions we made, anything still unfinished, and what to do next. Write it so a brand new session can pick up where we left off.</p>
+    <button class="copy" type="button">Copy</button>
+  </div>
+  <div class="prompt">
+    <p class="ptitle">Step 2: Start the new session</p>
+    <p class="ptext">Read the START HERE file and the to-do list in this folder. Then tell me in a few sentences where we left off and what's next. Don't make any changes yet.</p>
+    <button class="copy" type="button">Copy</button>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="ch" id="s9" style="--c:var(--grape); --cs:var(--grape-soft)">
+  <div class="ch-head"><span class="num">9</span><h2>Let Claude keep the notes</h2></div>
+  <p class="lead">For any project that lasts more than one sitting, have Claude create and update a few simple documents in the folder.</p>
+  <p>These are the "chart" from the shift-change idea above. They mean you never have to re-explain your project, and neither does Claude.</p>
+  <ul>
+    <li><strong>START HERE:</strong> What this project is, what's in the folder, and where things stand.</li>
+    <li><strong>To-do list:</strong> What's done, what's next.</li>
+    <li><strong>Change log:</strong> A diary of what changed and when. Great for "wait, when did we move those files?"</li>
+    <li><strong>Rules:</strong> Your preferences and limits. "Never delete originals." "Use the format Month Year for dates." "Budget is $2,000."</li>
+  </ul>
+  <div class="box tip">
+    <span class="label">Turn mistakes into rules</span>
+    <p>When Claude does something you don't like, don't just correct it in the chat. Ask it to add the fix to the rules file. The next session reads the rules and won't repeat the mistake.</p>
+  </div>
+  <div class="prompt">
+    <p class="ptitle">Set up your notes</p>
+    <p class="ptext">This folder is for my project: [describe it in a sentence or two]. Please create four documents here: START HERE (a summary of the project and folder), a to-do list, a change log, and a rules file with my preferences. Keep all four updated as we work, and read them at the start of every session.</p>
+    <button class="copy" type="button">Copy</button>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="ch" id="s10" style="--c:var(--sun); --cs:var(--sun-soft)">
+  <div class="ch-head"><span class="num">10</span><h2>Real-life examples</h2></div>
+  <p class="lead">You don't need to be a "computer person." You just need a boring job and a folder.</p>
+
+  <article class="story">
+    <h3>The shoebox of receipts</h3>
+    <div class="body">
+      <div class="ba">
+        <div class="old"><h4>The old way</h4><p>A weekend at the kitchen table with a calculator, sorting paper into piles for tax time.</p></div>
+        <div class="new"><h4>With AI</h4><p>Snap photos. Free AI types out the text (the relay trick). Claude sorts it all into a spreadsheet with totals by category.</p></div>
+      </div>
+      <p class="check"><b>Check it:</b> Compare a few rows against the paper receipts, and check every total before it goes on a tax form.</p>
+      <div class="prompt">
+        <p class="ptitle">Try it</p>
+        <p class="ptext">This folder has the text from my 2025 receipts. Make a spreadsheet with the date, store, amount, and a category (groceries, medical, gas, home, other). Add totals for each category. Flag any receipt you couldn't read clearly.</p>
+        <button class="copy" type="button">Copy</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="story">
+    <h3>The Downloads folder disaster</h3>
+    <div class="body">
+      <div class="ba">
+        <div class="old"><h4>The old way</h4><p>Hundreds of files named "document(7).pdf." You avoid it forever.</p></div>
+        <div class="new"><h4>With AI</h4><p>Claude opens each file, figures out what it is, and suggests clear names and folders.</p></div>
+      </div>
+      <p class="check"><b>Check it:</b> Read the list before you say yes. Make sure nothing important is headed for the trash.</p>
+      <div class="prompt">
+        <p class="ptitle">Try it</p>
+        <p class="ptext">This is a copy of my Downloads folder. Look at each file and suggest a clear new name and a folder for it (like Bills, Manuals, Kids School, Medical). Show me the full list before you move or rename anything.</p>
+        <button class="copy" type="button">Copy</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="story">
+    <h3>Grandma's recipe cards</h3>
+    <div class="body">
+      <div class="ba">
+        <div class="old"><h4>The old way</h4><p>Fading handwritten cards in a tin. Only one person can read her writing.</p></div>
+        <div class="new"><h4>With AI</h4><p>Photos go to free AI for typing. Claude turns them into a family cookbook, organized by meal, ready to print or share.</p></div>
+      </div>
+      <p class="check"><b>Check it:</b> Compare amounts and oven temperatures against the cards. A misread "1 tsp" for "1 tbsp" ruins a cake.</p>
+      <div class="prompt">
+        <p class="ptitle">Try it</p>
+        <p class="ptext">These are typed-up versions of my grandmother's recipe cards. Organize them into a family cookbook document, grouped by type (mains, sides, desserts). Keep her original wording. Mark anything that looks unclear or incomplete so I can check the card.</p>
+        <button class="copy" type="button">Copy</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="story">
+    <h3>Medical bills vs. insurance letters</h3>
+    <div class="body">
+      <div class="ba">
+        <div class="old"><h4>The old way</h4><p>Matching each bill to the right insurance letter by hand, trying to figure out if you were overcharged.</p></div>
+        <div class="new"><h4>With AI</h4><p>Claude lines them up and points out bills that don't match what insurance said you owe.</p></div>
+      </div>
+      <p class="check"><b>Check it:</b> Before you call anyone, look at the bill and the letter yourself and confirm the mismatch is real.</p>
+      <div class="prompt">
+        <p class="ptitle">Try it</p>
+        <p class="ptext">This folder has medical bills and insurance statements (account numbers removed). Match each bill to its insurance statement. Make a table showing what the bill says I owe versus what insurance says I owe, and flag any that don't match.</p>
+        <button class="copy" type="button">Copy</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="story">
+    <h3>Picking a plan</h3>
+    <div class="body">
+      <div class="ba">
+        <div class="old"><h4>The old way</h4><p>Three 40-page PDFs for phone, insurance, or retirement plans. Your eyes glaze over by page 6.</p></div>
+        <div class="new"><h4>With AI</h4><p>Claude reads all three and builds a side-by-side comparison of the things you care about.</p></div>
+      </div>
+      <p class="check"><b>Check it:</b> Look up the facts that decide it for you on the page Claude names. The choice is still yours.</p>
+      <div class="prompt">
+        <p class="ptitle">Try it</p>
+        <p class="ptext">Compare these three plan documents. Make a simple side-by-side table of cost, what's covered, and any catches or fine print. Tell me which page each fact came from so I can double-check.</p>
+        <button class="copy" type="button">Copy</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="story">
+    <h3>The family trip</h3>
+    <div class="body">
+      <div class="ba">
+        <div class="old"><h4>The old way</h4><p>A group text with 300 messages, three spreadsheets, and nobody knows who paid for the cabin.</p></div>
+        <div class="new"><h4>With AI</h4><p>One folder. Claude keeps the plan, the packing list, and a running tab of who owes what.</p></div>
+      </div>
+      <p class="check"><b>Check it:</b> Add up the tab yourself before anyone sends money.</p>
+      <div class="prompt">
+        <p class="ptitle">Try it</p>
+        <p class="ptext">I'm planning a family trip. Set up this folder with a START HERE file, a to-do list, a packing list, and a spreadsheet tracking who paid for what and who owes whom. I'll add details as we go.</p>
+        <button class="copy" type="button">Copy</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="story">
+    <h3>400 photos named IMG_4827</h3>
+    <div class="body">
+      <div class="ba">
+        <div class="old"><h4>The old way</h4><p>Renaming them one at a time. Or, more honestly, never.</p></div>
+        <div class="new"><h4>With AI</h4><p>Claude renames them by date and sorts them into folders by month or event.</p></div>
+      </div>
+      <p class="check"><b>Check it:</b> Look at the sample of 10 before it does the rest, and count that the number of photos didn't change.</p>
+      <div class="prompt">
+        <p class="ptitle">Try it</p>
+        <p class="ptext">This is a copy of my photo folder. Rename each photo using the date it was taken (like 2025-07-04), and sort them into folders by month. Show me a sample of 10 before doing the rest.</p>
+        <button class="copy" type="button">Copy</button>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- 11 -->
+<section class="ch" id="s11" style="--c:var(--sky); --cs:var(--sky-soft)">
+  <div class="ch-head"><span class="num">11</span><h2>Starter prompts</h2></div>
+  <p class="lead">Handy lines to copy and paste any time.</p>
+  <div class="prompt">
+    <p class="ptitle">Learn what's possible</p>
+    <p class="ptext">I'm not very technical. Here's what my week usually looks like: [describe it]. What are three boring tasks you could help me with, from easiest to most useful?</p>
+    <button class="copy" type="button">Copy</button>
+  </div>
+  <div class="prompt">
+    <p class="ptitle">Plan before doing</p>
+    <p class="ptext">Before you do anything, tell me your plan in plain language and wait for my OK.</p>
+    <button class="copy" type="button">Copy</button>
+  </div>
+  <div class="prompt">
+    <p class="ptitle">Check the work</p>
+    <p class="ptext">Go back over what you just did. Did you skip anything, make any guesses, or miss any files? Be honest.</p>
+    <button class="copy" type="button">Copy</button>
+  </div>
+  <div class="prompt">
+    <p class="ptitle">Help me check it myself</p>
+    <p class="ptext">What are the three things in this work most likely to be wrong? Tell me exactly where to look so I can check them myself.</p>
+    <button class="copy" type="button">Copy</button>
+  </div>
+  <div class="prompt">
+    <p class="ptitle">Explain it simply</p>
+    <p class="ptext">Explain that again like I've never used a computer for anything but email.</p>
+    <button class="copy" type="button">Copy</button>
+  </div>
+  <div class="prompt">
+    <p class="ptitle">Undo worries</p>
+    <p class="ptext">If I don't like the result, how do I undo what you did?</p>
+    <button class="copy" type="button">Copy</button>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="ch" id="s12" style="--c:var(--leaf); --cs:var(--leaf-soft)">
+  <div class="ch-head"><span class="num">12</span><h2>Word list</h2></div>
+  <dl class="gloss">
+    <dt>AI agent</dt><dd>An AI that can take actions for you, like opening and organizing files, not just answer questions.</dd>
+    <dt>Cowork</dt><dd>Claude's agent feature. You give it a folder and a job.</dd>
+    <dt>Prompt</dt><dd>What you type to tell the AI what you want.</dd>
+    <dt>Model</dt><dd>A version of the AI. Bigger models are smarter but use more of your allowance.</dd>
+    <dt>Token</dt><dd>A small chunk of text, about three-quarters of a word. How AI usage is measured.</dd>
+    <dt>Session</dt><dd>One conversation with the AI, from start to finish.</dd>
+    <dt>Hallucination</dt><dd>When AI confidently makes something up.</dd>
+    <dt>Context</dt><dd>Everything the AI can see right now: your messages, its replies, and your files.</dd>
+    <dt>Context poisoning</dt><dd>When wrong or outdated info in the conversation or folder leads the AI to more wrong answers.</dd>
+  </dl>
+</section>
+
+<!-- Bonus -->
+<section class="brochure" id="bonus">
+  <span class="badge">Optional bonus</span>
+  <h2>Git and GitHub, in plain English</h2>
+  <div class="box warn">
+    <span class="label">Fair warning</span>
+    <p>This one has a real learning curve. Everything else in this guide works fine without it. Most people can skip this page entirely. It's here for the curious, or for when you're ready for a next step.</p>
+  </div>
+
+  <h3>What is it?</h3>
+  <p><strong>Git</strong> is a tool that takes "save points" of a whole folder, like save points in a video game. Each save point has a little note explaining what changed. You can go back to any save point, any time.</p>
+  <p><strong>GitHub</strong> is a website that keeps a copy of that folder online, with all its save points.</p>
+
+  <h3>Why would a non-coder use it?</h3>
+  <ul>
+    <li><strong>Work on more than one computer.</strong> Save on your laptop, send it to GitHub, then grab the latest version on your desktop. Your folder stays in sync.</li>
+    <li><strong>Undo anything.</strong> If Claude reorganizes a folder and you hate it, you can go back to exactly how it was before.</li>
+    <li><strong>A full history.</strong> See every change ever made, when, and why.</li>
+  </ul>
+  <p>Google Drive and Dropbox also sync and keep some version history, and they're easier. Git gives you more control: you decide when to make a save point and what to call it.</p>
+
+  <h3>The four words you'll hear</h3>
+  <div class="words">
+    <div><b>Repository</b><span>A folder that Git is keeping track of. Often called a "repo."</span></div>
+    <div><b>Commit</b><span>A save point, with a short note about what changed.</span></div>
+    <div><b>Push</b><span>Send your save points up to GitHub.</span></div>
+    <div><b>Pull</b><span>Bring the latest save points down to this computer.</span></div>
+  </div>
+
+  <h3>The easiest way to start</h3>
+  <p>Skip the typed commands. Download a free point-and-click app called <strong>GitHub Desktop</strong>, and ask Claude to walk you through setting it up one step at a time. Claude can also write your save-point notes for you.</p>
+  <div class="box warn">
+    <span class="label">Keep it private</span>
+    <p>When you create a repository on GitHub, choose <strong>Private</strong>. Public means anyone on the internet can see it. The safety rules from section 2 still apply.</p>
+  </div>
+  <div class="prompt">
+    <p class="ptitle">Get help getting started</p>
+    <p class="ptext">I'm not technical and I've never used Git. I want to keep this folder synced between my laptop and desktop using GitHub Desktop, with a private repository. Walk me through it one step at a time, and wait for me to finish each step before giving the next one.</p>
+    <button class="copy" type="button">Copy</button>
+  </div>
+</section>
+
+<p class="other">Remember: when in doubt, ask Claude how to use Claude.<br>
+Teach for a living? Try <a href="/education/ai-for-not-computer-teachers/">AI for Not-Computer Teachers</a>.</p>
+
+</main>
+<script src="/guide.js"></script>
+<script src="/sky.js"></script>
+</body>
+</html>
