@@ -73,6 +73,9 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
   the logo (its tail is PixelLab's); the ant stays. The date is when Pages last published, read
   from the browser. The back links and the front page's big logo header went, since the sidebar
   does both jobs. The credits page says "All rights reserved" for his words and music, like Nuitai's.
+- No promise to give both sides on every topic. The Introduction keeps only humility (not an
+  expert, a developing opinion) and promises he will eventually address every argument and
+  aspect of the AI conversation. (12/11)
 
 ## Limits to remember
 
