@@ -11,7 +11,7 @@ and `voice.md`. The files behind it are in `claude-workspace/docs/thinking-out-l
 `rewrite-2026-12-14.md` and `before-after-2026-12-14.html`. The op-ed pass in "Next" below is done
 for all four pages.
 
-Still open from the review packet (`review-2026-12-14.md`), ask one at a time: the "hard R" comparison (6), the
+Still open from the review packet (`review-2026-12-14.md`), ask one at a time: the
 facts in Part 2 he hasn't chosen (survey numbers for "mostly Western", the image copying study,
 Greg Rutkowski), the Big Lebowski quote (9), and which interview is next (10). Part 5 has sources
 and questions for every unwritten page.
@@ -31,8 +31,6 @@ It is all in one file in `claude-workspace`, on the branch `claude/quirky-feynma
 - Part 5: sources and interview questions for all ten unwritten pages. Sources are not in the
   draft's Sources lists yet, because the build publishes those.
 - Part 7: ten questions for him. Ask them one at a time, in that order.
-- `STATUS.md` says to keep the "hard R" comparison for "clanker". It isn't in the draft or on the
-  live pages, and wasn't found in either repo's recent history. Question 6 asks him.
 - Sites that refuse automated readers (Axios, rogerebert.com, Bloomberg, weforum.org, nber.org)
   are marked NOT OPENED in the file. He can open them in a browser.
 

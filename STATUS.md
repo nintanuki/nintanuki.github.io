@@ -58,8 +58,9 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
 - Name the groups wary of AI by what they care about, not left or right: "teachers,
   environmentalists, people who distrust big tech companies, and fellow nerds who play tabletop
   RPGs." The ADHD mention stays public. (12/11)
-- Deliberate, keep as written: the "hard R" comparison for "clanker", and the whole Deacon quote
-  from Fallout 4. (12/11)
+- Deliberate, keep as written: the whole Deacon quote from Fallout 4. (12/11) The "hard R"
+  comparison for "clanker" that was on this list is not on the page, and he said to leave it out
+  (12/14).
 - Claude's one-line source summaries go public with the sources. (Claude's choice, 12/11)
 - **Sidebar like Nuitai's** (12/11): a left column on every page that stays put, the logo top left,
   the projects as a menu, and at its foot an AI art switch, an animation switch (the clouds), and
