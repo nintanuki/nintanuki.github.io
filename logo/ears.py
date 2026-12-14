@@ -1,6 +1,7 @@
-"""Ear drafts for the logo (12/14): tanuki, raccoon, bunny.
+"""Builds the live logo: the cart and tail from build.py, plus tanuki ears (Frankie, 12/14).
+Raccoon and bunny are the drafts he passed over.
 
-python ears.py   -> ears-<name>-64.png, ears-<name>-512.png, ears-compare.png
+python ears.py   -> logo-64.png, logo-512.png (tanuki), and the drafts: ears-<name>-64.png, ears-<name>-512.png, ears-compare.png
 
 Reads the finished pieces from build.py, shortens the cart by 6 rows and lowers it 2, which
 leaves 14 empty rows on top for ears. The canvas stays 64x64 and the pixels stay real.
@@ -11,11 +12,7 @@ from PIL import Image, ImageDraw
 
 HERE = Path(__file__).parent
 N = 64
-# build.py saves the live logo as it runs; put those files back byte for byte.
-live = {p: p.read_bytes() for p in (HERE / "logo-64.png", HERE / "logo-512.png")}
 parts = runpy.run_path(str(HERE / "build.py"))
-for p, data in live.items():
-    p.write_bytes(data)
 cart0, solid = parts["cart"], parts["solid"]
 TO = parts["TO"]
 TOP = 14                                           # cart's new top row
@@ -122,6 +119,9 @@ for name, (x0, rows) in EARS.items():
     im.save(HERE / f"ears-{name}-64.png")
     im.resize((512, 512), Image.NEAREST).save(HERE / f"ears-{name}-512.png")
     made[name] = im
+    if name == "tanuki":
+        im.save(HERE / "logo-64.png")
+        im.resize((512, 512), Image.NEAREST).save(HERE / "logo-512.png")
 
 # One sheet: big on top, then the real sizes (sidebar 64, tab 32 and 16) on dark and on white.
 sheet = Image.new("RGB", (3 * 400, 520), (0x12, 0x16, 0x2A))

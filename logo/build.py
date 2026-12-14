@@ -1,6 +1,7 @@
 """Builds the logo: an NES-shaped cart drawn here, plus the PixelLab tail (tail A).
 
-python build.py            -> logo-64.png, logo-512.png (tail behind the cart)
+python build.py            -> logo-no-ears-64.png, -512.png (the logo until 12/14; ears.py
+                              makes the live one from it)
 python build.py front      -> tail wraps in front of the cart's lower corners
 """
 import math, sys
@@ -142,7 +143,7 @@ if len(sys.argv) > 1 and sys.argv[1] == "front":
             img.putpixel((x, ye), K + (255,))
     name = "logo-front"
 else:
-    name = "logo"
+    name = "logo-no-ears"
 
 img.save(HERE / f"{name}-64.png")
 img.resize((N * 8, N * 8), Image.NEAREST).save(HERE / f"{name}-512.png")

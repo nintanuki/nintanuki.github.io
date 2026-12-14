@@ -16,7 +16,7 @@ specific to this repo. `PHILOSOPHY.md` outranks both of the rule files below.
 | `automation/` | The Automation section. `thinking-out-loud/` is built from the private draft by `tools/build_ai_pages.py`. |
 | `icons/` | The six 32x32 card icons. |
 | `sky.js` | The night sky and cloud button behind every page. |
-| `logo/` | The logo: `build.py` and `logo.py` draw it, the `.png` files are drafts and finals. |
+| `logo/` | The logo: `ears.py` builds the live one from `build.py`'s cart and tail, the `.png` files are drafts and finals. |
 | `_config.yml` | Keeps the notes files off the live site (Pages builds with Jekyll). |
 | `.mcp.json` | Connects PixelLab. The key comes from the `PIXELLAB_API_KEY` user variable, never a file. |
 | `.claude/skills/` | The `clock-in` and `clock-out` skills. |
