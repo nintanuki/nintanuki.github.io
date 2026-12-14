@@ -55,9 +55,17 @@ def slug(title):
 
 def paragraph_html(text, cite):
     """A paragraph that starts with a quote mark is shown as a quote. [^key] becomes [1].
-    [text](url) becomes a link; write ( and ) in a url as %28 and %29."""
+    [text](url) becomes a link; write ( and ) in a url as %28 and %29.
+    A paragraph that is ![alt](/path.png) then an optional caption becomes a figure."""
     safe = html.escape(text, quote=False)
     safe = re.sub(r"\[\^([\w-]+)\]", lambda m: cite(m.group(1)), safe)
+    img = re.match(r"!\[([^\]]*)\]\(([^)\s]+)\)\s*(.*)$", safe, re.S)
+    if img:
+        alt, src, caption = img.groups()
+        caption = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', caption)
+        alt = alt.replace('"', "&quot;")
+        cap = f"<figcaption>{caption}</figcaption>" if caption else ""
+        return f'      <figure><img src="{src}" alt="{alt}" loading="lazy">{cap}</figure>'
     safe = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', safe)
     if text.startswith("#### "):
         return f'      <h3 id="{slug(text[5:])}">{safe[5:]}</h3>'
