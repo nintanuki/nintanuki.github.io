@@ -4,6 +4,26 @@ Frankie brought ChatGPT's editorial analysis of Thinking Out Loud (a 6 page PDF,
 quotes the live pages and holds nothing new). Claude reviewed it, and three edits came out of it.
 The last handoff is `archive/HANDOFF-2026-12-14-kid-robots.md`; its open items are carried below.
 
+## Waiting for Frankie's review (added later on 12/14, cloud session, not a clock out)
+
+He asked for an analysis of Thinking Out Loud, then for Claude to draft everything it could
+without him, with nothing going on the site. **Nothing in the draft or on the site changed.**
+It is all in one file in `claude-workspace`, on the branch `claude/quirky-feynman-8h80ck`, not
+`main`: `docs/thinking-out-loud/review-2026-12-14.md`. Merge that branch before looking for it.
+
+- Parts 1 to 3: fixes to the four written pages, each with before and after. Part 2 holds the
+  fact checks (the Ebert story's order, no "drink bleach" case, Japan, Asimov, Slotbound, the
+  METR update, the Hugging Face follow-up).
+- Part 4: new paragraphs from words he already gave (AI slop, burnout and playtesting, the Big
+  Lebowski quote, Slotbound). They passed the second reader.
+- Part 5: sources and interview questions for all ten unwritten pages. Sources are not in the
+  draft's Sources lists yet, because the build publishes those.
+- Part 7: ten questions for him. Ask them one at a time, in that order.
+- `STATUS.md` says to keep the "hard R" comparison for "clanker". It isn't in the draft or on the
+  live pages, and wasn't found in either repo's recent history. Question 6 asks him.
+- Sites that refuse automated readers (Axios, rogerebert.com, Bloomberg, weforum.org, nber.org)
+  are marked NOT OPENED in the file. He can open them in a browser.
+
 ## Done
 
 - **Three edits, approved and live** (draft in `claude-workspace`, pages rebuilt, both on `main`):
