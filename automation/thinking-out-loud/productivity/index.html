@@ -157,6 +157,11 @@
     .contents ul ul { margin: 4px 0 2px; }
     .contents li { margin-bottom: 4px; }
     .box h3[id] { scroll-margin-top: 16px; }
+
+    /* The read-aloud player under an essay. */
+    .listen { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .box .listen p { margin: 0 0 6px; color: var(--automation); font-weight: 700; font-size: 0.9rem; }
+    .listen audio { display: block; width: 100%; }
   </style>
 </head>
 <body>
@@ -228,6 +233,10 @@
       <h3 id="getting-hooked-on-claude">Getting hooked on Claude</h3>
       <p>I will say that I now spend a lot of my time with Claude, and much of that time goes into getting it to automate things the way I want so that I won't have to interact with it as much. I don't know if that is working, because I still feel like I use Claude all day. That could be because I use it for more things as my time frees up, and because I want to get my money's worth. I've heard there is now a kind of addiction where people realize what is possible and how productive they can be, and start project after project with AI. I can see how that could be a criticism, but it's also the opposite of the "lazy" argument. This technology gives me energy. I want to try everything and see how far I can go with it.</p>
       <p>I did get a bit burnt out along the way. I was having a blast with Nuitai, the game I've been building, but there is a bit of a law of diminishing returns, and I started wanting to hop to other projects, although that could just be my ADHD and it might be the same with any project. Making an RPG is tiring, and I got bored of playtesting my own game over and over. I started using AI to playtest it, which turned into a project of its own. It was interesting, and it found bugs and gave me insights, but it has blind spots, and for those a human playtester would be more valuable. This is all still an experiment.</p>
+      <div class="listen">
+        <p>Listen to this section</p>
+        <audio controls preload="none" src="read-aloud.mp3?v=c9183a8b" aria-label="Listen to Productivity"></audio>
+      </div>
     </section>
 
     <section class="box" id="sources">

@@ -133,6 +133,12 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
   Who Loved Robots) and the study on models reproducing training images (Creativity).
 - "It's a smug attitude" (Creativity) is his own line from 12/13 and stays. (12/14)
 
+- **Read aloud** (Frankie, 12/14): audio under the text of each section of Thinking Out Loud that
+  speaks it, "the same voice that was used by Mark for Nuitai" (`en-US-BrianNeural`, -2%).
+- Claude's choices with it (12/14): one player per page, not per subheading; it reads the title,
+  subheadings and paragraphs, skipping citation marks, link addresses and pictures with their
+  captions; `STUDENT_NAME` is said as two words; a line on What's new and one in Credits.
+
 ## Limits to remember
 
 - A Pages site is public even from a private repo.

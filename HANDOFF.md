@@ -4,6 +4,16 @@ Frankie asked for an analysis of Thinking Out Loud, then for everything to be dr
 then approved a full rewrite of the four written pages. It is live. The last handoff is
 `archive/HANDOFF-2026-12-14-chatgpt-analysis.md`.
 
+## Added later the same day (home PC): read aloud
+
+- The four written pages of Thinking Out Loud have a "Listen to this section" player in Mark's
+  voice, about 28 minutes in all. New: `tools/build_ai_audio.py`, `tools/ai_audio.json`.
+- **When the writing changes:** run `python tools/build_ai_audio.py "../Thinking Out Loud About AI.md"`,
+  then `build_ai_pages.py` the same way. The builder warns if the audio is out of date.
+- Nobody has listened to it all the way through. Words to check by ear: Megaman, GlaDOS, Chappie,
+  SETI, LLMs, Nuitai, Karpathy, PixelLab.
+- Auto-sync is not installed for this repo on the home PC.
+
 ## Done
 
 - **Full rewrite of Introduction, The Kid Who Loved Robots, Productivity and Creativity and Art,

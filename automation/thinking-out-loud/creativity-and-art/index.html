@@ -157,6 +157,11 @@
     .contents ul ul { margin: 4px 0 2px; }
     .contents li { margin-bottom: 4px; }
     .box h3[id] { scroll-margin-top: 16px; }
+
+    /* The read-aloud player under an essay. */
+    .listen { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .box .listen p { margin: 0 0 6px; color: var(--automation); font-weight: 700; font-size: 0.9rem; }
+    .listen audio { display: block; width: 100%; }
   </style>
 </head>
 <body>
@@ -223,6 +228,10 @@
       <h3 id="the-new-cultural-taboo">The new cultural taboo</h3>
       <p>If I showed someone an image I had made because I thought it was neat, or because I wanted their opinion, and they replied "you didn't make that, the computer did", I would think they weren't the most pleasant person. I think it's unfortunate that I now feel there is a taboo against sharing something I made with AI. What rubs me the wrong way is the attitude, and the pat on the back that seems to come with speaking out against AI. I know this is an emotional reaction, but it pushes me away from their side of the debate. People have always said that a side can have an image problem regardless of the merit of its arguments. I always tried to dismiss that, because it shouldn't affect whether an argument is right, but now I'm feeling it myself.</p>
       <p>To quote The Dude from The Big Lebowski: "You're not wrong, Walter, you're just an asshole."</p>
+      <div class="listen">
+        <p>Listen to this section</p>
+        <audio controls preload="none" src="read-aloud.mp3?v=c9aa88ce" aria-label="Listen to Creativity and Art"></audio>
+      </div>
     </section>
 
     <section class="box" id="sources">
