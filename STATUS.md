@@ -121,6 +121,8 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
   paragraphs, burnout and AI playtesting, Slotbound, and the Ebert paragraph. He also approved:
   glue on pizza and eating rocks as the Google example, the "Pick one" subheading, and "the idea
   behind" Asimov's laws. The standard is written up in `voice.md`.
+- Productivity says the AI never sees students' real names: they stay on his computer and the AI
+  works with codenames (Frankie, 12/14, from his own account; Claude didn't check the setup).
 - "It's a smug attitude" (Creativity) is his own line from 12/13 and stays. (12/14)
 
 ## Limits to remember
