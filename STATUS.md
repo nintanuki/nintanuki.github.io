@@ -45,10 +45,12 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
 - **Automation section** (12/11): three parts, How I Use AI, Guides and Tutorials, and
   **Thinking Out Loud About AI**, his developing view on the AI debate with as much nuance and
   fairness as he can. He writes it himself; Claude scaffolds, gives sources and edits on request.
-- Topic order: Introduction, The Kid Who Loved
-  Robots, Productivity, Creativity and Art, Education, Jobs and Livelihoods, The Environment
-  (environment last). Empty sections are published as "Not written yet", with their sources.
-  (12/11)
+- Topic order (Frankie, 12/14, replacing 12/11's): from one person and the familiar out to larger
+  and longer consequences, each page leading into the next, The Environment last. Introduction,
+  The Kid Who Loved Robots, Productivity, Creativity and Art, Accessibility, AI Companionship,
+  Privacy, Education, Misinformation and Deepfakes, Bias, Jobs and Livelihoods, Power in a Few
+  Companies, Long-Term Safety, The Environment. Empty sections are published as "Not written
+  yet", with their sources. (12/11)
 - Drafts live in one file at the root of the private `claude-workspace` repo, so he can write from
   any machine. (12/11)
 - The essays follow his voice guide, `docs/thinking-out-loud/voice.md` in `claude-workspace`.

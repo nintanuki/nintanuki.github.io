@@ -60,7 +60,11 @@ could warn on an em dash or a banned word between the bars, and `tools/find_in_e
 
 ## Next
 
-1. **The Education interview.** First question, already asked and not answered: what do you tell
+0. **Accessibility is the next page** (Frankie approved a new order, 12/14 evening; it is in
+   `STATUS.md`). His first thoughts on all ten unwritten pages are word for word in the draft's
+   Notes under each page. The "Go vegan, not anti-AI" graphic he sent was checked: don't cite it;
+   why, and better sources, are in The Environment's Notes. Education is fourth of the ten now.
+1. **The Education interview (when its turn comes).** First question, already asked and not answered: what do you tell
    your students about AI in the first week of class? The rest are in the review file, 5.1.
    The district email thread is private; colleagues' views go on the page in general terms only.
 2. Productivity's open Outline lines. The METR counterargument is weaker now (review file, 2.10).
