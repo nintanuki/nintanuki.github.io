@@ -32,12 +32,9 @@ the rest of the list in the workspace `CLAUDE.md`).
 
 ## Next
 
-1. **The op-ed pass on The Kid Who Loved Robots**, one paragraph at a time, before and after. The
-   first test was shown but not answered (he clocked out): the hobby paragraph as "AI has become my
-   newest hobby. I spend a lot of my free time exploring what it can do, and I find it exciting, but
-   some of the people closest to me don't like it. They don't share my enthusiasm, so I have almost
-   no one to share it with, and that has been lonely and frustrating." Ask if this is the level he
-   wants, then do the rest of the page.
+1. **The op-ed pass on The Kid Who Loved Robots**, one paragraph at a time, before and after. He
+   approved the level on the hobby paragraph ("Okay, yes, I like that"), which is now live in the
+   new style. Do the rest of the page the same way.
 2. **Write the AI slop paragraph** from his third and fifth raw answers (the slop he agrees with,
    the overreaction, being hurt if someone called Nuitai slop, strangers online). Check the Google
    example first: the documented AI Overviews mistakes (May 2024) were glue on pizza and eating
