@@ -31,6 +31,14 @@ import sys
 from pathlib import Path
 
 HOME = Path("automation/thinking-out-loud")
+# The contents box is split into groups (Frankie, 12/14), from one person out to the long run.
+# Each group is named by its first page. The colors are Claude's choice.
+GROUPS = {
+    "The Kid Who Loved Robots": ("Up Close", "#f2a65a"),
+    "Education": ("Around Us", "#f0d264"),
+    "Jobs and Livelihoods": ("Society", "#8bd17c"),
+    "Long-Term Safety": ("The Long Run", "#8fb3ff"),
+}
 CSS = Path(__file__).with_name("ai_pages.css").read_text(encoding="utf-8")
 # The read-aloud audio: one file per written section, and a record of the words each one says.
 AUDIO_NAME = "read-aloud.mp3"
@@ -245,19 +253,25 @@ def page_body(title, paragraphs, sources, old_page, player=""):
     return box + ("\n\n" + refs if refs else ""), date
 
 
-def contents_html(sections, notes, here):
+def contents_html(sections, here):
     """The contents box at the top of every page (Frankie, 12/11). 'here' is the open page's
-    title, or None on the main page. The open page also lists its own subheadings."""
+    title, or None on the main page. The open page also lists its own subheadings.
+    Dates and "Not written yet" are on the pages themselves (Frankie, 12/14)."""
     up = "" if here is None else "../"
     rows = []
     for n, (title, words, _) in enumerate(sections):
+        if title in GROUPS:
+            # A new group starts here: close the last list, then its colored name and a new list.
+            name, color = GROUPS[title]
+            rows.append(f'      </ul>\n      <h3 style="--g: {color}">{name}</h3>\n      <ul style="--g: {color}">')
         if n == 0:
             link = "#introduction" if here is None else "../"
         else:
             link = "#" if title == here else f"{up}{slug(title)}/"
         on = ' class="on"' if title == here or (n == 0 and here is None) else ""
-        note = f" <span class=muted>({notes[title]})</span>" if notes.get(title) else ""
-        row = f'        <li><a href="{link}"{on}>{title}</a>{note}'
+        if not words and not on:
+            on = ' class="todo" title="Not written yet"'  # greyed out (Frankie, 12/14)
+        row = f'        <li><a href="{link}"{on}>{title}</a>'
         if title == here:
             subs = [p[5:] for p in words if p.startswith("#### ")]
             if subs:
@@ -275,13 +289,12 @@ def main():
 
     (intro_title, intro_words, intro_sources), topics = sections[0], sections[1:]
 
-    # First pass: each topic's body and date, so every page's contents can show the dates.
-    built, notes = [], {}
+    # First pass: each topic's body and date, before the pages are written.
+    built = []
     for number, (title, words, sources) in enumerate(topics, 1):
         path = HOME / slug(title) / "index.html"
         old = (path.read_text(encoding="utf-8") if path.exists() else "") + old_index
-        body, date = page_body(title, words, sources, old, player_html(number, title, words))
-        notes[title] = f"Last updated {date}" if date else "Not written yet"
+        body, _ = page_body(title, words, sources, old, player_html(number, title, words))
         built.append((title, words, path, body))
 
     for n, (title, words, path, body) in enumerate(built):
@@ -303,7 +316,7 @@ def main():
       </div>
     </header>
 
-{contents_html(sections, notes, title)}
+{contents_html(sections, title)}
 
 {body}
 
@@ -323,7 +336,7 @@ def main():
       </div>
     </header>
 
-{contents_html(sections, notes, None)}
+{contents_html(sections, None)}
 
 {body}
 

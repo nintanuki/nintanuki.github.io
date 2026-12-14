@@ -156,6 +156,11 @@
     .contents a.on { color: #e8ebf2; font-weight: 600; text-decoration: none; }
     .contents ul ul { margin: 4px 0 2px; }
     .contents li { margin-bottom: 4px; }
+    /* A page that isn't written yet is greyed out. */
+    .contents li a.todo { color: var(--muted); text-decoration: none; }
+    /* Each group in the contents has its own color, on its name and down its side. */
+    .contents h3 { margin: 16px 0 6px; color: var(--g); font-size: 1rem; }
+    .contents h3 + ul { border-left: 3px solid var(--g); padding-left: 30px; }
     .box h3[id] { scroll-margin-top: 16px; }
 
     /* The read-aloud player under an essay. */
@@ -179,19 +184,31 @@
       <h2>Contents</h2>
       <ul>
         <li><a href="../">Introduction</a></li>
-        <li><a href="../the-kid-who-loved-robots/">The Kid Who Loved Robots</a> <span class=muted>(Last updated December 14, 2026)</span></li>
-        <li><a href="../productivity/">Productivity</a> <span class=muted>(Last updated December 14, 2026)</span></li>
-        <li><a href="../creativity-and-art/">Creativity and Art</a> <span class=muted>(Last updated December 14, 2026)</span></li>
-        <li><a href="../accessibility/">Accessibility</a> <span class=muted>(Not written yet)</span></li>
-        <li><a href="../ai-companionship/">AI Companionship</a> <span class=muted>(Not written yet)</span></li>
-        <li><a href="../privacy/">Privacy</a> <span class=muted>(Not written yet)</span></li>
-        <li><a href="../education/">Education</a> <span class=muted>(Not written yet)</span></li>
-        <li><a href="../misinformation-and-deepfakes/">Misinformation and Deepfakes</a> <span class=muted>(Not written yet)</span></li>
-        <li><a href="#" class="on">Bias</a> <span class=muted>(Not written yet)</span></li>
-        <li><a href="../jobs-and-livelihoods/">Jobs and Livelihoods</a> <span class=muted>(Not written yet)</span></li>
-        <li><a href="../power-in-a-few-companies/">Power in a Few Companies</a> <span class=muted>(Not written yet)</span></li>
-        <li><a href="../long-term-safety/">Long-Term Safety</a> <span class=muted>(Not written yet)</span></li>
-        <li><a href="../the-environment/">The Environment</a> <span class=muted>(Not written yet)</span></li>
+      </ul>
+      <h3 style="--g: #f2a65a">Up Close</h3>
+      <ul style="--g: #f2a65a">
+        <li><a href="../the-kid-who-loved-robots/">The Kid Who Loved Robots</a></li>
+        <li><a href="../productivity/">Productivity</a></li>
+        <li><a href="../creativity-and-art/">Creativity and Art</a></li>
+        <li><a href="../accessibility/" class="todo" title="Not written yet">Accessibility</a></li>
+        <li><a href="../ai-companionship/" class="todo" title="Not written yet">AI Companionship</a></li>
+        <li><a href="../privacy/" class="todo" title="Not written yet">Privacy</a></li>
+      </ul>
+      <h3 style="--g: #f0d264">Around Us</h3>
+      <ul style="--g: #f0d264">
+        <li><a href="../education/" class="todo" title="Not written yet">Education</a></li>
+        <li><a href="../misinformation-and-deepfakes/" class="todo" title="Not written yet">Misinformation and Deepfakes</a></li>
+        <li><a href="#" class="on">Bias</a></li>
+      </ul>
+      <h3 style="--g: #8bd17c">Society</h3>
+      <ul style="--g: #8bd17c">
+        <li><a href="../jobs-and-livelihoods/" class="todo" title="Not written yet">Jobs and Livelihoods</a></li>
+        <li><a href="../power-in-a-few-companies/" class="todo" title="Not written yet">Power in a Few Companies</a></li>
+      </ul>
+      <h3 style="--g: #8fb3ff">The Long Run</h3>
+      <ul style="--g: #8fb3ff">
+        <li><a href="../long-term-safety/" class="todo" title="Not written yet">Long-Term Safety</a></li>
+        <li><a href="../the-environment/" class="todo" title="Not written yet">The Environment</a></li>
       </ul>
     </nav>
 

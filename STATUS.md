@@ -54,6 +54,10 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
   Privacy, Education, Misinformation and Deepfakes, Bias, Jobs and Livelihoods, Power in a Few
   Companies, Long-Term Safety, The Environment. Empty sections are published as "Not written
   yet", with their sources. (12/11)
+- The contents box is split into four groups, with no dates or "Not written yet" in it: that is on
+  each page. Unwritten pages stay listed, greyed out, so it's clear they're coming (Frankie,
+  12/14). The names (Up Close, Around Us, Society, The Long Run) and the colors are Claude's
+  suggestions, in `GROUPS` in `tools/build_ai_pages.py`.
 - Drafts live in one file at the root of the private `claude-workspace` repo, so he can write from
   any machine. (12/11)
 - The essays follow his voice guide, `docs/thinking-out-loud/voice.md` in `claude-workspace`.

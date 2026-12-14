@@ -146,6 +146,11 @@
     .contents a.on { color: #e8ebf2; font-weight: 600; text-decoration: none; }
     .contents ul ul { margin: 4px 0 2px; }
     .contents li { margin-bottom: 4px; }
+    /* A page that isn't written yet is greyed out. */
+    .contents li a.todo { color: var(--muted); text-decoration: none; }
+    /* Each group in the contents has its own color, on its name and down its side. */
+    .contents h3 { margin: 16px 0 6px; color: var(--g); font-size: 1rem; }
+    .contents h3 + ul { border-left: 3px solid var(--g); padding-left: 30px; }
     .box h3[id] { scroll-margin-top: 16px; }
 
     /* The read-aloud player under an essay. */
