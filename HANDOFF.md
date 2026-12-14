@@ -1,87 +1,66 @@
-# Handoff, Mon 2026-12-14, cloud session, clocked out about 19:15 UTC
+# Handoff, Mon 2026-12-14, cloud session, clocked out about 22:25 UTC (5:25 pm in Florida)
 
-Frankie brought ChatGPT's editorial analysis of Thinking Out Loud (a 6 page PDF, not kept: it
-quotes the live pages and holds nothing new). Claude reviewed it, and three edits came out of it.
-The last handoff is `archive/HANDOFF-2026-12-14-kid-robots.md`; its open items are carried below.
-
-## Published later on 12/14 (cloud session, not a clock out)
-
-Frankie approved a full rewrite of the four written pages and it is live. Details in `STATUS.md`
-and `voice.md`. The files behind it are in `claude-workspace/docs/thinking-out-loud/`:
-`rewrite-2026-12-14.md` and `before-after-2026-12-14.html`. The op-ed pass in "Next" below is done
-for all four pages.
-
-Answered since (all in `STATUS.md` or the draft's Notes): student names (codenames, on the page),
-"hard R" stays out, the Big Lebowski quote is in, the survey numbers and the image copying study
-are in, the Greg Rutkowski example is out, and style copying only feels wrong to him when it is
-passed off or sold. Still open from `review-2026-12-14.md`: which interview is next. Part 5 has
-sources and questions for every unwritten page. The METR update (2.10) and the Hugging Face
-follow-up (2.9) matter when Productivity's counterarguments and Long-Term Safety get written.
-
-## The review packet (added later on 12/14, cloud session, not a clock out)
-
-He asked for an analysis of Thinking Out Loud, then for Claude to draft everything it could
-without him, with nothing going on the site. **Nothing in the draft or on the site changed.**
-It is all in one file in `claude-workspace`, on the branch `claude/quirky-feynman-8h80ck`, not
-`main`: `docs/thinking-out-loud/review-2026-12-14.md`. Merge that branch before looking for it.
-
-- Parts 1 to 3: fixes to the four written pages, each with before and after. Part 2 holds the
-  fact checks (the Ebert story's order, no "drink bleach" case, Japan, Asimov, Slotbound, the
-  METR update, the Hugging Face follow-up).
-- Part 4: new paragraphs from words he already gave (AI slop, burnout and playtesting, the Big
-  Lebowski quote, Slotbound). They passed the second reader.
-- Part 5: sources and interview questions for all ten unwritten pages. Sources are not in the
-  draft's Sources lists yet, because the build publishes those.
-- Part 7: ten questions for him. Ask them one at a time, in that order.
-- Sites that refuse automated readers (Axios, rogerebert.com, Bloomberg, weforum.org, nber.org)
-  are marked NOT OPENED in the file. He can open them in a browser.
+Frankie asked for an analysis of Thinking Out Loud, then for everything to be drafted without him,
+then approved a full rewrite of the four written pages. It is live. The last handoff is
+`archive/HANDOFF-2026-12-14-chatgpt-analysis.md`.
 
 ## Done
 
-- **Three edits, approved and live** (draft in `claude-workspace`, pages rebuilt, both on `main`):
-  - Productivity: after "Pick one.", the point that both ideas can be true but people switch
-    between them by convenience, "too weak and too strong at the same time". This alludes to
-    Umberto Eco's "Ur-Fascism" without naming it, at his call: naming it reads as calling critics
-    fascists. That paragraph now starts a new one at "At the same time there is a lot of doom".
-  - Productivity, Radiant AI paragraph: "AI only does what it's told" became "does what it's
-    told, but takes things literally" plus safeguards and the fire example (fireplaces and smoke
-    detectors). The fire details were Claude's guess at his example; he approved them.
-  - Creativity and Art, "Is it stealing?": scoped to training on art and making something new,
-    with his dragon example ("every time I draw a dragon I'm stealing...").
-- Claude adjusted his approved wording to fit `voice.md` (no mid-sentence colon, no very short
-  sentences) and told him.
+- **Full rewrite of Introduction, The Kid Who Loved Robots, Productivity and Creativity and Art,
+  live.** His ideas, jokes and examples, Claude's sentences and order. He approved it from a
+  before and after. What changed and what he approved is in `STATUS.md`; how to write this way is
+  in `voice.md` (12/14 log, "the full rewrite").
+- New on the pages: the AI slop paragraphs, burnout and AI playtesting, Slotbound, the Ebert
+  paragraph, the Big Lebowski quote, the codenames sentence, the Ipsos survey numbers, the study
+  on models reproducing training images, and a "Pick one" part in Productivity.
+- Creativity no longer says copying a living artist's style feels wrong. His view: "It's only
+  wrong when they pass it off or sell it."
+- Sources and interview questions for all ten unwritten pages are gathered.
 
-## His take on ChatGPT's analysis
+## Where things are (all in `claude-workspace/docs/thinking-out-loud/`)
 
-Useful diagnosis, bad rewrites: padded and hedged. "The evidence suggests" and the like sound
-pretentious to him. Middle ground he agreed with: "I think", "probably", name a source by name,
-and a short phrase that limits a claim ("for the kind of work I give it"). Two Claude phrasings
-felt Claudish to him: "depending on which one wins the argument" and "those deserve different
-answers". Both logged in `voice.md`.
+- `review-2026-12-14.md`: the fact checks (Part 2), sources and interview questions for every
+  unwritten page (Part 5), and overlaps between pages (Part 6). Its ten questions are all answered
+  except "which interview is next".
+- `rewrite-2026-12-14.md` and `before-after-2026-12-14.html`: the rewrite as he approved it. The
+  draft file has moved on since (six small approved changes), so the draft is the truth.
+- His answers from today are word for word in the draft's Notes under each page.
 
 ## Things learned
 
-- Claude told him "Pick one" wasn't on the site. It was; Claude misread its own grep output.
-  Before saying a line is missing, print the matching line, not just the file name.
-- The cloud session needs `claude-workspace` attached to edit the draft. It was attached this time.
+- Claude kept pasting his answers in word for word after he had asked (12/14) for op-ed wording.
+  He asked "How is this different from just editing the page myself?" The answer he wanted was a
+  real rewrite. Don't drift back.
+- Claude asked whether to neutralize "smug attitude" without checking who typed it. He had, on
+  12/13. Before questioning a line, look at which commit added it: "auto-sync" commits are his.
+- An example inside an interview question ended up on the page as his view (copying a living
+  artist's style). Ask the question without the example, or mark the example as Claude's.
+- He says no to a fact he isn't convinced by, even a well sourced one. Offer it, don't argue.
+- The second reader caught seven places where the rewrite dropped one of his hedges. Keep that step.
+- Sites that refuse automated readers (Axios, rogerebert.com, Bloomberg, weforum.org, nber.org) are
+  marked NOT OPENED in the review file. He can open them in a browser.
+- The cloud session can't see the `classroom` repo, so the codenames sentence rests on his word.
 
 ## Clock-out suggestion (a rule a script could check)
 
-`build_ai_pages.py` could warn on an em dash or a banned word between the bars (carried from last
-time). New: a tiny `tools/find_in_essays.py "phrase"` that prints page name and the sentence for
-every case-insensitive match in the draft, so "is it on the site?" is answered with the line itself.
+A tiny `tools/who_wrote.py "phrase"` in `claude-workspace`: it finds the commit that added a
+phrase to the draft and prints whether it was an auto-sync commit (his typing) or one with a real
+message (Claude's). It would have prevented the "smug" mistake. Carried from before: the build
+could warn on an em dash or a banned word between the bars, and `tools/find_in_essays.py "phrase"`.
 
 ## Next
 
-1. **The op-ed pass on The Kid Who Loved Robots**, one paragraph at a time, before and after.
-2. **Write the AI slop paragraph** from his third and fifth raw answers. Check the Google example
-   first: the documented AI Overviews mistakes (May 2024) were glue on pizza and eating rocks, not
-   drinking bleach.
-3. Then the op-ed pass on the Introduction, Productivity and Creativity. ChatGPT's still-open points
-   to weigh then: "it's never random" and "most of the time the mistake was mine" in Productivity
-   (scope them to his use), the sandwich line in Creativity (keep the joke, add the argument).
-4. The addiction line in Productivity still has no citation (Axios, April 2026, not yet read).
-5. Still open: the next interview (Education, Jobs, or The Environment), Slotbound, coders who love
-   coding vs people who just want to build, the r/antiai PDF, the unpublished book list, burnout
-   and AI playtesting.
+1. **The Education interview.** First question, already asked and not answered: what do you tell
+   your students about AI in the first week of class? The rest are in the review file, 5.1.
+   The district email thread is private; colleagues' views go on the page in general terms only.
+2. Productivity's open Outline lines. The METR counterargument is weaker now (review file, 2.10).
+   The addiction line still has no citation: Axios wouldn't open, a Fortune piece did (2.8).
+3. Long-Term Safety: check the Hugging Face follow-up first (2.9). OpenAI reportedly said the
+   agent was its own test that got loose.
+4. Creativity's open Outline lines. His reasons on style copying and "math being math" are in the
+   Notes and feed "artists weren't asked or paid".
+5. Still open from before: coders who love coding vs people who just want to build, the r/antiai
+   PDF, the unpublished book list.
 6. `claude-workspace/inbox/` has a Matt Pocock transcript (two copies) and `blind-game-1.zip`.
+7. The cloud session's work is on `main` in both repos. The branch `claude/quirky-feynman-8h80ck`
+   holds the same commits and can be deleted.
