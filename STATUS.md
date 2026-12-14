@@ -129,6 +129,8 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
 - Copying a living artist's style by name doesn't feel wrong to him by itself. "It's only wrong when
   they pass it off or sell it." The older line on the page came from Claude's interview question.
   He also declined the Greg Rutkowski example: "I'm not convinced by that example". (12/14)
+- Numbers he approved for the pages (12/14): the Ipsos survey behind "mostly Western" (The Kid
+  Who Loved Robots) and the study on models reproducing training images (Creativity).
 - "It's a smug attitude" (Creativity) is his own line from 12/13 and stays. (12/14)
 
 ## Limits to remember

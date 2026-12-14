@@ -11,9 +11,12 @@ and `voice.md`. The files behind it are in `claude-workspace/docs/thinking-out-l
 `rewrite-2026-12-14.md` and `before-after-2026-12-14.html`. The op-ed pass in "Next" below is done
 for all four pages.
 
-Still open from the review packet (`review-2026-12-14.md`), ask one at a time: the
-facts in Part 2 he hasn't chosen (survey numbers for "mostly Western", the image copying study), and which interview is next (10). Part 5 has sources
-and questions for every unwritten page.
+Answered since (all in `STATUS.md` or the draft's Notes): student names (codenames, on the page),
+"hard R" stays out, the Big Lebowski quote is in, the survey numbers and the image copying study
+are in, the Greg Rutkowski example is out, and style copying only feels wrong to him when it is
+passed off or sold. Still open from `review-2026-12-14.md`: which interview is next. Part 5 has
+sources and questions for every unwritten page. The METR update (2.10) and the Hugging Face
+follow-up (2.9) matter when Productivity's counterarguments and Long-Term Safety get written.
 
 ## The review packet (added later on 12/14, cloud session, not a clock out)
 
