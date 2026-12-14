@@ -109,6 +109,12 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
   "start with the default, ask Claude"; a "Check it" line on every example; the Git bonus kept for
   People only (teachers often can't install it on district machines); a "Last checked" date at the top.
 
+- **Op-ed standard for the essays** (Frankie, 12/14), replacing "sound like him": calm,
+  professional, neutral, honest and fair, clear adult English that sounds like a teacher wrote it,
+  nothing Claudish. His ideas, Claude's wording. Details in `voice.md`.
+- No wife or coworker on the Thinking Out Loud pages; keep the personal parts general (Frankie,
+  12/14).
+
 ## Limits to remember
 
 - A Pages site is public even from a private repo.
