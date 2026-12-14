@@ -93,6 +93,12 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
   about how Frankie himself uses AI, no project names. Both stress that AI output must be checked:
   if AI helps grade, the teacher checks every grade; it speeds things up but doesn't take the
   responsibility. The Lesson Planning Punch List stays off the site.
+- The page per topic split of Thinking Out Loud does not go on What's new (Frankie, 12/14).
+- Structure moves in Thinking Out Loud (12/14, Frankie approved each one): the sandwich part went
+  from Productivity to the art debate, "Online I see" went last in the lazy section, and "Is it
+  stealing?" now comes before "The new cultural taboo". Claude kept the Oblivion story in
+  Productivity. Frankie wants a later pass to make the essays "more robust and professional, but
+  still easy to read and not devoid of jokes".
 - Claude's choices with the guides (12/11): both share `guide.css` and `guide.js`; site dark theme
   instead of the original artifact's light one; model names dropped (they go stale) in favor of
   "start with the default, ask Claude"; a "Check it" line on every example; the Git bonus kept for
