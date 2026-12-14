@@ -17,16 +17,24 @@ A source the text leans on is cited like Wikipedia: put [^key] in the writing wh
 citation goes, and start that source's line in the Sources list with [^key]. The page numbers
 citations in the order they first appear. Sources nobody cites are listed after them as
 further reading.
+
+Read aloud (Frankie, 12/14): a written section gets a player under its text when
+build_ai_audio.py has made its MP3. Run that script first when the writing changes.
 """
 
 import datetime
+import hashlib
 import html
+import json
 import re
 import sys
 from pathlib import Path
 
 HOME = Path("automation/thinking-out-loud")
 CSS = Path(__file__).with_name("ai_pages.css").read_text(encoding="utf-8")
+# The read-aloud audio: one file per written section, and a record of the words each one says.
+AUDIO_NAME = "read-aloud.mp3"
+FINGERPRINTS = Path(__file__).with_name("ai_audio.json")
 
 
 def read_sections(draft_text):
@@ -51,6 +59,53 @@ def read_sections(draft_text):
 def slug(title):
     """'The Kid Who Loved Robots' -> 'the-kid-who-loved-robots', for #links."""
     return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+
+
+def audio_folder(number, title):
+    """Where a section's audio goes. Section 0 is the Introduction, on the main page."""
+    return HOME if number == 0 else HOME / slug(title)
+
+
+def spoken_chunks(title, paragraphs):
+    """What the player says, as (kind, text) pairs: the writing without its markup. A picture
+    and its caption are skipped."""
+    chunks = [("heading", title)]
+    for text in paragraphs:
+        if re.match(r"!\[[^\]]*\]\([^)\s]+\)", text):
+            continue
+        kind = "heading" if text.startswith("#### ") else "paragraph"
+        text = text.removeprefix("#### ")
+        text = re.sub(r"\[\^[\w-]+\]", "", text)                # citation marks
+        text = re.sub(r"\[([^\]]+)\]\([^)\s]+\)", r"\1", text)   # a link's words, not its address
+        text = re.sub(r"\*([^*]+)\*", r"\1", text)               # italics
+        text = re.sub(r"(?<=[A-Z])_(?=[A-Z])", " ", text)        # STUDENT_NAME is said as two words
+        chunks.append((kind, text))
+    return chunks
+
+
+def fingerprint(chunks):
+    return hashlib.sha256(json.dumps(chunks).encode("utf-8")).hexdigest()
+
+
+def player_html(number, title, paragraphs):
+    """The "Listen to this section" player, or nothing when there's no audio to play."""
+    folder = audio_folder(number, title)
+    if not paragraphs:
+        return ""
+    if not (folder / AUDIO_NAME).exists():
+        print(f"WARNING: no audio for {title}. Run tools/build_ai_audio.py, then build again.")
+        return ""
+    made = json.loads(FINGERPRINTS.read_text(encoding="utf-8")) if FINGERPRINTS.exists() else {}
+    mark = made.get(folder.as_posix(), "")
+    if mark != fingerprint(spoken_chunks(title, paragraphs)):
+        print(f"WARNING: the audio for {title} no longer matches the text. "
+              "Run tools/build_ai_audio.py, then build again.")
+    # ?v= changes with the words, so a browser never plays a saved copy of the old audio.
+    return ('      <div class="listen">\n'
+            '        <p>Listen to this section</p>\n'
+            f'        <audio controls preload="none" src="{AUDIO_NAME}?v={mark[:8]}" '
+            f'aria-label="Listen to {title}"></audio>\n'
+            '      </div>')
 
 
 def paragraph_html(text, cite):
@@ -100,7 +155,7 @@ def old_date(old_page, section_id, body):
     return None
 
 
-def section_html(title, paragraphs, old_page, cite):
+def section_html(title, paragraphs, old_page, cite, player=""):
     section_id = slug(title)
     if paragraphs:
         body = "\n".join(paragraph_html(p, cite) for p in paragraphs)
@@ -114,6 +169,9 @@ def section_html(title, paragraphs, old_page, cite):
     if status:
         lines.append(status)
     lines.append(body)
+    if player:
+        # Kept out of `body`, so adding or changing audio never moves "Last updated".
+        lines.append(player)
     lines.append("    </section>")
     return "\n".join(lines), (date if paragraphs else None)
 
@@ -169,7 +227,7 @@ def render(title, about, depth, inner, extra=""):
 """
 
 
-def page_body(title, paragraphs, sources, old_page):
+def page_body(title, paragraphs, sources, old_page, player=""):
     """A section box and its Sources box, with citations numbered for this page."""
     order, seen = [], set()
 
@@ -182,7 +240,7 @@ def page_body(title, paragraphs, sources, old_page):
         seen.add(n)
         return f'<sup class="cite"{first}><a href="#ref-{n}">[{n}]</a></sup>'
 
-    box, date = section_html(title, paragraphs, old_page, cite)
+    box, date = section_html(title, paragraphs, old_page, cite, player)
     refs = sources_html(sources, order)
     return box + ("\n\n" + refs if refs else ""), date
 
@@ -219,10 +277,10 @@ def main():
 
     # First pass: each topic's body and date, so every page's contents can show the dates.
     built, notes = [], {}
-    for title, words, sources in topics:
+    for number, (title, words, sources) in enumerate(topics, 1):
         path = HOME / slug(title) / "index.html"
         old = (path.read_text(encoding="utf-8") if path.exists() else "") + old_index
-        body, date = page_body(title, words, sources, old)
+        body, date = page_body(title, words, sources, old, player_html(number, title, words))
         notes[title] = f"Last updated {date}" if date else "Not written yet"
         built.append((title, words, path, body))
 
@@ -255,7 +313,8 @@ def main():
                                f"Frankie on AI: {title}.", 3, inner), encoding="utf-8")
         print(f"{'written' if words else 'empty':8} {title}")
 
-    body, _ = page_body(intro_title, intro_words, intro_sources, old_index)
+    body, _ = page_body(intro_title, intro_words, intro_sources, old_index,
+                        player_html(0, intro_title, intro_words))
     inner = f"""    <header>
       <img class="pixel ai" src="../../icons/automation.png" alt="">
       <div>
