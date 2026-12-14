@@ -14,6 +14,10 @@ then approved a full rewrite of the four written pages. It is live. The last han
   SETI, LLMs, Nuitai, Karpathy, PixelLab.
 - Auto-sync is not installed for this repo on the home PC.
 
+## Added later the same day (home PC): tanuki ears
+
+- The logo has tanuki ears now and is live. `logo/ears.py` builds it; details in `STATUS.md`.
+
 ## Done
 
 - **Full rewrite of Introduction, The Kid Who Loved Robots, Productivity and Creativity and Art,

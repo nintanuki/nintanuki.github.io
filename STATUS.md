@@ -34,9 +34,12 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
   label cream #C8C6C2, Famicom gold #C9A24A, Famicom red #9E2A2B, tanuki brown #8A5A32. (12/10)
 - The first tail looked like a snake tail with no visible base; it has to be fat and fluffy with
   a wide base. (12/10)
-- **Logo final for now:** the NES cart (grip left, label right, arrow, narrower bottom) with
+- **Logo before the ears:** the NES cart (grip left, label right, arrow, narrower bottom) with
   tail A, outlined. Not round: trimming the tail to a circle made it stop reading as a tail.
   (12/10)
+- **Logo has tanuki ears** (12/14), picked over raccoon and bunny. `logo/ears.py` builds it. To make
+  room, Claude shortened the cart by 6 rows and lowered it 2; the tail's tip now tucks behind the
+  right ear (he was told, and picked it). The old one is `logo/logo-no-ears-64.png`.
 - Icons are pixel art, 32x32 minimum. The ant is AmpS's own sprite. Apple is red. (12/10)
 - Games card is called **Game Corner**. (12/10)
 - Music page with four of his Nuitai songs and their scores. (12/10)
