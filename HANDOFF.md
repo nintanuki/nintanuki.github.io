@@ -1,48 +1,55 @@
-# Handoff, Mon 2026-12-14, cloud session, clocked out about 18:40 UTC
+# Handoff, Mon 2026-12-14, cloud session, clocked out about 19:15 UTC
 
-Frankie was on his phone with voice to text. A short sitting: the Introduction cleanup, an
-interview for The Kid Who Loved Robots, and a new writing standard. The last handoff is
-`archive/HANDOFF-2026-12-14-structure.md`; its open items are carried below.
+Frankie brought ChatGPT's editorial analysis of Thinking Out Loud (a 6 page PDF, not kept: it
+quotes the live pages and holds nothing new). Claude reviewed it, and three edits came out of it.
+The last handoff is `archive/HANDOFF-2026-12-14-kid-robots.md`; its open items are carried below.
 
 ## Done
 
-- **Introduction cleanup** (approved): the first sentence no longer says "career" twice, and the
-  long ChatGPT sentence is split at "But depressingly". The colon before the four groups went.
-- **Interview for The Kid Who Loved Robots.** Five answers saved word for word under the page's
-  Notes, `#### Raw, 12/14/2026`, with Claude's notes on each.
-- **Two new paragraphs on that page**, both approved: the hobby paragraph (AI is his new hobby and
-  he can't share it) and the clanker paragraph (the word reminds him of ironic racism on 4chan,
-  linked to Wikipedia). At his ask: no mention of the skits (he hasn't seen them), and no wife or
-  coworker anywhere on the page.
-- **New writing standard** (Frankie, 12/14), at the top of `voice.md` in `claude-workspace`: op-ed
-  quality, calm, professional, neutral, honest, fair, clear adult English that sounds like a teacher
-  wrote it, nothing Claudish. Ideas, opinions and jokes stay his. Claude does vocabulary, grammar,
-  wording and order. Matching his own sentence habits is no longer the target.
+- **Three edits, approved and live** (draft in `claude-workspace`, pages rebuilt, both on `main`):
+  - Productivity: after "Pick one.", the point that both ideas can be true but people switch
+    between them by convenience, "too weak and too strong at the same time". This alludes to
+    Umberto Eco's "Ur-Fascism" without naming it, at his call: naming it reads as calling critics
+    fascists. That paragraph now starts a new one at "At the same time there is a lot of doom".
+  - Productivity, Radiant AI paragraph: "AI only does what it's told" became "does what it's
+    told, but takes things literally" plus safeguards and the fire example (fireplaces and smoke
+    detectors). The fire details were Claude's guess at his example; he approved them.
+  - Creativity and Art, "Is it stealing?": scoped to training on art and making something new,
+    with his dragon example ("every time I draw a dragon I'm stealing...").
+- Claude adjusted his approved wording to fit `voice.md` (no mid-sentence colon, no very short
+  sentences) and told him.
+
+## His take on ChatGPT's analysis
+
+Useful diagnosis, bad rewrites: padded and hedged. "The evidence suggests" and the like sound
+pretentious to him. Middle ground he agreed with: "I think", "probably", name a source by name,
+and a short phrase that limits a claim ("for the kind of work I give it"). Two Claude phrasings
+felt Claudish to him: "depending on which one wins the argument" and "those deserve different
+answers". Both logged in `voice.md`.
 
 ## Things learned
 
-- Voice to text mangles names: "clawed" was Claude, "ETI" was Nuitai (the Polynesian sailing RPG).
-- When he says he doesn't have the words, find them for him. He didn't want "it sucks" on the page.
+- Claude told him "Pick one" wasn't on the site. It was; Claude misread its own grep output.
+  Before saying a line is missing, print the matching line, not just the file name.
+- The cloud session needs `claude-workspace` attached to edit the draft. It was attached this time.
 
 ## Clock-out suggestion (a rule a script could check)
 
-The banned words and the no em dash rule apply to every essay. `build_ai_pages.py` could warn when
-the text between the bars has an em dash or a banned word (landed, sits, carries, surfaces, and
-the rest of the list in the workspace `CLAUDE.md`).
+`build_ai_pages.py` could warn on an em dash or a banned word between the bars (carried from last
+time). New: a tiny `tools/find_in_essays.py "phrase"` that prints page name and the sentence for
+every case-insensitive match in the draft, so "is it on the site?" is answered with the line itself.
 
 ## Next
 
-1. **The op-ed pass on The Kid Who Loved Robots**, one paragraph at a time, before and after. He
-   approved the level on the hobby paragraph ("Okay, yes, I like that"), which is now live in the
-   new style. Do the rest of the page the same way.
-2. **Write the AI slop paragraph** from his third and fifth raw answers (the slop he agrees with,
-   the overreaction, being hurt if someone called Nuitai slop, strangers online). Check the Google
-   example first: the documented AI Overviews mistakes (May 2024) were glue on pizza and eating
-   rocks, not drinking bleach. Name the group by what it cares about, not left or right.
-3. Then the op-ed pass on the Introduction, Productivity and Creativity under the new standard.
+1. **The op-ed pass on The Kid Who Loved Robots**, one paragraph at a time, before and after.
+2. **Write the AI slop paragraph** from his third and fifth raw answers. Check the Google example
+   first: the documented AI Overviews mistakes (May 2024) were glue on pizza and eating rocks, not
+   drinking bleach.
+3. Then the op-ed pass on the Introduction, Productivity and Creativity. ChatGPT's still-open points
+   to weigh then: "it's never random" and "most of the time the mistake was mine" in Productivity
+   (scope them to his use), the sandwich line in Creativity (keep the joke, add the argument).
 4. The addiction line in Productivity still has no citation (Axios, April 2026, not yet read).
 5. Still open: the next interview (Education, Jobs, or The Environment), Slotbound, coders who love
    coding vs people who just want to build, the r/antiai PDF, the unpublished book list, burnout
    and AI playtesting.
-6. `claude-workspace/inbox/` has a Matt Pocock transcript (two copies) and `blind-game-1.zip` from
-   another session. Not touched here; may belong to Productivity's vibe coding part.
+6. `claude-workspace/inbox/` has a Matt Pocock transcript (two copies) and `blind-game-1.zip`.
