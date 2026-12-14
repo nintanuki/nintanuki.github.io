@@ -4,7 +4,20 @@ Frankie brought ChatGPT's editorial analysis of Thinking Out Loud (a 6 page PDF,
 quotes the live pages and holds nothing new). Claude reviewed it, and three edits came out of it.
 The last handoff is `archive/HANDOFF-2026-12-14-kid-robots.md`; its open items are carried below.
 
-## Waiting for Frankie's review (added later on 12/14, cloud session, not a clock out)
+## Published later on 12/14 (cloud session, not a clock out)
+
+Frankie approved a full rewrite of the four written pages and it is live. Details in `STATUS.md`
+and `voice.md`. The files behind it are in `claude-workspace/docs/thinking-out-loud/`:
+`rewrite-2026-12-14.md` and `before-after-2026-12-14.html`. The op-ed pass in "Next" below is done
+for all four pages.
+
+Still open from the review packet (`review-2026-12-14.md`), ask one at a time: whether Productivity
+should say anything about student information (question 5), the "hard R" comparison (6), the
+facts in Part 2 he hasn't chosen (survey numbers for "mostly Western", the image copying study,
+Greg Rutkowski), the Big Lebowski quote (9), and which interview is next (10). Part 5 has sources
+and questions for every unwritten page.
+
+## The review packet (added later on 12/14, cloud session, not a clock out)
 
 He asked for an analysis of Thinking Out Loud, then for Claude to draft everything it could
 without him, with nothing going on the site. **Nothing in the draft or on the site changed.**

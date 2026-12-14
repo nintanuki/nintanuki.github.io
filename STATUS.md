@@ -114,6 +114,14 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
   nothing Claudish. His ideas, Claude's wording. Details in `voice.md`.
 - No wife or coworker on the Thinking Out Loud pages; keep the personal parts general (Frankie,
   12/14).
+- **Full rewrite of the four written pages** (Frankie, 12/14): his ideas, jokes and examples,
+  Claude's sentences and order, for pacing and less repetition. He approved it from a before and
+  after and said "put it on the site". Productivity's order is now secretary, lazy, vibe coding,
+  "Pick one", the robot does what it's told, getting hooked. New on the pages: the AI slop
+  paragraphs, burnout and AI playtesting, Slotbound, and the Ebert paragraph. He also approved:
+  glue on pizza and eating rocks as the Google example, the "Pick one" subheading, and "the idea
+  behind" Asimov's laws. The standard is written up in `voice.md`.
+- "It's a smug attitude" (Creativity) is his own line from 12/13 and stays. (12/14)
 
 ## Limits to remember
 
