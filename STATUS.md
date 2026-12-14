@@ -99,6 +99,8 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
   stealing?" now comes before "The new cultural taboo". Claude kept the Oblivion story in
   Productivity. Frankie wants a later pass to make the essays "more robust and professional, but
   still easy to read and not devoid of jokes".
+- Deliberate, keep as written (12/14): "a kind of one drop rule" in the vibe coding paragraph. He
+  knows it's provocative; that's the point.
 - Link named tools and things in the essays, like PixelLab (Frankie, 12/14). Claude's choices:
   first mention only, the tool's own site, Wikipedia for games and films, and well known films
   (Alien, Apocalypse Now) left plain. In the draft a link is `[text](url)`.
