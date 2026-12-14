@@ -124,6 +124,8 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
   behind" Asimov's laws. The standard is written up in `voice.md`.
 - Productivity says the AI never sees students' real names: they stay on his computer and the AI
   works with codenames (Frankie, 12/14, from his own account; Claude didn't check the setup).
+- Deliberate, keep as written: the Big Lebowski quote that ends Creativity, swear word and all.
+  He was told the risk and said "Leave it in". (12/14)
 - "It's a smug attitude" (Creativity) is his own line from 12/13 and stays. (12/14)
 
 ## Limits to remember

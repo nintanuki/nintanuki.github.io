@@ -13,7 +13,7 @@ for all four pages.
 
 Still open from the review packet (`review-2026-12-14.md`), ask one at a time: the
 facts in Part 2 he hasn't chosen (survey numbers for "mostly Western", the image copying study,
-Greg Rutkowski), the Big Lebowski quote (9), and which interview is next (10). Part 5 has sources
+Greg Rutkowski), and which interview is next (10). Part 5 has sources
 and questions for every unwritten page.
 
 ## The review packet (added later on 12/14, cloud session, not a clock out)
