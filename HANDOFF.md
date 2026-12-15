@@ -1,4 +1,4 @@
-# Handoff, Mon 2026-12-14, home PC `falkor`, clocked out 7:02 PM
+# Handoff, Mon 2026-12-14, home PC `falkor`, clocked out 7:02 PM, second session 7:05 PM
 
 An evening sitting on Thinking Out Loud, run from the workspace root. The same day's earlier
 session, the full rewrite, is in `archive/HANDOFF-2026-12-14-full-rewrite.md`; its "Things learned"
@@ -16,6 +16,13 @@ still hold, so read them before writing any essay text.
   the names and said yes. Dates and "Not written yet" are only on the pages themselves; unwritten
   pages are listed in grey.
 - The Environment's public sources now have Poore and Nemecek (Science, 2018).
+
+## Also done, live (a second session the same evening)
+
+- **The logo has tanuki ears.** Frankie saw tanuki, raccoon and bunny and picked tanuki. Checked on
+  the live site. `logo/ears.py` builds it from `build.py`'s cart and tail; details and how to get the
+  old one back are in `STATUS.md`. The sidebar shows the logo a little under 64 pixels.
+- Two sessions had this repo open at once and both clocked out. Both sets of work are here.
 
 ## How to update the pages
 
@@ -39,7 +46,8 @@ only, not synced).
 ## Clock-out suggestion (a rule a script could check)
 
 Carried: `tools/who_wrote.py "phrase"` in `claude-workspace`, to tell his typing from Claude's by
-the commit that added it. The page builder could also warn on an em dash or a banned word in the text.
+the commit that added it. New: the clock out skill could check whether
+`HANDOFF.md` changed in the last hour, so a second session adds to it and doesn't overwrite it. The page builder could also warn on an em dash or a banned word in the text.
 
 ## Next
 
@@ -60,6 +68,7 @@ the commit that added it. The page builder could also warn on an em dash or a ba
 7. Still open from before: coders who love coding vs people who just want to build, the r/antiai
    PDF, the unpublished book list.
 8. Auto-sync isn't installed for this repo on falkor. The installer is in the other repos
-   (`python tools/install-autosync.py`).
+   (`python tools/install-autosync.py`). Think first: it pushes every two minutes and this site is
+   public, so a half-finished page would go live before the check in rule 2 of `CLAUDE.md`.
 9. The branch `claude/quirky-feynman-8h80ck` is merged and can be deleted. Seven other `claude/*`
    branches on GitHub weren't checked.
