@@ -56,8 +56,9 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
   yet", with their sources. (12/11)
 - The contents box is split into four groups, with no dates or "Not written yet" in it: that is on
   each page. Unwritten pages stay listed, greyed out, so it's clear they're coming (Frankie,
-  12/14). The names (Up Close, Around Us, Society, The Long Run) and the colors are Claude's
-  suggestions, in `GROUPS` in `tools/build_ai_pages.py`.
+  12/14). The names, Up Close, Around Us, Society and The Long Run, were Claude's
+  suggestion and Frankie said yes. The colors are Claude's choice. Both are in `GROUPS` in
+  `tools/build_ai_pages.py`.
 - Drafts live in one file at the root of the private `claude-workspace` repo, so he can write from
   any machine. (12/11)
 - The essays follow his voice guide, `docs/thinking-out-loud/voice.md` in `claude-workspace`.
