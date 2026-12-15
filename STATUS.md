@@ -149,6 +149,13 @@ The AmpS and Automation blurbs are Frankie's words (12/10); the rest are Claude'
   subheadings and paragraphs, skipping citation marks, link addresses and pictures with their
   captions; `STUDENT_NAME` is said as two words; a line on What's new and one in Credits.
 
+- **Accessibility published** (Frankie, 12/15: "put this on the site"), written from an interview.
+  His calls that day about what the essays may and may not say are in `voice.md` and in the draft's
+  Notes for that page, not here: this repo is public. The 12/11 line above about naming groups is
+  one of the things they change. Claude held one paragraph back; why is in the same Notes.
+- Claude's choices on Accessibility (12/15): the three subheadings (his phrases), and no line on
+  What's new, since it's a new section of a page that exists.
+
 ## Limits to remember
 
 - A Pages site is public even from a private repo.

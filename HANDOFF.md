@@ -1,74 +1,74 @@
-# Handoff, Mon 2026-12-14, home PC `falkor`, clocked out 7:02 PM, second session 7:05 PM
+# Handoff, Tue 2026-12-15, work PC `13618BD7K44`, clocked out 10:50 AM
 
-An evening sitting on Thinking Out Loud, run from the workspace root. The same day's earlier
-session, the full rewrite, is in `archive/HANDOFF-2026-12-14-full-rewrite.md`; its "Things learned"
-still hold, so read them before writing any essay text.
+A morning interview for Thinking Out Loud, run from the workspace root. Yesterday evening's handoff
+is `archive/HANDOFF-2026-12-14-evening.md`, and the full rewrite's is
+`archive/HANDOFF-2026-12-14-full-rewrite.md`; its "Things learned" still hold, so read them before
+writing any essay text.
 
-## Done, all live
+Frankie said the next sitting will be a cloud session.
 
-- **Read aloud:** the four written pages have a "Listen to this section" player in the voice Mark
-  has in Nuitai, about 28 minutes in all. One player per page. Nobody has confirmed the
-  pronunciation by ear: Megaman, R2D2, HAL 9000, GlaDOS, Chappie, SETI, LLMs, Nuitai, Karpathy,
-  PixelLab.
-- **New page order,** approved by Frankie: one person first, out to the long run, The Environment
-  last. In `STATUS.md`.
-- **Contents box in four groups:** Up Close, Around Us, Society, The Long Run. He was asked about
-  the names and said yes. Dates and "Not written yet" are only on the pages themselves; unwritten
-  pages are listed in grey.
-- The Environment's public sources now have Poore and Nemecek (Science, 2018).
+## Done, live
 
-## Also done, live (a second session the same evening)
+- **Accessibility is written and published,** from an interview. Five pages are written now. It has
+  three subheadings and a read-aloud player (3:07).
+- One paragraph of the draft was held back (Claude's choice, and he was told). It and the reason are
+  in the draft's Notes for that page, under "HELD OFF THE SITE". It needs his answer.
+- Two calls of his about what the essays may say are in that page's Notes and in `voice.md`
+  (12/15). Read both before writing another page. `STATUS.md` only points to them, because this repo
+  is public.
 
-- **The logo has tanuki ears.** Frankie saw tanuki, raccoon and bunny and picked tanuki. Checked on
-  the live site. `logo/ears.py` builds it from `build.py`'s cart and tail; details and how to get the
-  old one back are in `STATUS.md`. The sidebar shows the logo a little under 64 pixels.
-- Two sessions had this repo open at once and both clocked out. Both sets of work are here.
+## How this page was built (do it this way on a machine with auto-sync)
 
-## How to update the pages
+Auto-sync is installed for this repo on the work PC. It pushes every two minutes, so a build made in
+this folder is live before anyone has looked at it. This time the repo was copied to a scratch
+folder (without `.git`), both builders were run there, the page was checked in the browser pane, and
+only then were `automation/` and `tools/ai_audio.json` copied back.
 
-When the writing changes, run from this repo's root, in this order:
-`python tools/build_ai_audio.py "../Thinking Out Loud About AI.md"`, then
-`python tools/build_ai_pages.py "../Thinking Out Loud About AI.md"`. The page builder warns if the
-audio is out of date. The audio needs `pip install edge-tts lameenc`.
-
-To look at the site locally: the `website` entry in the workspace's `.claude/launch.json` (falkor
-only, not synced).
+The builders, run from the repo root (or the scratch copy), in this order:
+`python tools/build_ai_audio.py "<path to the draft>"`, then
+`python tools/build_ai_pages.py "<path to the draft>"`. The audio needs
+`pip install edge-tts lameenc`. A cloud session probably can't reach the voice service; if it can't,
+write the text, leave the build for a PC, and say so.
 
 ## Where things are (in `claude-workspace`)
 
-- `Thinking Out Loud About AI.md`: the draft. His first thoughts on all ten unwritten pages are in
-  each page's Notes, word for word (12/14 evening).
+- `Thinking Out Loud About AI.md`: the draft. Each page's Notes hold his answers word for word.
+- `docs/thinking-out-loud/voice.md`: the essay standard. Log entries for 12/15 are new.
 - `docs/thinking-out-loud/review-2026-12-14.md`, Part 5: sources and interview questions for every
   unwritten page.
-- The "Go vegan, not anti-AI" graphic he sent: checked, don't cite it. Why, and two more sources,
-  are in The Environment's Notes.
 
 ## Clock-out suggestion (a rule a script could check)
 
-Carried: `tools/who_wrote.py "phrase"` in `claude-workspace`, to tell his typing from Claude's by
-the commit that added it. New: the clock out skill could check whether
-`HANDOFF.md` changed in the last hour, so a second session adds to it and doesn't overwrite it. The page builder could also warn on an em dash or a banned word in the text.
+New: `build_ai_pages.py` and `build_ai_audio.py` could take an output folder, so a test build doesn't
+need a copy of the repo. Rule 2 of `CLAUDE.md` (check before it's live) can't be kept any other way
+where auto-sync runs. Carried: `tools/who_wrote.py "phrase"` in `claude-workspace`; the clock out
+skill checking whether `HANDOFF.md` changed in the last hour; the page builder warning on an em dash
+or a banned word.
 
 ## Next
 
-1. **Accessibility, by interview.** The first question is asked and not answered: he says he hears
-   about disabled people being pro-AI all the time. Where does he hear it, and is there one person or
-   story that stuck with him? More questions and sources: review file, 5.9. No student details.
-2. Then AI Companionship and Privacy, in the new order. Education's first question (what do you tell
-   your students about AI in the first week of class?) waits for its turn. The district email
-   thread is private; colleagues' views go in general terms only.
-3. **A second ChatGPT analysis nobody has gone through:** it was in this repo's inbox (12/14, 1:25 PM).
-   Now `docs/thinking-out-loud/chatgpt-editorial-analysis-2026-12-14.pdf`. It quotes text from before
+1. **His answer on the held paragraph** (draft, Accessibility Notes). One question, asked once.
+2. **Accessibility's open lines:** "What would change my mind" was asked and not answered, so it's a
+   placeholder. "How other disabled people use it" has sources waiting (review file, 5.9) and no
+   story of his. The page names the Productivity page without linking it.
+3. **Nobody has heard the new audio.** Check "Giancarlo Esposito", "LLM" and "AI BAD RAWR" by ear,
+   on top of yesterday's list: Megaman, R2D2, HAL 9000, GlaDOS, Chappie, SETI, LLMs, Nuitai,
+   Karpathy, PixelLab.
+4. **Then AI Companionship and Privacy,** by interview. His first thought on each is in its Notes.
+5. **Education** has new raw material from today (a comparison he made, with Claude's reading of it,
+   which he confirmed). Its first question still waits: what do you tell your students about AI in
+   the first week of class? The district email thread is private; colleagues' views in general terms
+   only.
+6. **The Introduction** has new raw material too: why saying "I don't know" is a good thing, and
+   what it feels like to talk about this at all. Where it goes is his call.
+7. A second ChatGPT analysis nobody has gone through:
+   `docs/thinking-out-loud/chatgpt-editorial-analysis-2026-12-14.pdf`. It quotes text from before
    the rewrite, so check each suggestion against the live pages first.
-4. Productivity's open Outline lines. The METR counterargument is weaker now (review file, 2.10).
-   The addiction line still has no citation (2.8).
-5. Long-Term Safety: check the Hugging Face follow-up first (2.9).
-6. Creativity's open Outline lines. His reasons on style copying and "math being math" are in the
-   Notes and feed "artists weren't asked or paid".
-7. Still open from before: coders who love coding vs people who just want to build, the r/antiai
+8. Productivity's open Outline lines (review file, 2.8 and 2.10). Long-Term Safety: check the Hugging
+   Face follow-up first (2.9). Creativity's open Outline lines.
+9. Still open from before: coders who love coding vs people who just want to build, the r/antiai
    PDF, the unpublished book list.
-8. Auto-sync isn't installed for this repo on falkor. The installer is in the other repos
-   (`python tools/install-autosync.py`). Think first: it pushes every two minutes and this site is
-   public, so a half-finished page would go live before the check in rule 2 of `CLAUDE.md`.
-9. The branch `claude/quirky-feynman-8h80ck` is merged and can be deleted. Seven other `claude/*`
-   branches on GitHub weren't checked.
+10. Auto-sync isn't installed for this repo on falkor (it is on the work PC). See "How this page was
+    built" before installing it there.
+11. The branch `claude/quirky-feynman-8h80ck` is merged and can be deleted. Seven other `claude/*`
+    branches on GitHub weren't checked.
