@@ -24,7 +24,7 @@
       title: "For Teachers", about: "Guides, tutorials, classroom games and ideas.",
       subs: [{ name: "AI for Not-Computer Teachers", link: "/education/ai-for-not-computer-teachers/",
         about: "A friendly guide for teachers to handing paperwork to an AI helper, safely." }] },
-    { name: "Games", link: "/arcade-cabinet/", color: "#ff8a4c", icon: "games.png", ai: true,
+    { name: "Games", link: "/games/", color: "#ff8a4c", icon: "games.png", ai: true,
       title: "Game Corner", about: "Games made in Python with Pygame. Play them right in your browser." },
     { name: "Music", link: "/music/", color: "#db7be6", icon: "music.png", ai: true,
       title: "Music", about: "Songs and soundtracks I've made." },
