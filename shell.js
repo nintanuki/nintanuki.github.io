@@ -12,7 +12,7 @@
   // Pointing at an entry shows the project's name and its description beside it.
   // link: null means "coming soon": shown faded, not clickable. ai: the icon was made with AI.
   const PROJECTS = [
-    { name: "Ants", link: "/ant-sim/", color: "#ff6f66", icon: "ants.png", ai: false,
+    { name: "Ants", link: "/ants/", color: "#ff6f66", icon: "ants.png", ai: false,
       title: "AmpS", about: "A love letter to SimAnt and a kid friendly Wiki with facts about ants." },
     { name: "Automation", link: "/automation/", color: "#3cc3d4", icon: "automation.png", ai: true,
       title: "Automating with AI", about: "A journal of how I use AI to automate my work, my hobbies and my life.",
