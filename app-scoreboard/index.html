@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which apps are worth keeping? · Frankie's Projects</title>
+<meta name="description" content="Popular apps scored on how well they treat you and whether they are worth using, with alternatives for each.">
+<link rel="icon" type="image/png" href="/logo/logo-64.png">
+<link rel="stylesheet" href="/shell.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#ffffff,#22272b);--ink:light-dark(#101418,#eef1f3);--mute:light-dark(#56606a,#9aa4ad);--line:light-dark(#c3cad0,#343b41);--off:light-dark(#e4e8eb,#2e353a);--worth:light-dark(#3d4a57,#c3ccd5);--red:light-dark(#d61f14,#ff5a4f);--good:light-dark(#178a4a,#4cd38a);
+--free:light-dark(#178a4a,#4cd38a);--private:light-dark(#1f63d6,#6aa8ff);--choose:light-dark(#7444d6,#b39cff);--corp:light-dark(#d4650a,#ffa257);--open:light-dark(#0b8a8a,#4fd6d6);--leave:light-dark(#b8287f,#f07ac0);--mine:light-dark(#9c7a00,#f2c94c)}
+:root,:root[data-theme]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.tot,.name{font-family:"Inter Tight",Inter,system-ui,sans-serif}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;font-weight:700}
+.lede{margin:0;color:var(--mute);max-width:62ch}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.legend li{background:var(--panel);border-radius:8px;padding:10px 12px;border-top:4px solid var(--c);font-size:14px;line-height:1.4}
+.legend strong{color:var(--c);display:block;font-size:15px;margin-bottom:2px}
+.legend dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:1px 8px}.legend dt{font-weight:700}.legend dd{margin:0;color:var(--mute)}
+.marks{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px}
+.cl{display:inline-block;padding:1px 9px;border-radius:999px;font-size:14px;margin-right:4px}.cl.use{background:var(--good);color:var(--panel)}.cl.quiet,.cl.trade{border:1.5px solid var(--mute)}.cl.drop{background:var(--red);color:#fff}
+.lede.big{font-size:18px;color:var(--ink);max-width:68ch}.stat{font:700 20px/1.3 "Inter Tight",Inter,sans-serif;margin:16px 0 0}
+.hw{margin:28px 0 8px}.steps{margin:0;padding-left:22px;max-width:70ch;display:grid;gap:6px}
+.legend dd.q{grid-column:1/-1;color:var(--ink);margin-bottom:4px}
+.marks li{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.own{margin:4px 0 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.flag.trump{background:light-dark(#5b0d0a,#ffb3ad);color:light-dark(#fff,#3a0503)}
+.flag{background:var(--red);color:#fff;font-weight:700;font-size:12px;padding:1px 7px;border-radius:4px}
+.stores{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.st{font-size:12px;font-weight:600;padding:1px 7px;border-radius:4px;white-space:nowrap}
+.st.yes{background:var(--ink);color:var(--panel)}
+.st.no{color:var(--mute);text-decoration:line-through;border:1px solid var(--line)}
+.st.unk{color:var(--mute);border:1px dashed var(--mute)}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
+.keys li{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--panel)}
+.keys i{width:12px;height:12px;border-radius:3px;display:block}
+.board{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.row{background:var(--panel);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1.3fr) 128px minmax(0,3fr);gap:16px;align-items:center}
+.who .name{font-size:20px;font-weight:700;line-height:1.15}
+.who p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.score{text-align:center}
+.wt{margin-top:10px;font:700 22px/1 "Inter Tight",Inter,sans-serif}.wt small{font-size:13px;color:var(--mute);font-weight:600}
+.traits.w{grid-template-columns:repeat(4,minmax(0,1fr));grid-column:3;padding-top:8px;border-top:1px dashed var(--line)}
+.call{grid-column:1/-1;font-size:15px;margin-top:-4px}
+.call b{display:inline-block;padding:1px 9px;border-radius:999px;margin-right:6px;font-size:14px}
+.call .use{background:var(--good);color:var(--panel)}.call .quiet,.call .trade{border:1.5px solid var(--mute)}.call .drop{background:var(--red);color:#fff}
+.legend.wl li{--c:var(--worth)}
+h3{font-size:18px;margin:22px 0 0}
+.tot{font-size:40px;font-weight:700;line-height:1}
+.tot small{font-size:15px;color:var(--mute);font-weight:600}
+.v{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.v.keep{background:var(--ink);color:var(--panel)}
+.v.fine{border:1.5px solid var(--mute);color:var(--ink)}
+.v.swap{background:var(--red);color:#fff}
+.traits{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.t{display:grid;gap:4px;justify-items:center;text-align:center}
+.pips{display:flex;gap:3px}
+.pips b{width:18px;height:18px;border-radius:4px;background:var(--off)}
+.pips b.on{background:var(--c)}
+.t span{font-size:13px;line-height:1.2;color:var(--c);font-weight:600}
+.row.top{outline:3px solid var(--ink);outline-offset:-3px}
+section{margin-bottom:clamp(28px,4vw,44px)}
+h2{font-size:24px;line-height:1.1;margin:0 0 4px}
+.gsub{margin:0 0 12px;color:var(--mute);font-size:15px}
+.alt{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:14px;border-top:1px solid var(--line);padding-top:10px;margin-top:-4px}
+.alt em{font-style:normal;color:var(--mute)}
+.alt span{white-space:nowrap}
+.alt b{font-weight:700;margin-left:4px}
+.up{color:var(--good)}.down{color:var(--red)}.same{color:var(--mute)}
+footer{color:var(--mute);font-size:14px}
+footer p{margin:0 0 6px;max-width:70ch}footer a{color:inherit}.srcs{padding-left:22px;max-width:80ch}.srcs li{margin:0 0 6px}.srcs li:target{color:var(--ink)}sup a{color:var(--mute);text-decoration:none;font-size:12px;margin-left:2px}sup a:hover{text-decoration:underline}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr) 128px}.traits,.traits.w{grid-column:1/-1}}
+@media(max-width:460px){.traits{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<script src="/shell.js"></script>
+<main>
+<header class="band"><div class="wrap">
+<h1>Which apps are worth keeping?</h1>
+<p class="lede big">Most of the apps people use every day come from a handful of huge companies that earn money from our attention and our data. This page scores popular apps on two things: how well each one treats you, and whether it's actually usable. Next to every app are its alternatives and how they compare. Use it to decide what to keep and what to swap.</p>
+<p class="stat" id="headline"></p>
+<h2 class="hw">How the scoring works</h2>
+<ol class="steps">
+<li><strong>Fit, out of 14.</strong> Does the app treat you well? Seven questions, each scored 0, 1 or 2. Each question has its own color, and two filled boxes mean a 2.</li>
+<li><strong>Worth it, out of 8.</strong> A perfect app is no use if nobody you know is on it, there's nothing to watch, it's broken, or nobody has updated it in years. Four more questions, shown in the gray row.</li>
+<li><strong>Right now.</strong> The two scores together give one plain answer for each app.</li>
+</ol>
+<h3>The seven fit questions</h3>
+<ul class="legend" id="legend"></ul>
+<h3>The four worth-it questions</h3>
+<ul class="legend wl" id="wlegend"></ul>
+<h3>Right now: what to do with each app</h3>
+<ul class="marks">
+<li><b class="cl use">Use it</b> A good fit (8 or more) and worth it (6 or more).</li>
+<li><b class="cl quiet">Good but quiet</b> A good fit, but few people or little content yet. Try it, and keep the old app for now.</li>
+<li><b class="cl trade">Trade-off</b> A poor fit, but hard to give up. Keep it only while you need it.</li>
+<li><b class="cl drop">Drop it</b> A poor fit and not worth it either.</li>
+</ul>
+<h3>Other marks</h3>
+<ul class="marks">
+<li><span class="flag">Big tech</span> Owned by Meta, Google, Microsoft, Amazon, Apple, Anthropic or an Elon Musk company.</li>
+<li><span class="flag trump">Gave to Trump</span> The company or its CEO gave money to Trump: his 2025 inauguration, the White House ballroom, or his campaign. Each flag links to its <a href="#sources" style="color:inherit">source</a>.</li>
+<li><span class="st yes">F-Droid</span> on that store <span class="st no">F-Droid</span> not on it <span class="st unk">F-Droid ?</span> not checked yet. See F-Droid <a href="#src-8" style="color:inherit">[8]</a>.</li>
+<li><span>Under each app, its alternatives show the difference in fit, then in worth: <b class="up">+3</b> means 3 higher, <b class="down">&minus;3</b> means 3 lower.</span></li>
+</ul>
+</div></header>
+<div class="band" style="padding-top:0"><div class="wrap">
+<div id="groups"></div>
+</div></div>
+<footer class="band" style="padding-top:0"><div class="wrap">
+<p>Scores were drafted with Claude, an AI, from what's publicly known about each app. They're judgment calls, not lab tests, and store availability can change. Check before you switch.</p>
+<p id="updated"></p>
+<h2 class="hw" id="sources">Sources</h2>
+<p>Numbers in brackets, like <a href="#src-1">[1]</a>, link to these. Scores themselves are judgment calls, not facts from a source.</p>
+<ol class="srcs" id="srclist"></ol>
+</div></footer>
+</main>
+<script>
+{
+const UPDATED = "Dec 21, 2026";
+const traits = [
+  ["free","Free"],["private","Private"],["choose","You choose"],["corp","Not corporate"],
+  ["open","Open source"],["leave","You can leave"],["mine","On your device"]
+];
+// Scores in trait order: free, private, choose, corp, open, leave, mine
+const groups = [
+  {name:"Link forums", sub:"Threads of links and comments, voted up or down.", apps:[
+    {name:"Reddit", owner:"Reddit, Inc.", st:[0,1,1], note:"Swap to Lemmy.", s:[1,0,1,0,0,1,0], w:[2,2,2,2]},
+    {name:"Lemmy", owner:"Lemmy developers, community run. App: Voyager", st:[1,1,1], note:"The Reddit swap. Voyager is a good app for it.", s:[2,1,2,2,2,1,1], w:[1,1,2,2]},
+    {name:"Hacker News", owner:"Y Combinator. Open apps like Harmonic", st:[1,1,1], note:"Not on the Fediverse.", s:[2,1,1,1,0,1,0], w:[2,2,2,2]}]},
+  {name:"Short posts", sub:"Quick posts in a timeline.", apps:[
+    {name:"X", owner:"X Corp, Elon Musk's company", st:[0,1,1], note:"Swap to Mastodon.", s:[1,0,0,0,0,1,0], w:[1,2,1,2]},
+    {name:"Threads", owner:"Meta", st:[0,1,1], note:"Swap to Mastodon.", s:[1,0,0,0,0,1,0], w:[1,1,2,2]},
+    {name:"Bluesky", owner:"Bluesky Social, investor-backed", st:[null,1,1], note:"Not on the Fediverse. Investor-backed company.", s:[2,1,2,0,2,2,1], w:[1,2,2,2]},
+    {name:"Mastodon", owner:"Mastodon gGmbH, a German nonprofit", st:[1,1,1], cite:["mastodon"], note:"Your followers can move with you; old posts don't.", s:[2,1,2,2,2,1,1], w:[1,1,2,2]}]},
+  {name:"Photos", sub:"Sharing and saving pictures.", apps:[
+    {name:"Instagram", owner:"Meta", st:[0,1,1], note:"Swap to Pixelfed.", s:[1,0,0,0,0,1,0], w:[2,2,2,2]},
+    {name:"Pinterest", owner:"Pinterest, Inc.", st:[0,1,1], note:"No good Fediverse match yet.", s:[1,0,0,0,0,1,0], w:[1,2,2,2]},
+    {name:"Pixelfed", owner:"Pixelfed, community run. Android app: PixelDroid", st:[1,1,1], note:"The Instagram swap. PixelDroid on F-Droid.", s:[2,1,2,2,2,1,1], w:[0,1,1,2]}]},
+  {name:"Video sites and apps", sub:"Short clips, long videos and live streams.", apps:[
+    {name:"TikTok", owner:"ByteDance", st:[0,1,1], note:"Swap to Loops, Skylight or PeerTube.", s:[1,0,0,0,0,1,0], w:[2,2,2,2]},
+    {name:"YouTube", owner:"Google", st:[0,1,1], note:"The subscriptions feed is in order, at least.", s:[1,0,1,0,0,2,0], w:[2,2,2,2]},
+    {name:"Loops", owner:"Loops, from the Pixelfed team", st:[0,1,1], note:"Short videos, the closest TikTok swap.", s:[2,1,1,2,2,1,1], w:[0,0,1,2]},
+    {name:"PeerTube", owner:"Framasoft, a French nonprofit", st:[1,1,1], cite:["framasoft"], note:"Longer videos, the YouTube swap.", s:[2,1,2,2,2,1,1], w:[0,1,1,2]},
+    {name:"Skylight", owner:"Skylight Social, a startup", st:[0,1,1], note:"Short videos on Bluesky's network.", s:[2,1,2,1,1,2,1], w:[0,0,1,1]},
+    {name:"NewPipe", owner:"NewPipe team, community run", st:[1,0,0], note:"Watch YouTube with no ads, no account, no tracking by Google sign-in.", s:[2,1,2,2,2,2,1], w:[2,2,1,2]},
+    {name:"Twitch", owner:"Amazon", st:[0,1,1], note:"Live streams.", s:[1,0,1,0,0,1,0], w:[1,2,2,2]},
+    {name:"Vimeo", owner:"Bending Spoons, an investor-run company", st:[0,1,1], note:"Ad-free video hosting, mostly for creators.", s:[1,1,1,0,0,1,0], w:[0,1,2,1]}]},
+  {name:"Music and podcasts", sub:"Streaming music, buying it, and listening to shows.", apps:[
+    {name:"Spotify", owner:"Spotify, a Swedish public company", st:[0,1,1], note:"Your playlists are hard to take with you.", s:[1,0,1,0,0,0,0], w:[2,2,2,2]},
+    {name:"Apple Music", owner:"Apple", st:[0,1,1], note:"Paid only. Works on Android too.", s:[1,1,1,0,0,0,0], w:[2,2,2,2]},
+    {name:"YouTube Music", owner:"Google", st:[0,1,1], note:"Free with ads.", s:[1,0,1,0,0,1,0], w:[2,2,2,2]},
+    {name:"Amazon Music", owner:"Amazon", st:[0,1,1], note:"Comes with Prime.", s:[1,0,1,0,0,0,0], w:[1,2,2,2]},
+    {name:"Tidal", owner:"Block, Jack Dorsey's company", st:[0,1,1], note:"Pays artists more per play than most.", s:[1,1,1,0,0,0,0], w:[1,2,2,2]},
+    {name:"Bandcamp", owner:"Songtradr, a music company", st:[0,1,1], note:"Buy music and download the files to keep. Most money goes to the artist.", s:[1,1,2,1,0,2,2], w:[1,1,2,1]},
+    {name:"Funkwhale", owner:"Funkwhale, community run", st:[1,null,null], note:"Fediverse music sharing. Small.", s:[2,2,2,2,2,1,1], w:[0,0,1,1]},
+    {name:"AntennaPod", owner:"AntennaPod, community run", st:[1,1,0], note:"Podcasts with no account and no tracking. Android only.", s:[2,2,2,2,2,2,2], w:[2,2,2,2]}]},
+  {name:"TV and movies", sub:"Paid streaming, free options, and your own files.", apps:[
+    {name:"Netflix", owner:"Netflix, a public company", st:[0,1,1], note:"Cheapest plan has ads.", s:[1,1,0,0,0,2,0], w:[2,2,2,2]},
+    {name:"Disney+", owner:"Disney", st:[0,1,1], cite:["abc"], note:"Disney's ABC paid $15 million to Trump's library to settle a lawsuit. Not flagged, since it settled a case rather than donating.", s:[1,1,0,0,0,2,0], w:[2,2,2,2]},
+    {name:"Prime Video", owner:"Amazon", st:[0,1,1], note:"Shows ads unless you pay extra.", s:[1,0,0,0,0,2,0], w:[2,2,2,2]},
+    {name:"HBO Max", owner:"Warner Bros. Discovery", st:[0,1,1], note:"Cheapest plan has ads.", s:[1,1,0,0,0,2,0], w:[2,2,2,2]},
+    {name:"Kanopy", owner:"Kanopy, works through public libraries", st:[0,1,1], note:"Free films with a library card, if your library offers it.", s:[2,1,1,1,0,2,0], w:[1,1,2,2]},
+    {name:"Jellyfin", owner:"Jellyfin, community run", st:[1,1,1], note:"Your own Netflix for movies and music you already own. Needs a PC to run it.", s:[2,2,2,2,2,2,2], w:[2,1,1,2]}]},
+  {name:"Web browsers", sub:"How you get to every site.", apps:[
+    {name:"Chrome", owner:"Google", st:[0,1,1], note:"Built on Chromium, which is open source. Chrome itself is not.", s:[2,0,2,0,1,2,1], w:[2,2,2,2]},
+    {name:"Edge", owner:"Microsoft", st:[0,1,1], note:"Built into Windows.", s:[2,0,1,0,1,2,1], w:[2,2,2,2]},
+    {name:"Safari", owner:"Apple", st:[0,0,1], note:"iPhone and Mac only.", s:[2,1,2,0,1,2,1], w:[2,2,2,2]},
+    {name:"Brave", owner:"Brave Software, investor-backed", st:[0,1,1], note:"Blocks ads, then shows its own opt-in ads.", s:[1,1,2,0,2,2,1], w:[2,2,2,2]},
+    {name:"Firefox", owner:"Mozilla, owned by a nonprofit foundation", st:[0,1,1], note:"The best-known open browser. Fennec is a more private build for Android.", s:[2,1,2,1,2,2,1], w:[2,2,2,2]},
+    {name:"Fennec", owner:"F-Droid's build of Firefox, community run", st:[1,0,0], note:"Firefox with Mozilla's tracking taken out. Android only.", s:[2,2,2,2,2,2,1], w:[2,2,2,2]}]},
+  {name:"Friends and events", sub:"Keeping up with people you know.", apps:[
+    {name:"Facebook", owner:"Meta", st:[0,1,1], note:"Swap to Friendica, Mobilizon for events.", s:[1,0,0,0,0,1,0], w:[2,1,2,2]},
+    {name:"Friendica", owner:"Friendica, community run. App: Raccoon", st:[1,null,null], note:"The closest Fediverse copy of Facebook.", s:[2,1,2,2,2,1,1], w:[0,0,1,1]},
+    {name:"Mobilizon", owner:"Framasoft, a French nonprofit", st:[1,null,null], note:"Fediverse events. Its F-Droid app is old (2020).", s:[2,1,2,2,2,1,1], w:[0,0,1,0]}]},
+  {name:"Chat", sub:"Messages and group chats.", apps:[
+    {name:"Messenger", owner:"Meta", st:[0,1,1], note:"Swap to Signal.", s:[1,0,2,0,0,1,0], w:[2,2,2,2]},
+    {name:"Discord", owner:"Discord Inc., investor-backed", st:[0,1,1], note:"Communities are stuck there if you leave.", s:[1,1,2,0,0,1,0], w:[1,2,2,2]},
+    {name:"WhatsApp", owner:"Meta", st:[0,1,1], note:"Encrypted, but Meta sees who you talk to.", s:[1,1,2,0,0,1,0], w:[1,2,2,2]},
+    {name:"Signal", owner:"Signal Foundation, a nonprofit", st:[0,1,1], cite:["signal"], note:"Encrypted messages.", s:[2,2,2,2,2,1,0], w:[1,2,2,2]},
+    {name:"Element (Matrix)", owner:"Element, on the Matrix.org Foundation's open network", st:[1,1,1], note:"Open chat network. Closest to Discord.", s:[2,2,2,2,2,1,1], w:[0,1,1,2]}]},
+  {name:"Mail", sub:"Email.", apps:[
+    {name:"Gmail", owner:"Google", st:[0,1,1], note:"Swap to Proton Mail.", s:[1,0,2,0,0,2,0], w:[2,2,2,2]},
+    {name:"Outlook", owner:"Microsoft", st:[0,1,1], note:"Free with ads, or part of Microsoft 365.", s:[1,0,2,0,0,1,0], w:[1,2,2,2]},
+    {name:"Proton Mail", owner:"Proton, mostly owned by a Swiss nonprofit", st:[null,1,1], note:"Encrypted. Free plan, or paid for more.", s:[1,2,2,1,2,1,0], w:[2,2,2,2]}]},
+  {name:"Notes and files", sub:"Notes, lists and storage.", apps:[
+    {name:"Google Keep", owner:"Google", st:[0,1,1], note:"Swap to Anytype.", s:[2,0,2,0,0,1,0], w:[1,2,2,1]},
+    {name:"Google Drive", owner:"Google", st:[0,1,1], note:"Swap to Proton Drive.", s:[1,0,2,0,0,2,0], w:[2,2,2,2]},
+    {name:"OneDrive", owner:"Microsoft", st:[0,1,1], note:"Built into Windows.", s:[1,0,2,0,0,2,0], w:[1,2,2,2]},
+    {name:"Proton Drive", owner:"Proton, mostly owned by a Swiss nonprofit", st:[null,1,1], note:"Encrypted storage.", s:[1,2,2,1,2,1,0], w:[1,2,2,2]},
+    {name:"Anytype", owner:"Any Association, Switzerland", st:[0,1,1], note:"Encrypted notes and shared lists. Works offline.", s:[2,2,2,1,1,2,2], w:[2,2,1,2]},
+    {name:"Nextcloud", owner:"Nextcloud GmbH. Runs on your own PC", st:[1,1,1], note:"Your own cloud on your own PC. Needs the PC always on.", s:[2,2,2,1,2,2,2], w:[1,2,1,2]}]},
+  {name:"AI and LLMs", sub:"Chat assistants and the language models behind them.", apps:[
+    {name:"Claude", owner:"Anthropic", st:[0,1,1], note:"Strong, but closed and run by a big AI company.", s:[1,1,2,0,0,1,0], w:[2,2,2,2]},
+    {name:"ChatGPT", owner:"OpenAI", st:[0,1,1], note:"Microsoft is a big investor, not the owner.", s:[1,0,2,0,0,1,0], w:[2,2,2,2]},
+    {name:"Gemini", owner:"Google", st:[0,1,1], note:"Built into Android.", s:[1,0,2,0,0,1,0], w:[2,2,2,2]},
+    {name:"Copilot", owner:"Microsoft", st:[0,1,1], note:"Built into Windows.", s:[1,0,2,0,0,1,0], w:[2,1,2,2]},
+    {name:"Grok", owner:"xAI, Elon Musk's company", st:[0,1,1], note:"Built into X.", s:[1,0,2,0,0,1,0], w:[2,1,2,2]},
+    {name:"Meta AI", owner:"Meta", st:[0,1,1], note:"Built into Facebook, Instagram and WhatsApp. Runs on Llama.", s:[1,0,2,0,1,1,1], w:[2,1,2,2]},
+    {name:"Le Chat", owner:"Mistral AI, a French investor-backed company", st:[0,1,1], note:"Some of Mistral's models are open.", s:[1,1,2,0,1,1,1], w:[2,1,2,2]},
+    {name:"DeepSeek", owner:"DeepSeek, owned by a Chinese hedge fund", st:[0,1,1], note:"Open models you can run yourself. The app sends chats to China.", s:[2,0,2,1,2,1,1], w:[2,2,1,2]},
+    {name:"Perplexity", owner:"Perplexity AI, investor-backed", st:[0,1,1], cite:["perplexity"], note:"AI search with sources. Reported to plan a $1 million gift to Trump's inauguration, never confirmed, so not flagged.", s:[1,0,2,0,0,1,0], w:[2,2,2,2]},
+    {name:"Lumo", owner:"Proton, mostly owned by a Swiss nonprofit", st:[null,1,1], note:"Proton's private AI. Chats are encrypted.", s:[1,2,2,1,1,1,0], w:[2,1,2,2]},
+    {name:"Duck.ai", owner:"DuckDuckGo", st:[1,1,1], note:"Free, anonymous access to other companies' models. In the DuckDuckGo app.", s:[2,2,2,1,0,2,0], w:[2,2,2,2]},
+    {name:"Local model (Ollama)", owner:"Ollama, open source. Models like Qwen or Llama", pc:true, note:"Runs open models on your own PC. Nothing leaves it, but small models know less.", s:[2,2,2,1,1,2,2], w:[2,0,1,2]}]}
+];
+const verdict = t => t >= 12 ? ["keep","Keep"] : t >= 8 ? ["fine","Fine for now"] : ["swap","Look for a swap"];
+const esc = x => String(x).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sum = s => s.reduce((x,y) => x+y, 0);
+
+const meaning = {
+  free:["No money, no ads","Ads, or a fair price","Costly"],
+  private:["Nobody collects your data","Little collected, not sold","Tracks you, sells ads on it"],
+  choose:["You pick what you see","One ranking, same for everyone","A personal algorithm picks"],
+  corp:["Nonprofit or community","Small company or one owner","Big tech or investor-driven"],
+  open:["Fully open","Partly open","Closed"],
+  leave:["Easy export, or nothing to lose","Some export","Locked in"],
+  mine:["Runs on your device, works offline","You could run it yourself","Someone else's computer only"]};
+const q = {free:"Does it cost money or show ads?",private:"Does it collect your data?",choose:"Do you choose what you see, or does an algorithm?",corp:"Who runs it?",open:"Can anyone read and check its code?",leave:"Can you take your stuff and go?",mine:"Does it run on your own device?"};
+document.getElementById("legend").innerHTML = traits.map(([k,l]) =>
+  `<li style="--c:var(--${k})"><strong>${l}</strong><dl><dd class="q">${q[k]}</dd>${meaning[k].map((m,i)=>`<dt>${2-i}</dt><dd>${m}</dd>`).join("")}</dl></li>`).join("");
+const wq = ["Are the people you want there?","Is there enough to read, watch or use?","Does it work without breaking?","Is anyone still updating it?"];
+const wtraits = [["People","The people you want are there, or you don't need anyone","Some of them","Nearly empty"],
+  ["Content","Plenty to read, watch or use","Some","Little or none"],
+  ["Works","Works well","Rough edges","Often broken"],
+  ["Alive","Updated this year","Slow updates","Abandoned"]];
+document.getElementById("wlegend").innerHTML = wtraits.map(([l,...m]) =>
+  `<li><strong>${l}</strong><dl><dd class="q">${wq[wtraits.findIndex(w=>w[0]===l)]}</dd>${m.map((x,i)=>`<dt>${2-i}</dt><dd>${x}</dd>`).join("")}</dl></li>`).join("");
+const call = a => a.total >= 8 ? (a.wt >= 6 ? ["use","Use it"] : ["quiet","Good but quiet"]) : (a.wt >= 6 ? ["trade","Trade-off"] : ["drop","Drop it"]);
+const SOURCES = [
+  ["npr","NPR, Dec 13, 2024: Tech moguls Altman, Bezos and Zuckerberg donate to Trump's inauguration fund (Meta and Amazon gave $1 million each; OpenAI's CEO gave $1 million of his own)","https://www.npr.org/2024/12/13/nx-s1-5227874/trump-bezos-zuckerberg-amazon-facebook-open-ai-meta-inauguration-fund"],
+  ["bloomberg","Bloomberg, Jan 9, 2025: Microsoft, Google, Adobe give $1 million each to Trump inaugural fund","https://www.bloomberg.com/news/articles/2025-01-09/microsoft-google-donate-1-million-to-trump-s-inaugural-fund"],
+  ["ballroom","Fortune, Oct 26, 2025: The 37 donors funding the $300 million White House ballroom (includes Apple, Amazon, Google and Meta)","https://fortune.com/2025/10/26/37-white-house-ballroom-donors-funding-300-million-build-tech-ceos-trump/"],
+  ["musk","CBS News: Elon Musk gave about $277 million to Trump and Republican candidates in 2024","https://www.cbsnews.com/news/elon-musk-277-million-trump-republican-candidates-donations/"],
+  ["spotify","Mixmag, Jan 2025: Spotify donated $150,000 to Trump's inauguration and hosted a brunch","https://mixmag.net/read/spotify-donates-150000-trumps-inauguration-hosts-brunch-president-news"],
+  ["perplexity","Fortune, Dec 18, 2024: Tech giants and Wall Street pour millions into the inauguration (lists Perplexity as planning $1 million)","https://fortune.com/2024/12/18/tech-giants-wall-street-millions-donald-trump-inauguration-meta-amazon-openai/"],
+  ["abc","PBS NewsHour, Dec 2024: ABC agrees to pay $15 million to Trump's presidential library to settle a defamation lawsuit","https://www.pbs.org/newshour/politics/abc-agrees-to-pay-15-million-to-trumps-presidential-library-to-settle-defamation-lawsuit"],
+  ["fdroid","F-Droid, the store of free and open source Android apps. Store tags were checked against memory, not each listing","https://f-droid.org/"],
+  ["mastodon","Mastodon's own site, run by Mastodon gGmbH, a German nonprofit","https://joinmastodon.org/"],
+  ["signal","Signal's own site, run by the Signal Foundation, a nonprofit","https://signal.org/"],
+  ["framasoft","Framasoft, the French nonprofit behind PeerTube and Mobilizon","https://framasoft.org/"]
+];
+const sn = id => SOURCES.findIndex(s => s[0] === id) + 1;
+const cite = ids => ids.map(id => `<sup><a href="#src-${sn(id)}">[${sn(id)}]</a></sup>`).join("");
+const TRUMPSRC = {Meta:"npr",Amazon:"npr",OpenAI:"npr",Google:"bloomberg",Microsoft:"bloomberg",Apple:"ballroom",Musk:"musk",Spotify:"spotify"};
+document.getElementById("srclist").innerHTML = SOURCES.map(([id,t,u],i) => `<li id="src-${i+1}"><a href="${u}">${esc(t)}</a></li>`).join("");
+const FLAGS = ["Meta","Google","Microsoft","Musk","Anthropic","Amazon","Apple"];
+const TRUMP = ["Meta","Google","Microsoft","Musk","Amazon","Apple","OpenAI","Spotify"];
+const storeNames = ["F-Droid","Play Store","App Store"];
+const storeHtml = a => a.pc ? `<div class="stores"><span class="st yes">PC app</span></div>` :
+  `<div class="stores">${storeNames.map((n,i)=>{const v=a.st[i];return v===1?`<span class="st yes">${n}</span>`:v===0?`<span class="st no">${n}</span>`:`<span class="st unk">${n} ?</span>`;}).join("")}</div>`;
+
+groups.forEach(g => { g.apps.forEach(a => { a.total = sum(a.s); a.wt = sum(a.w); a.flag = FLAGS.some(f => a.owner.includes(f)); a.trump = TRUMP.some(f => a.owner.includes(f)); }); g.apps.sort((a,b) => b.total - a.total); });
+const rows = groups.flatMap(g => g.apps.map(a => ({...a, group:g.name})));
+
+const card = (a, g) => {
+  const [vc, vt] = verdict(a.total);
+  const ts = traits.map(([k,l],j) =>
+    `<div class="t" style="--c:var(--${k})" title="${l}: ${a.s[j]} of 2"><div class="pips"><b class="${a.s[j]>=1?"on":""}"></b><b class="${a.s[j]>=2?"on":""}"></b></div><span>${l}</span></div>`).join("");
+  const alts = g.apps.filter(b => b !== a).map(b => {
+    const f = d => `<b class="${d>0?"up":d<0?"down":"same"}">${d>0?"+"+d:d<0?"\u2212"+(-d):"\u00b10"}</b>`;
+    return `<span>${esc(b.name)}${b.flag||b.trump?" (flagged)":""} ${f(b.total-a.total)} /${f(b.wt-a.wt)}</span>`;
+  }).join("");
+  return `<li class="row${call(a)[0]==="use"&&a.total>=12?" top":""}">
+    <div class="who"><div class="name">${esc(a.name)}</div><div class="own">Owner: ${esc(a.owner)}${a.flag?`<span class="flag">Big tech</span>`:""}${a.trump?`<span class="flag trump">Gave to Trump</span>${cite([TRUMPSRC[Object.keys(TRUMPSRC).find(k=>a.owner.includes(k))]])}`:""}</div><p>${esc(a.note)}${a.cite?cite(a.cite):""}</p>${storeHtml(a)}</div>
+    <div class="score"><div class="tot">${a.total}<small>/14 fit</small></div><div class="wt">${a.wt}<small>/8 worth</small></div><b class="cl ${call(a)[0]}" style="margin:8px 0 0">${call(a)[1]}</b></div>
+    <div class="traits">${ts}</div>
+    <div class="traits w">${wtraits.map(([l],j)=>`<div class="t" style="--c:var(--worth)" title="${l}: ${a.w[j]} of 2"><div class="pips"><b class="${a.w[j]>=1?"on":""}"></b><b class="${a.w[j]>=2?"on":""}"></b></div><span>${l}</span></div>`).join("")}</div>
+    ${alts ? `<div class="alt"><em>Alternatives:</em>${alts}</div>` : ""}</li>`;
+};
+document.getElementById("groups").innerHTML = groups.map(g =>
+  `<section><h2>${esc(g.name)}</h2><p class="gsub">${esc(g.sub)}</p><ol class="board">${g.apps.map(a => card(a,g)).join("")}</ol></section>`).join("");
+
+const keep = rows.filter(a => a.total >= 12).length, swap = rows.filter(a => a.total < 8).length;
+const n = k => rows.filter(a => call(a)[0] === k).length;
+document.getElementById("headline").textContent = `${rows.length} apps scored. ${n("use")} worth using, ${n("quiet")} good but quiet, ${n("trade")} trade-offs, ${n("drop")} to drop.`;
+document.getElementById("updated").textContent = `${rows.length} apps scored. Last updated ${UPDATED}.`;
+
+addEventListener("claude:export", e => e.detail.setRows("#groups", rows.map(a => {
+  const r = {Group:a.group, App:a.name, Total:a.total, Fit:a.total};
+  traits.forEach(([k,l],j) => r[l] = a.s[j]);
+  r.Worth = a.wt; r["Right now"] = call(a)[1]; r.Owner = a.owner; r["Big tech"] = a.flag ? "Yes" : ""; r["Gave to Trump"] = a.trump ? "Yes" : ""; r.Notes = a.note; return r;
+})));
+}
+</script>
+</body>
+</html>
