@@ -45,6 +45,10 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;font-weight:70
 .keys i{width:12px;height:12px;border-radius:3px;display:block}
 .board{display:grid;gap:10px;margin:0;padding:0;list-style:none}
 .row{background:var(--panel);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1.3fr) 128px minmax(0,3fr);gap:16px;align-items:center}
+.logo{width:36px;height:36px;border-radius:8px;background:#fff;display:inline-grid;place-items:center;flex:none}.logo svg{width:22px;height:22px}.logo.txt{background:var(--off);color:var(--ink);font:700 18px/1 "Inter Tight",Inter,sans-serif}
+.logo.sm{width:20px;height:20px;border-radius:5px;vertical-align:-5px;margin-right:4px}.logo.sm svg{width:13px;height:13px}.logo.sm.txt{font-size:12px}
+.px{height:16px;width:auto;image-rendering:pixelated;vertical-align:-3px;margin-right:4px}
+.nm{display:flex;align-items:center;gap:10px}
 .who .name{font-size:20px;font-weight:700;line-height:1.15}
 .who p{margin:2px 0 0;font-size:14px;color:var(--mute)}
 .score{text-align:center}
@@ -109,7 +113,7 @@ footer p{margin:0 0 6px;max-width:70ch}footer a{color:inherit}.srcs{padding-left
 <h3>Other marks</h3>
 <ul class="marks">
 <li><span class="flag">🏢 Big tech</span> Owned by Meta, Google, Microsoft, Amazon, Apple, Anthropic or an Elon Musk company.</li>
-<li><span class="flag trump">🚩 Gave to Trump</span> The company or its CEO gave money to Trump: his 2025 inauguration, the White House ballroom, or his campaign. Each flag links to its <a href="#sources" style="color:inherit">source</a>.</li>
+<li><span class="flag trump"><img class="px ai" src="trump-pixel.svg" alt="">Gave to Trump</span> The company or its CEO gave money to Trump: his 2025 inauguration, the White House ballroom, or his campaign. Each flag links to its <a href="#sources" style="color:inherit">source</a>.</li>
 <li><span class="st yes">F-Droid</span> on that store <span class="st no">F-Droid</span> not on it <span class="st unk">F-Droid ?</span> not checked yet. See F-Droid <a href="#src-8" style="color:inherit">[8]</a>.</li>
 <li><span>Under each app, its alternatives show the difference in fit, then in worth: <b class="up">+3</b> means 3 higher, <b class="down">&minus;3</b> means 3 lower.</span></li>
 </ul>
@@ -119,12 +123,14 @@ footer p{margin:0 0 6px;max-width:70ch}footer a{color:inherit}.srcs{padding-left
 </div></div>
 <footer class="band" style="padding-top:0"><div class="wrap">
 <p>Scores were drafted with Claude, an AI, from what's publicly known about each app. They're judgment calls, not lab tests, and store availability can change. Check before you switch.</p>
+<p>App logos come from <a href="https://simpleicons.org/">Simple Icons</a> (free to use, CC0). Each logo belongs to its company and is shown only to name the app. Apps whose companies asked Simple Icons to remove their logo get a letter instead. The pixel cartoon of Trump was drawn in code by Claude.</p>
 <p id="updated"></p>
 <h2 class="hw" id="sources">Sources</h2>
 <p>Numbers in brackets, like <a href="#src-1">[1]</a>, link to these. Scores themselves are judgment calls, not facts from a source.</p>
 <ol class="srcs" id="srclist"></ol>
 </div></footer>
 </main>
+<script src="logos.js"></script>
 <script>
 {
 const UPDATED = "Dec 21, 2026";
@@ -217,6 +223,7 @@ const groups = [
 const verdict = t => t >= 12 ? ["keep","Keep"] : t >= 8 ? ["fine","Fine for now"] : ["swap","Look for a swap"];
 const esc = x => String(x).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ICON = {"Link forums":"🔗","Short posts":"💭","Photos":"📷","Video sites and apps":"📺","Music and podcasts":"🎵","TV and movies":"🎬","Web browsers":"🌐","Friends and events":"👋","Chat":"💬","Mail":"✉️","Notes and files":"📁","AI and LLMs":"🤖"};
+const logo = (a, sm) => { const L = (window.LOGOS||{})[a.name]; return L ? `<span class="logo${sm?" sm":""}"><svg viewBox="0 0 24 24" fill="#${L[0]}" aria-hidden="true"><path d="${L[1]}"/></svg></span>` : `<span class="logo txt${sm?" sm":""}" aria-hidden="true">${esc(a.name[0])}</span>`; };
 const sum = s => s.reduce((x,y) => x+y, 0);
 
 const meaning = {
@@ -270,10 +277,10 @@ const card = (a, g) => {
     `<div class="t" style="--c:var(--${k})" title="${l}: ${a.s[j]} of 2"><div class="pips"><b class="${a.s[j]>=1?"on":""}"></b><b class="${a.s[j]>=2?"on":""}"></b></div><span>${l}</span></div>`).join("");
   const alts = g.apps.filter(b => b !== a).map(b => {
     const f = d => `<b class="${d>0?"up":d<0?"down":"same"}">${d>0?"+"+d:d<0?"\u2212"+(-d):"\u00b10"}</b>`;
-    return `<span>${esc(b.name)}${b.flag||b.trump?" (flagged)":""} ${f(b.total-a.total)} /${f(b.wt-a.wt)}</span>`;
+    return `<span>${logo(b,true)}${esc(b.name)}${b.flag||b.trump?" (flagged)":""} ${f(b.total-a.total)} /${f(b.wt-a.wt)}</span>`;
   }).join("");
   return `<li class="row${call(a)[0]==="use"&&a.total>=12?" top":""}">
-    <div class="who"><div class="name">${esc(a.name)}</div><div class="own">Owner: ${esc(a.owner)}${a.flag?`<span class="flag">🏢 Big tech</span>`:""}${a.trump?`<span class="flag trump">🚩 Gave to Trump</span>${cite([TRUMPSRC[Object.keys(TRUMPSRC).find(k=>a.owner.includes(k))]])}`:""}</div><p>${esc(a.note)}${a.cite?cite(a.cite):""}</p>${storeHtml(a)}</div>
+    <div class="who"><div class="nm">${logo(a)}<div class="name">${esc(a.name)}</div></div><div class="own">Owner: ${esc(a.owner)}${a.flag?`<span class="flag">🏢 Big tech</span>`:""}${a.trump?`<span class="flag trump"><img class="px ai" src="trump-pixel.svg" alt="">Gave to Trump</span>${cite([TRUMPSRC[Object.keys(TRUMPSRC).find(k=>a.owner.includes(k))]])}`:""}</div><p>${esc(a.note)}${a.cite?cite(a.cite):""}</p>${storeHtml(a)}</div>
     <div class="score"><div class="tot">${a.total}<small>/14 fit</small></div><div class="wt">${a.wt}<small>/8 worth</small></div><b class="cl ${call(a)[0]}" style="margin:8px 0 0">${call(a)[1]}</b></div>
     <div class="traits">${ts}</div>
     <div class="traits w">${wtraits.map(([l],j)=>`<div class="t" style="--c:var(--worth)" title="${l}: ${a.w[j]} of 2"><div class="pips"><b class="${a.w[j]>=1?"on":""}"></b><b class="${a.w[j]>=2?"on":""}"></b></div><span>${l}</span></div>`).join("")}</div>
