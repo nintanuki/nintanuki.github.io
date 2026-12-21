@@ -101,15 +101,15 @@ footer p{margin:0 0 6px;max-width:70ch}footer a{color:inherit}.srcs{padding-left
 <ul class="legend wl" id="wlegend"></ul>
 <h3>Right now: what to do with each app</h3>
 <ul class="marks">
-<li><b class="cl use">Use it</b> A good fit (8 or more) and worth it (6 or more).</li>
-<li><b class="cl quiet">Good but quiet</b> A good fit, but few people or little content yet. Try it, and keep the old app for now.</li>
-<li><b class="cl trade">Trade-off</b> A poor fit, but hard to give up. Keep it only while you need it.</li>
-<li><b class="cl drop">Drop it</b> A poor fit and not worth it either.</li>
+<li><b class="cl use">✅ Use it</b> A good fit (8 or more) and worth it (6 or more).</li>
+<li><b class="cl quiet">⏳ Good but quiet</b> A good fit, but few people or little content yet. Try it, and keep the old app for now.</li>
+<li><b class="cl trade">⚖️ Trade-off</b> A poor fit, but hard to give up. Keep it only while you need it.</li>
+<li><b class="cl drop">❌ Drop it</b> A poor fit and not worth it either.</li>
 </ul>
 <h3>Other marks</h3>
 <ul class="marks">
-<li><span class="flag">Big tech</span> Owned by Meta, Google, Microsoft, Amazon, Apple, Anthropic or an Elon Musk company.</li>
-<li><span class="flag trump">Gave to Trump</span> The company or its CEO gave money to Trump: his 2025 inauguration, the White House ballroom, or his campaign. Each flag links to its <a href="#sources" style="color:inherit">source</a>.</li>
+<li><span class="flag">🏢 Big tech</span> Owned by Meta, Google, Microsoft, Amazon, Apple, Anthropic or an Elon Musk company.</li>
+<li><span class="flag trump">🚩 Gave to Trump</span> The company or its CEO gave money to Trump: his 2025 inauguration, the White House ballroom, or his campaign. Each flag links to its <a href="#sources" style="color:inherit">source</a>.</li>
 <li><span class="st yes">F-Droid</span> on that store <span class="st no">F-Droid</span> not on it <span class="st unk">F-Droid ?</span> not checked yet. See F-Droid <a href="#src-8" style="color:inherit">[8]</a>.</li>
 <li><span>Under each app, its alternatives show the difference in fit, then in worth: <b class="up">+3</b> means 3 higher, <b class="down">&minus;3</b> means 3 lower.</span></li>
 </ul>
@@ -129,8 +129,8 @@ footer p{margin:0 0 6px;max-width:70ch}footer a{color:inherit}.srcs{padding-left
 {
 const UPDATED = "Dec 21, 2026";
 const traits = [
-  ["free","Free"],["private","Private"],["choose","You choose"],["corp","Not corporate"],
-  ["open","Open source"],["leave","You can leave"],["mine","On your device"]
+  ["free","💸 Free"],["private","🔒 Private"],["choose","🎯 You choose"],["corp","🤝 Not corporate"],
+  ["open","🔓 Open source"],["leave","🚪 You can leave"],["mine","💻 On your device"]
 ];
 // Scores in trait order: free, private, choose, corp, open, leave, mine
 const groups = [
@@ -216,6 +216,7 @@ const groups = [
 ];
 const verdict = t => t >= 12 ? ["keep","Keep"] : t >= 8 ? ["fine","Fine for now"] : ["swap","Look for a swap"];
 const esc = x => String(x).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ICON = {"Link forums":"🔗","Short posts":"💭","Photos":"📷","Video sites and apps":"📺","Music and podcasts":"🎵","TV and movies":"🎬","Web browsers":"🌐","Friends and events":"👋","Chat":"💬","Mail":"✉️","Notes and files":"📁","AI and LLMs":"🤖"};
 const sum = s => s.reduce((x,y) => x+y, 0);
 
 const meaning = {
@@ -230,13 +231,13 @@ const q = {free:"Does it cost money or show ads?",private:"Does it collect your 
 document.getElementById("legend").innerHTML = traits.map(([k,l]) =>
   `<li style="--c:var(--${k})"><strong>${l}</strong><dl><dd class="q">${q[k]}</dd>${meaning[k].map((m,i)=>`<dt>${2-i}</dt><dd>${m}</dd>`).join("")}</dl></li>`).join("");
 const wq = ["Are the people you want there?","Is there enough to read, watch or use?","Does it work without breaking?","Is anyone still updating it?"];
-const wtraits = [["People","The people you want are there, or you don't need anyone","Some of them","Nearly empty"],
-  ["Content","Plenty to read, watch or use","Some","Little or none"],
-  ["Works","Works well","Rough edges","Often broken"],
-  ["Alive","Updated this year","Slow updates","Abandoned"]];
+const wtraits = [["👥 People","The people you want are there, or you don't need anyone","Some of them","Nearly empty"],
+  ["📚 Content","Plenty to read, watch or use","Some","Little or none"],
+  ["🔧 Works","Works well","Rough edges","Often broken"],
+  ["🌱 Alive","Updated this year","Slow updates","Abandoned"]];
 document.getElementById("wlegend").innerHTML = wtraits.map(([l,...m]) =>
   `<li><strong>${l}</strong><dl><dd class="q">${wq[wtraits.findIndex(w=>w[0]===l)]}</dd>${m.map((x,i)=>`<dt>${2-i}</dt><dd>${x}</dd>`).join("")}</dl></li>`).join("");
-const call = a => a.total >= 8 ? (a.wt >= 6 ? ["use","Use it"] : ["quiet","Good but quiet"]) : (a.wt >= 6 ? ["trade","Trade-off"] : ["drop","Drop it"]);
+const call = a => a.total >= 8 ? (a.wt >= 6 ? ["use","✅ Use it"] : ["quiet","⏳ Good but quiet"]) : (a.wt >= 6 ? ["trade","⚖️ Trade-off"] : ["drop","❌ Drop it"]);
 const SOURCES = [
   ["npr","NPR, Dec 13, 2024: Tech moguls Altman, Bezos and Zuckerberg donate to Trump's inauguration fund (Meta and Amazon gave $1 million each; OpenAI's CEO gave $1 million of his own)","https://www.npr.org/2024/12/13/nx-s1-5227874/trump-bezos-zuckerberg-amazon-facebook-open-ai-meta-inauguration-fund"],
   ["bloomberg","Bloomberg, Jan 9, 2025: Microsoft, Google, Adobe give $1 million each to Trump inaugural fund","https://www.bloomberg.com/news/articles/2025-01-09/microsoft-google-donate-1-million-to-trump-s-inaugural-fund"],
@@ -272,14 +273,14 @@ const card = (a, g) => {
     return `<span>${esc(b.name)}${b.flag||b.trump?" (flagged)":""} ${f(b.total-a.total)} /${f(b.wt-a.wt)}</span>`;
   }).join("");
   return `<li class="row${call(a)[0]==="use"&&a.total>=12?" top":""}">
-    <div class="who"><div class="name">${esc(a.name)}</div><div class="own">Owner: ${esc(a.owner)}${a.flag?`<span class="flag">Big tech</span>`:""}${a.trump?`<span class="flag trump">Gave to Trump</span>${cite([TRUMPSRC[Object.keys(TRUMPSRC).find(k=>a.owner.includes(k))]])}`:""}</div><p>${esc(a.note)}${a.cite?cite(a.cite):""}</p>${storeHtml(a)}</div>
+    <div class="who"><div class="name">${esc(a.name)}</div><div class="own">Owner: ${esc(a.owner)}${a.flag?`<span class="flag">🏢 Big tech</span>`:""}${a.trump?`<span class="flag trump">🚩 Gave to Trump</span>${cite([TRUMPSRC[Object.keys(TRUMPSRC).find(k=>a.owner.includes(k))]])}`:""}</div><p>${esc(a.note)}${a.cite?cite(a.cite):""}</p>${storeHtml(a)}</div>
     <div class="score"><div class="tot">${a.total}<small>/14 fit</small></div><div class="wt">${a.wt}<small>/8 worth</small></div><b class="cl ${call(a)[0]}" style="margin:8px 0 0">${call(a)[1]}</b></div>
     <div class="traits">${ts}</div>
     <div class="traits w">${wtraits.map(([l],j)=>`<div class="t" style="--c:var(--worth)" title="${l}: ${a.w[j]} of 2"><div class="pips"><b class="${a.w[j]>=1?"on":""}"></b><b class="${a.w[j]>=2?"on":""}"></b></div><span>${l}</span></div>`).join("")}</div>
     ${alts ? `<div class="alt"><em>Alternatives:</em>${alts}</div>` : ""}</li>`;
 };
 document.getElementById("groups").innerHTML = groups.map(g =>
-  `<section><h2>${esc(g.name)}</h2><p class="gsub">${esc(g.sub)}</p><ol class="board">${g.apps.map(a => card(a,g)).join("")}</ol></section>`).join("");
+  `<section><h2>${ICON[g.name]||""} ${esc(g.name)}</h2><p class="gsub">${esc(g.sub)}</p><ol class="board">${g.apps.map(a => card(a,g)).join("")}</ol></section>`).join("");
 
 const keep = rows.filter(a => a.total >= 12).length, swap = rows.filter(a => a.total < 8).length;
 const n = k => rows.filter(a => call(a)[0] === k).length;
