@@ -3,6 +3,9 @@
 Run from this repo's root, then run build_ai_pages.py the same way:
     python tools/build_ai_audio.py "../Thinking Out Loud About AI.md"
 
+For a test build, add an output folder after the draft. The MP3s and their record
+(ai_audio.json) go there, and the live ones are left alone.
+
 Writes read-aloud.mp3 into each written section's folder (the Introduction's goes in the main
 folder). Only sections whose words changed are made again; --force remakes them all. The
 voice is Mark's from Nuitai (nuitai/tools/letsplay/audio.py): Microsoft Edge's free
@@ -21,8 +24,8 @@ import aiohttp
 import edge_tts
 import lameenc
 
-from build_ai_pages import (AUDIO_NAME, FINGERPRINTS, audio_folder, fingerprint, read_sections,
-                            spoken_chunks)
+from build_ai_pages import (AUDIO_NAME, FINGERPRINTS, HOME, audio_folder, fingerprint,
+                            read_sections, spoken_chunks)
 
 VOICE, SPEED, PITCH = "en-US-BrianNeural", "-2%", "+0Hz"
 # The voice's clips are 24 kHz mono MP3 at 48 kbps; the pauses are made to match.
@@ -77,14 +80,16 @@ async def read_section(chunks):
 async def main():
     args = [a for a in sys.argv[1:] if a != "--force"]
     sections = read_sections(Path(args[0]).read_text(encoding="utf-8"))
-    made = json.loads(FINGERPRINTS.read_text(encoding="utf-8")) if FINGERPRINTS.exists() else {}
+    out = Path(args[1]) if len(args) > 1 else HOME
+    record = FINGERPRINTS if len(args) < 2 else out / FINGERPRINTS.name
+    made = json.loads(record.read_text(encoding="utf-8")) if record.exists() else {}
 
     for number, (title, paragraphs, _) in enumerate(sections):
         if not paragraphs:
             continue
         chunks = spoken_chunks(title, paragraphs)
         folder = audio_folder(number, title)
-        mp3 = folder / AUDIO_NAME
+        mp3 = out / folder.relative_to(HOME) / AUDIO_NAME
         key, mark = folder.as_posix(), fingerprint(chunks)
         if mp3.exists() and made.get(key) == mark and "--force" not in sys.argv:
             print(f"same     {title}")
@@ -92,10 +97,10 @@ async def main():
         words = sum(len(text.split()) for _, text in chunks)
         print(f"reading  {title} ({words} words)")
         audio = await read_section(chunks)
-        folder.mkdir(exist_ok=True)
+        mp3.parent.mkdir(parents=True, exist_ok=True)
         mp3.write_bytes(audio)
         made[key] = mark
-        FINGERPRINTS.write_text(json.dumps(made, indent=2) + "\n", encoding="utf-8", newline="\n")
+        record.write_text(json.dumps(made, indent=2) + "\n", encoding="utf-8", newline="\n")
         seconds = len(audio) * 8 / (KBPS * 1000)
         print(f"made     {mp3.as_posix()}: {int(seconds // 60)}:{int(seconds % 60):02}, "
               f"{len(audio) / 1_000_000:.1f} MB, {words / seconds * 60:.0f} words a minute")

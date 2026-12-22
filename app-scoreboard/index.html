@@ -133,7 +133,7 @@ footer p{margin:0 0 6px;max-width:70ch}footer a{color:inherit}.srcs{padding-left
 <script src="logos.js"></script>
 <script>
 {
-const UPDATED = "Dec 21, 2026";
+const UPDATED = "Dec 22, 2026";
 const traits = [
   ["free","💸 Free"],["private","🔒 Private"],["choose","🎯 You choose"],["corp","🤝 Not corporate"],
   ["open","🔓 Open source"],["leave","🚪 You can leave"],["mine","💻 On your device"]
@@ -147,7 +147,7 @@ const groups = [
   {name:"Short posts", sub:"Quick posts in a timeline.", apps:[
     {name:"X", owner:"X Corp, Elon Musk's company", st:[0,1,1], note:"Swap to Mastodon.", s:[1,0,0,0,0,1,0], w:[1,2,1,2]},
     {name:"Threads", owner:"Meta", st:[0,1,1], note:"Swap to Mastodon.", s:[1,0,0,0,0,1,0], w:[1,1,2,2]},
-    {name:"Bluesky", owner:"Bluesky Social, investor-backed", st:[null,1,1], note:"Not on the Fediverse. Investor-backed company.", s:[2,1,2,0,2,2,1], w:[1,2,2,2]},
+    {name:"Bluesky", owner:"Bluesky Social, investor-backed", st:[0,1,1], note:"Not on the Fediverse. Investor-backed company.", s:[2,1,2,0,2,2,1], w:[1,2,2,2]},
     {name:"Mastodon", owner:"Mastodon gGmbH, a German nonprofit", st:[1,1,1], cite:["mastodon"], note:"Your followers can move with you; old posts don't.", s:[2,1,2,2,2,1,1], w:[1,1,2,2]}]},
   {name:"Photos", sub:"Sharing and saving pictures.", apps:[
     {name:"Instagram", owner:"Meta", st:[0,1,1], note:"Swap to Pixelfed.", s:[1,0,0,0,0,1,0], w:[2,2,2,2]},
@@ -187,8 +187,8 @@ const groups = [
     {name:"Fennec", owner:"F-Droid's build of Firefox, community run", st:[1,0,0], note:"Firefox with Mozilla's tracking taken out. Android only.", s:[2,2,2,2,2,2,1], w:[2,2,2,2]}]},
   {name:"Friends and events", sub:"Keeping up with people you know.", apps:[
     {name:"Facebook", owner:"Meta", st:[0,1,1], note:"Swap to Friendica, Mobilizon for events.", s:[1,0,0,0,0,1,0], w:[2,1,2,2]},
-    {name:"Friendica", owner:"Friendica, community run. App: Raccoon", st:[1,null,null], note:"The closest Fediverse copy of Facebook.", s:[2,1,2,2,2,1,1], w:[0,0,1,1]},
-    {name:"Mobilizon", owner:"Framasoft, a French nonprofit", st:[1,null,null], note:"Fediverse events. Its F-Droid app is old (2020).", s:[2,1,2,2,2,1,1], w:[0,0,1,0]}]},
+    {name:"Friendica", owner:"Friendica, community run. App: Raccoon", st:[1,1,1], note:"The closest Fediverse copy of Facebook.", s:[2,1,2,2,2,1,1], w:[0,0,1,1]},
+    {name:"Mobilizon", owner:"Framasoft, a French nonprofit", st:[1,0,0], note:"Fediverse events. Its F-Droid app is old (2020).", s:[2,1,2,2,2,1,1], w:[0,0,1,0]}]},
   {name:"Chat", sub:"Messages and group chats.", apps:[
     {name:"Messenger", owner:"Meta", st:[0,1,1], note:"Swap to Signal.", s:[1,0,2,0,0,1,0], w:[2,2,2,2]},
     {name:"Discord", owner:"Discord Inc., investor-backed", st:[0,1,1], note:"Communities are stuck there if you leave.", s:[1,1,2,0,0,1,0], w:[1,2,2,2]},
@@ -198,12 +198,12 @@ const groups = [
   {name:"Mail", sub:"Email.", apps:[
     {name:"Gmail", owner:"Google", st:[0,1,1], note:"Swap to Proton Mail.", s:[1,0,2,0,0,2,0], w:[2,2,2,2]},
     {name:"Outlook", owner:"Microsoft", st:[0,1,1], note:"Free with ads, or part of Microsoft 365.", s:[1,0,2,0,0,1,0], w:[1,2,2,2]},
-    {name:"Proton Mail", owner:"Proton, mostly owned by a Swiss nonprofit", st:[null,1,1], note:"Encrypted. Free plan, or paid for more.", s:[1,2,2,1,2,1,0], w:[2,2,2,2]}]},
+    {name:"Proton Mail", owner:"Proton, mostly owned by a Swiss nonprofit", st:[0,1,1], note:"Encrypted. Free plan, or paid for more.", s:[1,2,2,1,2,1,0], w:[2,2,2,2]}]},
   {name:"Notes and files", sub:"Notes, lists and storage.", apps:[
     {name:"Google Keep", owner:"Google", st:[0,1,1], note:"Swap to Anytype.", s:[2,0,2,0,0,1,0], w:[1,2,2,1]},
     {name:"Google Drive", owner:"Google", st:[0,1,1], note:"Swap to Proton Drive.", s:[1,0,2,0,0,2,0], w:[2,2,2,2]},
     {name:"OneDrive", owner:"Microsoft", st:[0,1,1], note:"Built into Windows.", s:[1,0,2,0,0,2,0], w:[1,2,2,2]},
-    {name:"Proton Drive", owner:"Proton, mostly owned by a Swiss nonprofit", st:[null,1,1], note:"Encrypted storage.", s:[1,2,2,1,2,1,0], w:[1,2,2,2]},
+    {name:"Proton Drive", owner:"Proton, mostly owned by a Swiss nonprofit", st:[0,1,1], note:"Encrypted storage.", s:[1,2,2,1,2,1,0], w:[1,2,2,2]},
     {name:"Anytype", owner:"Any Association, Switzerland", st:[0,1,1], note:"Encrypted notes and shared lists. Works offline.", s:[2,2,2,1,1,2,2], w:[2,2,1,2]},
     {name:"Nextcloud", owner:"Nextcloud GmbH. Runs on your own PC", st:[1,1,1], note:"Your own cloud on your own PC. Needs the PC always on.", s:[2,2,2,1,2,2,2], w:[1,2,1,2]}]},
   {name:"AI and LLMs", sub:"Chat assistants and the language models behind them.", apps:[
@@ -216,7 +216,7 @@ const groups = [
     {name:"Le Chat", owner:"Mistral AI, a French investor-backed company", st:[0,1,1], note:"Some of Mistral's models are open.", s:[1,1,2,0,1,1,1], w:[2,1,2,2]},
     {name:"DeepSeek", owner:"DeepSeek, owned by a Chinese hedge fund", st:[0,1,1], note:"Open models you can run yourself. The app sends chats to China.", s:[2,0,2,1,2,1,1], w:[2,2,1,2]},
     {name:"Perplexity", owner:"Perplexity AI, investor-backed", st:[0,1,1], cite:["perplexity"], note:"AI search with sources. Reported to plan a $1 million gift to Trump's inauguration, never confirmed, so not flagged.", s:[1,0,2,0,0,1,0], w:[2,2,2,2]},
-    {name:"Lumo", owner:"Proton, mostly owned by a Swiss nonprofit", st:[null,1,1], note:"Proton's private AI. Chats are encrypted.", s:[1,2,2,1,1,1,0], w:[2,1,2,2]},
+    {name:"Lumo", owner:"Proton, mostly owned by a Swiss nonprofit", st:[1,1,1], note:"Proton's private AI. Chats are encrypted.", s:[1,2,2,1,1,1,0], w:[2,1,2,2]},
     {name:"Duck.ai", owner:"DuckDuckGo", st:[1,1,1], note:"Free, anonymous access to other companies' models. In the DuckDuckGo app.", s:[2,2,2,1,0,2,0], w:[2,2,2,2]},
     {name:"Local model (Ollama)", owner:"Ollama, open source. Models like Qwen or Llama", pc:true, note:"Runs open models on your own PC. Nothing leaves it, but small models know less.", s:[2,2,2,1,1,2,2], w:[2,0,1,2]}]}
 ];
@@ -253,7 +253,7 @@ const SOURCES = [
   ["spotify","Mixmag, Jan 2025: Spotify donated $150,000 to Trump's inauguration and hosted a brunch","https://mixmag.net/read/spotify-donates-150000-trumps-inauguration-hosts-brunch-president-news"],
   ["perplexity","Fortune, Dec 18, 2024: Tech giants and Wall Street pour millions into the inauguration (lists Perplexity as planning $1 million)","https://fortune.com/2024/12/18/tech-giants-wall-street-millions-donald-trump-inauguration-meta-amazon-openai/"],
   ["abc","PBS NewsHour, Dec 2024: ABC agrees to pay $15 million to Trump's presidential library to settle a defamation lawsuit","https://www.pbs.org/newshour/politics/abc-agrees-to-pay-15-million-to-trumps-presidential-library-to-settle-defamation-lawsuit"],
-  ["fdroid","F-Droid, the store of free and open source Android apps. Store tags were checked against memory, not each listing","https://f-droid.org/"],
+  ["fdroid","F-Droid, the store of free and open source Android apps. Most store tags came from memory. Six apps were checked in the stores on Dec 22, 2026","https://f-droid.org/"],
   ["mastodon","Mastodon's own site, run by Mastodon gGmbH, a German nonprofit","https://joinmastodon.org/"],
   ["signal","Signal's own site, run by the Signal Foundation, a nonprofit","https://signal.org/"],
   ["framasoft","Framasoft, the French nonprofit behind PeerTube and Mobilizon","https://framasoft.org/"]

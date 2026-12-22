@@ -7,6 +7,12 @@ stay private.
 Run from this repo's root:
     python tools/build_ai_pages.py "../Thinking Out Loud About AI.md"
 
+For a test build, add an output folder after the draft. The pages are written there and the
+live ones are left alone.
+
+It warns, without stopping, about em dashes and the words the workspace CLAUDE.md bans under
+"Writing". Some are deliberate quotes.
+
 The Introduction and a list of topics go on the main page. Every other section gets its own
 page in a folder named after it (Frankie, 12/11: "Let's do both", pages and subheadings).
 A line in the writing that starts with "#### " is a subheading. A section's "Last updated"
@@ -43,6 +49,11 @@ CSS = Path(__file__).with_name("ai_pages.css").read_text(encoding="utf-8")
 # The read-aloud audio: one file per written section, and a record of the words each one says.
 AUDIO_NAME = "read-aloud.mp3"
 FINGERPRINTS = Path(__file__).with_name("ai_audio.json")
+# From "Writing" in the workspace CLAUDE.md. A warning only.
+BANNED = re.compile(
+    r"\u2014|\b(?:landed|circling|sits|lives|carries|surfaces|points at|worth doing|worth measuring"
+    r"|costs almost nothing|genuinely|honestly|the right worry|this matters|rider|hinge question"
+    r"|not about [^.!?]{1,60}?, (?:it['\u2019]s|but) about)\b", re.I)
 
 
 def read_sections(draft_text):
@@ -62,6 +73,19 @@ def read_sections(draft_text):
             sources = [" ".join(item.split()) for item in re.split(r"^- ", listing, flags=re.M)[1:]]
         sections.append((title, paragraphs, sources))
     return sections
+
+
+def style_warnings(sections):
+    """One line for each em dash or banned word in the writing and the source lines."""
+    found = []
+    for title, paragraphs, sources in sections:
+        for where, texts in (("writing", paragraphs), ("sources", sources)):
+            for text in texts:
+                for m in BANNED.finditer(text):
+                    word = "an em dash" if m.group() == "\u2014" else f'"{m.group()}"'
+                    near = text[max(0, m.start() - 30) : m.end() + 30]
+                    found.append(f"WARNING: {word} in {title} ({where}): ...{near}...")
+    return found
 
 
 def slug(title):
@@ -95,15 +119,20 @@ def fingerprint(chunks):
     return hashlib.sha256(json.dumps(chunks).encode("utf-8")).hexdigest()
 
 
-def player_html(number, title, paragraphs):
+def player_html(number, title, paragraphs, out=HOME):
     """The "Listen to this section" player, or nothing when there's no audio to play."""
     folder = audio_folder(number, title)
     if not paragraphs:
         return ""
-    if not (folder / AUDIO_NAME).exists():
+    # A test build uses its own audio if it made some, and the live audio otherwise.
+    mine = out / folder.relative_to(HOME)
+    record = FINGERPRINTS
+    if out != HOME and (mine / AUDIO_NAME).exists():
+        record = out / FINGERPRINTS.name
+    elif not (folder / AUDIO_NAME).exists():
         print(f"WARNING: no audio for {title}. Run tools/build_ai_audio.py, then build again.")
         return ""
-    made = json.loads(FINGERPRINTS.read_text(encoding="utf-8")) if FINGERPRINTS.exists() else {}
+    made = json.loads(record.read_text(encoding="utf-8")) if record.exists() else {}
     mark = made.get(folder.as_posix(), "")
     if mark != fingerprint(spoken_chunks(title, paragraphs)):
         print(f"WARNING: the audio for {title} no longer matches the text. "
@@ -284,6 +313,10 @@ def contents_html(sections, here):
 
 def main():
     sections = read_sections(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    out = Path(sys.argv[2]) if len(sys.argv) > 2 else HOME
+    out.mkdir(parents=True, exist_ok=True)
+    for line in style_warnings(sections):
+        print(line)
     index = HOME / "index.html"
     old_index = index.read_text(encoding="utf-8") if index.exists() else ""
 
@@ -294,8 +327,8 @@ def main():
     for number, (title, words, sources) in enumerate(topics, 1):
         path = HOME / slug(title) / "index.html"
         old = (path.read_text(encoding="utf-8") if path.exists() else "") + old_index
-        body, _ = page_body(title, words, sources, old, player_html(number, title, words))
-        built.append((title, words, path, body))
+        body, _ = page_body(title, words, sources, old, player_html(number, title, words, out))
+        built.append((title, words, out / slug(title) / "index.html", body))
 
     for n, (title, words, path, body) in enumerate(built):
         # Previous and Next under every page (Frankie, 12/11). Before the first topic is the
@@ -327,7 +360,7 @@ def main():
         print(f"{'written' if words else 'empty':8} {title}")
 
     body, _ = page_body(intro_title, intro_words, intro_sources, old_index,
-                        player_html(0, intro_title, intro_words))
+                        player_html(0, intro_title, intro_words, out))
     inner = f"""    <header>
       <img class="pixel ai" src="../../icons/automation.png" alt="">
       <div>
@@ -347,7 +380,7 @@ def main():
   <script>
     if ([{names}].includes(location.hash.slice(1))) location.replace(location.hash.slice(1) + "/");
   </script>"""
-    index.write_text(render("Thinking Out Loud About AI",
+    (out / "index.html").write_text(render("Thinking Out Loud About AI",
                             "Frankie's developing view on the debate around AI.", 2, inner, extra),
                      encoding="utf-8")
     print(f"{'written':8} {intro_title} (main page)")
