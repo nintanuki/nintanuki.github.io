@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build an App With AI, Safely · Frankie's Projects</title>
+  <meta name="description" content="A plain-English security checklist for anyone building an app with AI: logins, network connections, payments and personal information.">
+  <!-- Unlisted: reachable by link, but search engines are asked to skip it. -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="/logo/logo-64.png">
+  <link rel="stylesheet" href="/shell.css">
+  <link rel="stylesheet" href="/guide.css">
+  <style>
+    /* Only what this page adds to guide.css: check boxes, the risk picker, and the sources. */
+    section { scroll-margin-top: 4rem; }
+    sup { line-height: 0; }
+    .checks { list-style: none; padding: 0 !important; }
+    .checks label, .picker label { display: flex; gap: 0.8rem; align-items: flex-start; cursor: pointer; padding: 0.35rem 0; }
+    .checks input, .picker input { flex: none; width: 1.3rem; height: 1.3rem; margin: 0.25rem 0 0; accent-color: var(--c); }
+    .checks input:checked + span { color: var(--muted); }
+    .picker { border: 2px solid var(--c); border-radius: 10px; padding: 0.8rem 1.1rem; margin: 1rem 0; }
+    .picker legend { font-weight: 700; padding: 0 0.4rem; }
+    .result { border-radius: 10px; padding: 1rem 1.2rem; background: #12151c; border: 2px solid var(--rc, var(--border)); }
+    .result b { color: var(--rc); font-size: 1.2rem; }
+    .result p { margin: 0.4rem 0 0; }
+    .ladder li:nth-child(1)::marker { color: var(--leaf); }
+    .ladder li:nth-child(2)::marker { color: var(--sun); }
+    .ladder li:nth-child(n+3)::marker { color: var(--coral); }
+    .ladder li::marker { font-weight: 800; }
+    .sources { font-size: 1rem; overflow-wrap: anywhere; }
+    .clear { font: inherit; background: none; color: var(--sky); border: 0; text-decoration: underline; cursor: pointer; }
+  </style>
+</head>
+<body>
+<script src="/shell.js"></script>
+<main>
+
+<header class="hero">
+  <h1>Build an App With AI, Safely</h1>
+  <p class="sub">A plain-English security checklist for people who don't write code.</p>
+  <p class="note">You can build a real app just by describing it. This page helps you protect the people who use it.</p>
+  <p class="checked">Last checked December 2026. This is a starting point, not legal advice or a guarantee that an app is safe.</p>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <h2>What's inside</h2>
+  <ol>
+    <li><a href="#why" data-sec="why" style="--c:var(--coral)"><span class="dot">1</span><span>Why a working app can still be unsafe</span></a></li>
+    <li><a href="#risk" data-sec="risk" style="--c:var(--teal)"><span class="dot">2</span><span>How careful does your app need to be?</span></a></li>
+    <li><a href="#less" data-sec="less" style="--c:var(--leaf)"><span class="dot">3</span><span>The easiest fix: leave it out</span></a></li>
+    <li><a href="#net" data-sec="net" style="--c:var(--sky)"><span class="dot">4</span><span>Network connections and outside services</span></a></li>
+    <li><a href="#login" data-sec="login" style="--c:var(--grape)"><span class="dot">5</span><span>User logins</span></a></li>
+    <li><a href="#money" data-sec="money" style="--c:var(--sun)"><span class="dot">6</span><span>Payments and bank accounts</span></a></li>
+    <li><a href="#data" data-sec="data" style="--c:var(--coral)"><span class="dot">7</span><span>Personal and sensitive information</span></a></li>
+    <li><a href="#run" data-sec="run" style="--c:var(--teal)"><span class="dot">8</span><span>Where your app runs</span></a></li>
+    <li><a href="#ask" data-sec="ask" style="--c:var(--grape)"><span class="dot">9</span><span>What to ask your AI</span></a></li>
+    <li><a href="#launch" data-sec="launch" style="--c:var(--leaf)"><span class="dot">10</span><span>Before you share it</span></a></li>
+    <li><a href="#words" data-sec="words" style="--c:var(--sky)"><span class="dot">11</span><span>Word list</span></a></li>
+    <li><a href="#sources" data-sec="sources" style="--c:var(--sun)"><span class="dot">12</span><span>Sources</span></a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<section class="ch" id="why" style="--c:var(--coral); --cs:var(--coral-soft)">
+  <div class="ch-head"><span class="num">1</span><h2>Why a working app can still be unsafe</h2></div>
+  <p class="lead">AI can build you an app that works perfectly and still leaks everything in it. Nothing on the screen will tell you.</p>
+  <ul>
+    <li><strong>It happens a lot.</strong> In 2026, the security firm RedAccess looked at thousands of apps made with AI building tools. It reported that about 5,000 had almost no security or login protection. Some exposed medical and financial information.<sup><a href="#src1">[1]</a></sup></li>
+    <li><strong>AI makes security mistakes.</strong> Veracode tested code from more than 100 AI models in 2025, and 45% of the samples failed its security tests.<sup><a href="#src2">[2]</a></sup></li>
+    <li><strong>One backwards line can expose everyone.</strong> In 2026, a researcher reported that an AI-built exam app blocked people who were logged in and let strangers in. The researcher counted 18,697 exposed user records.<sup><a href="#src3">[3]</a></sup></li>
+  </ul>
+  <p>Professional programmers make these mistakes too. The difference is that they know what to look for, and this guide gives you a list. The UK's National Cyber Security Centre says the risk comes from "not applying the right safeguards when the stakes are high."<sup><a href="#src4">[4]</a></sup></p>
+  <div class="box warn">
+    <span class="label">You are responsible for what you publish</span>
+    <p>AI can write the app, explain it and help you test it. It can't promise that the app is safe, and it can't take the blame if other people's information gets out.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="ch" id="risk" style="--c:var(--teal); --cs:var(--teal-soft)">
+  <div class="ch-head"><span class="num">2</span><h2>How careful does your app need to be?</h2></div>
+  <p class="lead">A game on your own computer needs very little of this. An app that touches strangers' money needs all of it.</p>
+  <fieldset class="picker" id="picker">
+    <legend>Check everything that's true about your app, or will be:</legend>
+    <label><input type="checkbox" value="net" data-go="net run"><span>It connects to the internet or to another service</span></label>
+    <label><input type="checkbox" value="share" data-go="net data run"><span>Other people will use it</span></label>
+    <label><input type="checkbox" value="login" data-go="login data run"><span>People make accounts or log in</span></label>
+    <label><input type="checkbox" value="personal" data-go="data login run"><span>It stores names, emails, photos, locations or messages</span></label>
+    <label><input type="checkbox" value="sensitive" data-go="data login run"><span>It handles health, legal, school, work or ID information</span></label>
+    <label><input type="checkbox" value="kids" data-go="data"><span>Children might use it</span></label>
+    <label><input type="checkbox" value="buy" data-go="money"><span>People can buy something</span></label>
+    <label><input type="checkbox" value="bank" data-go="money login data run"><span>It connects to bank accounts or can move money</span></label>
+  </fieldset>
+  <div class="result" id="result" aria-live="polite">Check a box to see what your app needs.</div>
+</section>
+
+<!-- 3 -->
+<section class="ch" id="less" style="--c:var(--leaf); --cs:var(--leaf-soft)">
+  <div class="ch-head"><span class="num">3</span><h2>The easiest fix: leave it out</h2></div>
+  <p class="lead">Every feature you skip is one you never have to protect. The FTC says it this way: "No one can steal what you don't have."<sup><a href="#src5">[5]</a></sup></p>
+  <p>Ask these before you build anything else:</p>
+  <ul class="checks">
+    <li><label><input type="checkbox" id="less-1"><span><strong>Does it need accounts?</strong> Many apps work fine without anyone logging in.</span></label></li>
+    <li><label><input type="checkbox" id="less-2"><span><strong>Does it need the internet?</strong> If it can run on one device and save its data there, most of this guide goes away.</span></label></li>
+    <li><label><input type="checkbox" id="less-3"><span><strong>Does it need to take payments?</strong> It might be able to send people to a store's own website to buy.</span></label></li>
+    <li><label><input type="checkbox" id="less-4"><span><strong>Does it need every piece of information it asks for?</strong> Drop the birthday, phone number or address if nothing uses it.</span></label></li>
+    <li><label><input type="checkbox" id="less-5"><span><strong>Does it need to keep that information?</strong> If it only needs a photo for a moment, it can use the photo and delete it.</span></label></li>
+  </ul>
+</section>
+
+<!-- 4 -->
+<section class="ch" id="net" style="--c:var(--sky); --cs:var(--sky-soft)">
+  <div class="ch-head"><span class="num">4</span><h2>Network connections and outside services</h2></div>
+  <p class="lead">Once your app is online, strangers can send it anything, including things your screens would never allow.</p>
+  <ul class="checks">
+    <li><label><input type="checkbox" id="net-1"><span><strong>All traffic uses HTTPS.</strong> This encrypts information while it travels, so nobody along the way can read it.</span></label></li>
+    <li><label><input type="checkbox" id="net-2"><span><strong>Secret keys stay on the server.</strong> A key is a password that lets your app use another service, such as maps or AI. Anyone can dig a key out of a web page or phone app. Keep keys out of the code and out of GitHub too.</span></label></li>
+    <li><label><input type="checkbox" id="net-3"><span><strong>The server checks everything it receives.</strong> Checks on the screen are easy to skip. The server has to check again, or an attacker can slip in commands. "SQL injection" and "cross-site scripting" are two common versions.</span></label></li>
+    <li><label><input type="checkbox" id="net-4"><span><strong>Every request is checked for permission.</strong> Hiding a button doesn't protect what the button does.</span></label></li>
+    <li><label><input type="checkbox" id="net-5"><span><strong>There are limits.</strong> Cap how often someone can log in, upload, or use a service you pay for.</span></label></li>
+    <li><label><input type="checkbox" id="net-6"><span><strong>Each service gets the least access it needs.</strong> If it only has to read a calendar, don't let it delete events.</span></label></li>
+    <li><label><input type="checkbox" id="net-7"><span><strong>Uploads are restricted.</strong> Limit the type and size of files people can send.</span></label></li>
+    <li><label><input type="checkbox" id="net-8"><span><strong>Outside code is real and up to date.</strong> Apps use packages written by other people. AI sometimes makes up package names, and criminals register those names with harmful code inside.<sup><a href="#src6">[6]</a></sup> Confirm that each one is real before installing it.</span></label></li>
+    <li><label><input type="checkbox" id="net-9"><span><strong>Error messages don't give away details.</strong> Users should see "Something went wrong," not the inside of your database.</span></label></li>
+  </ul>
+</section>
+
+<!-- 5 -->
+<section class="ch" id="login" style="--c:var(--grape); --cs:var(--grape-soft)">
+  <div class="ch-head"><span class="num">5</span><h2>User logins</h2></div>
+  <p class="lead">A login answers "Who are you?" The app also has to answer "What are you allowed to see?" Many leaks happen at the second question.</p>
+  <p>Security people call the first one <strong>authentication</strong> and the second one <strong>authorization</strong>. Two-factor login helps with the first and does nothing for the second. Failures of the second kind, called "broken access control," are number 1 on the OWASP Top 10, a widely used list of web app security risks.<sup><a href="#src7">[7]</a></sup></p>
+  <ul class="checks">
+    <li><label><input type="checkbox" id="login-1"><span><strong>Use a login service that already exists.</strong> Don't have AI invent one. Signing in with Google or Apple also means you never hold a password.</span></label></li>
+    <li><label><input type="checkbox" id="login-2"><span><strong>Never store readable passwords.</strong> If you must store them, they should be "hashed," which scrambles them one way so they can't be turned back.<sup><a href="#src8">[8]</a></sup></span></label></li>
+    <li><label><input type="checkbox" id="login-3"><span><strong>One user can't reach another user's data.</strong> Test this one yourself. The steps are below.</span></label></li>
+    <li><label><input type="checkbox" id="login-4"><span><strong>Two-factor login is available.</strong> Require it for your own admin account.</span></label></li>
+    <li><label><input type="checkbox" id="login-5"><span><strong>Admin tools are locked down.</strong> Regular users can't open them, even if they guess the address.</span></label></li>
+    <li><label><input type="checkbox" id="login-6"><span><strong>Logins expire, and logging out really logs you out.</strong> This protects people on shared or lost devices.</span></label></li>
+    <li><label><input type="checkbox" id="login-7"><span><strong>Password resets are safe.</strong> A weak reset lets an attacker walk around a strong password.</span></label></li>
+  </ul>
+  <div class="box soft">
+    <span class="label">The two-account test</span>
+    <ol>
+      <li>Make two test accounts, A and B, and put something private in B.</li>
+      <li>Log in as A and try to open B's page by changing the address or ID number.</li>
+      <li>Log out completely and try again.</li>
+      <li>Ask your AI to try the same thing by sending requests straight to the server.</li>
+    </ol>
+    <p>If B's information shows up at any step, stop and fix it before anyone else uses the app.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="ch" id="money" style="--c:var(--sun); --cs:var(--sun-soft)">
+  <div class="ch-head"><span class="num">6</span><h2>Payments and bank accounts</h2></div>
+  <p class="lead">Let a company that already does this for a living handle the money. Your app should never see a card number or a bank password.</p>
+  <h3>Safest to riskiest</h3>
+  <ol class="ladder">
+    <li><strong>Link to a store.</strong> The store takes the payment, and your app never touches it.</li>
+    <li><strong>Use a hosted checkout page.</strong> A company like Stripe shows the payment page, and card numbers stay off your servers.<sup><a href="#src9">[9]</a></sup> You still have some rules to follow.</li>
+    <li><strong>Connect to bank accounts through a provider.</strong> Plaid is one example. It says it doesn't share bank usernames and passwords with the apps that use it.<sup><a href="#src10">[10]</a></sup> Your app still holds a token that can open that data, so the token needs strong protection.</li>
+    <li><strong>Move people's money.</strong> Don't launch this without professionals, both for security and for the law.</li>
+  </ol>
+  <ul class="checks">
+    <li><label><input type="checkbox" id="money-1"><span><strong>No card numbers, security codes or bank logins are stored.</strong> That includes logs, screenshots, spreadsheets and emails.</span></label></li>
+    <li><label><input type="checkbox" id="money-2"><span><strong>People confirm every purchase.</strong> They see exactly what they're buying and the full price first. The app never buys anything silently.</span></label></li>
+    <li><label><input type="checkbox" id="money-3"><span><strong>The server sets the price.</strong> If the price comes from the user's screen, the user can change it.</span></label></li>
+    <li><label><input type="checkbox" id="money-4"><span><strong>Bank connections ask for the least access.</strong> Reading a balance and moving money are very different permissions.</span></label></li>
+    <li><label><input type="checkbox" id="money-5"><span><strong>Financial tokens stay on the server.</strong> They should be encrypted, and never shown on a page or written to a log.</span></label></li>
+    <li><label><input type="checkbox" id="money-6"><span><strong>People can disconnect their account.</strong> Test that the old connection really stops working.</span></label></li>
+    <li><label><input type="checkbox" id="money-7"><span><strong>Refunds, cancellations and failed payments work.</strong> Practice with the payment company's test mode, never a real card.</span></label></li>
+  </ul>
+  <div class="box warn">
+    <span class="label">Get a professional for this one</span>
+    <p>If your app connects to bank accounts or moves money, an AI review isn't enough. Have a security professional test it, and ask a lawyer which rules apply. Some businesses that handle financial information fall under the FTC's Safeguards Rule.<sup><a href="#src11">[11]</a></sup></p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="ch" id="data" style="--c:var(--coral); --cs:var(--coral-soft)">
+  <div class="ch-head"><span class="num">7</span><h2>Personal and sensitive information</h2></div>
+  <p class="lead">Treat other people's information as something you borrowed.</p>
+  <ul class="checks">
+    <li><label><input type="checkbox" id="data-1"><span><strong>Know what you have.</strong> List every piece of information, where it's stored, and who can see it.</span></label></li>
+    <li><label><input type="checkbox" id="data-2"><span><strong>It's encrypted where it's stored.</strong> Backups too. This helps if storage is stolen, but it doesn't stop an app that shows data to the wrong person.</span></label></li>
+    <li><label><input type="checkbox" id="data-3"><span><strong>Photos are handled with care.</strong> A photo can show the inside of a home, and the file can include the location. Remove the location and limit who can see it.</span></label></li>
+    <li><label><input type="checkbox" id="data-4"><span><strong>Old information gets deleted.</strong> Decide how long you need it. Let people delete their account and everything in it.</span></label></li>
+    <li><label><input type="checkbox" id="data-5"><span><strong>Logs stay clean.</strong> No passwords, tokens or personal details in the app's activity records.</span></label></li>
+    <li><label><input type="checkbox" id="data-6"><span><strong>You know what goes to AI services.</strong> If your app sends user information to an AI company, tell people, and send as little as possible.</span></label></li>
+    <li><label><input type="checkbox" id="data-7"><span><strong>You build and test with fake data.</strong> Don't paste real customer information into an AI chat.</span></label></li>
+    <li><label><input type="checkbox" id="data-8"><span><strong>There's an honest privacy policy.</strong> Say what you collect, why, and who you share it with.</span></label></li>
+  </ul>
+  <div class="box warn">
+    <span class="label">Some information has its own laws</span>
+    <p>Health, school and financial records can have special rules, and so does information from children under 13.<sup><a href="#src12">[12]</a></sup> Every US state also has a law about notifying people after certain data breaches.<sup><a href="#src13">[13]</a></sup> Other countries have their own rules. Find out which ones apply before you launch.</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="ch" id="run" style="--c:var(--teal); --cs:var(--teal-soft)">
+  <div class="ch-head"><span class="num">8</span><h2>Where your app runs</h2></div>
+  <p class="lead">Good code can still leak if the database behind it is left open.</p>
+  <ul class="checks">
+    <li><label><input type="checkbox" id="run-1"><span><strong>The database and file storage aren't public.</strong> Check the settings yourself. Don't assume the defaults are safe.</span></label></li>
+    <li><label><input type="checkbox" id="run-2"><span><strong>Your own accounts are protected.</strong> Use two-factor login on your hosting, database, GitHub and email accounts.</span></label></li>
+    <li><label><input type="checkbox" id="run-3"><span><strong>The test version is separate from the real one.</strong> Experiments should never touch real people's information.</span></label></li>
+    <li><label><input type="checkbox" id="run-4"><span><strong>There are backups, and you've restored one.</strong> You don't know that a backup works until you've tried it.</span></label></li>
+    <li><label><input type="checkbox" id="run-5"><span><strong>Spending alerts and limits are on.</strong> Abuse can run up a large bill overnight.</span></label></li>
+    <li><label><input type="checkbox" id="run-6"><span><strong>You'd notice a problem.</strong> Set alerts for strange activity, like hundreds of failed logins.</span></label></li>
+    <li><label><input type="checkbox" id="run-7"><span><strong>Updates get installed.</strong> Old code collects known holes. Someone has to keep doing this for as long as the app is up.</span></label></li>
+    <li><label><input type="checkbox" id="run-8"><span><strong>You have an off switch.</strong> Know how to take the app down, replace its keys, and contact your users.</span></label></li>
+  </ul>
+</section>
+
+<!-- 9 -->
+<section class="ch" id="ask" style="--c:var(--grape); --cs:var(--grape-soft)">
+  <div class="ch-head"><span class="num">9</span><h2>What to ask your AI</h2></div>
+  <p class="lead">Asking "Is my app secure?" usually gets you a comforting answer. These prompts ask for proof.</p>
+  <p>Use them in order, with a tool that can open your project's files, such as Claude Code. Start a new chat for the third one, so the AI isn't grading its own conversation.</p>
+  <div class="prompt">
+    <p class="ptitle">1. Explain my app</p>
+    <p class="ptext">I'm building this app with AI and I'm not a programmer. Look at the actual project and explain in plain English:
+- what the app does and what parts it's made of
+- what information it collects, where that is stored, and who can see it
+- which outside services it connects to and what each one can do
+- whether it handles logins, payments, bank connections or other sensitive data
+- where it runs and what security is actually in place
+
+Tell me what we could remove or stop collecting. Say clearly what you confirmed in the project, what you're assuming, and what you can't see. Don't change anything yet.</p>
+    <button class="copy" type="button">Copy</button>
+  </div>
+  <div class="prompt">
+    <p class="ptitle">2. Think like an attacker</p>
+    <p class="ptext">Act as a security expert and make a threat model for this app, based on how it's really built. In plain English, tell me what is worth protecting, who might attack it, how they would do it, and what would happen if it worked.
+
+Include logins, one user reaching another user's data, network connections, outside services, payments, hosting settings, and ways someone could misuse normal features. Rate each risk Critical, High, Medium or Low. Tell me which ones must be fixed before real people use the app, and which ones code alone can't fix.
+
+Don't assume it's safe because it has a login, encryption or a well-known host. Don't change anything yet.</p>
+    <button class="copy" type="button">Copy</button>
+  </div>
+  <div class="prompt">
+    <p class="ptitle">3. Do a security review</p>
+    <p class="ptext">Do a full security review of this app. Look at the real code, settings, database rules and packages, not just the documentation. Compare it to the OWASP Top 10 and the OWASP API Security Top 10.
+
+Check for: users reaching each other's data, access without logging in, exposed keys or passwords, public databases or file storage, unsafe input, unsafe uploads, missing limits, outdated or fake packages, sensitive data in logs, photos that keep their location, and unsafe payment or bank connections.
+
+For each problem, show me the evidence, explain in plain English what could happen, rate how serious it is, and suggest a fix. Separate what you tested, what you only suspect, and what you couldn't check. Don't tell me the app is secure just because you found nothing.
+
+Don't change anything yet. End by asking me which problem to fix first.</p>
+    <button class="copy" type="button">Copy</button>
+  </div>
+  <div class="prompt">
+    <p class="ptitle">4. Fix one thing and prove it</p>
+    <p class="ptext">Fix the problem we just agreed on, and only that one. Then write a test that fails without the fix and passes with it. Run it and show me the result. Check that nothing else broke, and tell me anything you couldn't test.</p>
+    <button class="copy" type="button">Copy</button>
+  </div>
+  <div class="box tip">
+    <span class="label">If you don't understand an answer</span>
+    <p>Type: <em>"Explain that like I've never built an app before. What could a stranger actually do?"</em> Keep asking until it makes sense.</p>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="ch" id="launch" style="--c:var(--leaf); --cs:var(--leaf-soft)">
+  <div class="ch-head"><span class="num">10</span><h2>Before you share it</h2></div>
+  <p class="lead">Let real people in slowly.</p>
+  <ol>
+    <li><strong>Build it with fake data.</strong> Use made-up people and test payments. Experiment as much as you like.</li>
+    <li><strong>Work through this page.</strong> Run the prompts, fix the problems, and do the two-account test.</li>
+    <li><strong>Get a human review if the stakes are high.</strong> That means bank accounts, moving money, health information, children, or a lot of personal data. Hire someone with experience securing web apps.</li>
+    <li><strong>Start with a few people.</strong> Tell them it's a test, and watch for problems.</li>
+    <li><strong>Keep checking.</strong> Run the review again after every big change. A fix in one place can break another.</li>
+  </ol>
+  <div class="box warn">
+    <span class="label">Don't launch yet if</span>
+    <ul>
+      <li>a Critical or High problem is still open</li>
+      <li>one user can see another user's information</li>
+      <li>you can't say where people's information is stored</li>
+      <li>you don't know how to turn the app off</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="ch" id="words" style="--c:var(--sky); --cs:var(--sky-soft)">
+  <div class="ch-head"><span class="num">11</span><h2>Word list</h2></div>
+  <dl class="gloss">
+    <dt>API</dt><dd>The way one program asks another for something, like your app asking a weather service for the forecast.</dd>
+    <dt>Database</dt><dd>Where an app stores its information.</dd>
+    <dt>Encryption</dt><dd>Scrambling information so that only someone with the key can read it.</dd>
+    <dt>Hashing</dt><dd>Scrambling something one way, so it can be checked but not turned back. Used for passwords.</dd>
+    <dt>Key or token</dt><dd>A long password that programs use with each other. Whoever has it can use it.</dd>
+    <dt>Package</dt><dd>Code someone else wrote that your app uses. Also called a library or a dependency.</dd>
+    <dt>Rate limit</dt><dd>A cap on how many times someone can do something in a set time.</dd>
+    <dt>Server</dt><dd>The computer that runs the part of your app that users can't see.</dd>
+    <dt>Vibe coding</dt><dd>Building software by telling AI what you want, usually without reading the code.</dd>
+  </dl>
+</section>
+
+<!-- 12 -->
+<section class="ch" id="sources" style="--c:var(--sun); --cs:var(--sun-soft)">
+  <div class="ch-head"><span class="num">12</span><h2>Sources</h2></div>
+  <ol class="sources">
+    <li id="src1"><a href="https://futurism.com/artificial-intelligence/vibe-coded-apps-spilling-personal-information">Futurism, May 10, 2026, reporting on RedAccess research</a></li>
+    <li id="src2"><a href="https://www.veracode.com/blog/genai-code-security-report/">Veracode, July 30, 2025, on its 2025 GenAI Code Security Report. Veracode sells security products.</a></li>
+    <li id="src3"><a href="https://vibegraveyard.ai/story/lovable-showcased-edtech-app-18k-users-exposed/">Vibe Graveyard, February 28, 2026, summarizing The Register and researcher Taimur Khan. The counts are the researcher's. Lovable, which hosted the app, said it acted within minutes of getting a proper report and that some of the code wasn't made by its tool.</a></li>
+    <li id="src4"><a href="https://www.ncsc.gov.uk/blogs/the-vibe-coding-spectrum-approach-to-ai-assisted-software-development">UK National Cyber Security Centre, June 18, 2026, The "vibe coding spectrum" approach</a></li>
+    <li id="src5"><a href="https://www.ftc.gov/business-guidance/resources/start-security-guide-business">Federal Trade Commission, Start with Security: A Guide for Business</a></li>
+    <li id="src6"><a href="https://www.cyber.gc.ca/en/guidance/managing-security-risks-vibe-coding-itsm60043">Canadian Centre for Cyber Security, October 29, 2026, Managing security risks in vibe coding</a></li>
+    <li id="src7"><a href="https://top10.owasp.org/2025/">OWASP Top 10, 2025 edition</a></li>
+    <li id="src8"><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP, Password Storage Cheat Sheet</a></li>
+    <li id="src9"><a href="https://stripe.com/resources/more/which-pci-saq-does-your-business-need">Stripe, guide to payment card security questionnaires</a></li>
+    <li id="src10"><a href="https://plaid.com/how-it-works-for-consumers/">Plaid, How it works for consumers</a></li>
+    <li id="src11"><a href="https://www.ftc.gov/business-guidance/resources/ftc-safeguards-rule-what-your-business-needs-know">Federal Trade Commission, Safeguards Rule: What Your Business Needs to Know</a></li>
+    <li id="src12"><a href="https://www.law.cornell.edu/cfr/text/16/312.2">Children's Online Privacy Protection Rule (COPPA), definitions, 16 CFR 312.2</a></li>
+    <li id="src13"><a href="https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business">Federal Trade Commission, Data Breach Response: A Guide for Business</a></li>
+  </ol>
+  <p>For more technical detail, see OWASP's <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html">Secure Coding with AI Cheat Sheet</a>.</p>
+</section>
+
+<p class="other"><span id="progress"></span> Your check marks are saved only in this browser.
+<button class="clear" id="clear" type="button">Clear them</button></p>
+
+</main>
+<script src="/guide.js"></script>
+<script>
+  // Remember the check marks in this browser. Nothing is sent anywhere.
+  const KEY = "build-apps-safely";
+  const boxes = document.querySelectorAll(".checks input");
+  const picks = document.querySelectorAll("#picker input");
+  const result = document.getElementById("result");
+
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { /* start empty */ }
+  boxes.forEach((box) => { box.checked = saved.includes(box.id); });
+  picks.forEach((box) => { box.checked = saved.includes(box.value); });
+
+  // Which answers put an app in the red or yellow level. Anything else is green.
+  const RED = ["bank", "sensitive", "kids"];
+  const YELLOW = ["share", "login", "personal", "buy"];
+  const LEVELS = {
+    red: ["--coral", "High stakes", "Work through every section below, and have a security professional review the app before real people use it."],
+    yellow: ["--sun", "Be careful", "Finish the sections below and the two-account test, if you have logins, before you share it."],
+    green: ["--leaf", "Low stakes", "Go ahead and experiment. Check the sections below, and come back if you add anything."],
+  };
+
+  function update() {
+    const on = [...picks].filter((box) => box.checked);
+    const values = on.map((box) => box.value);
+    const done = [...boxes].filter((box) => box.checked);
+    document.getElementById("progress").textContent = `${done.length} of ${boxes.length} items checked.`;
+    try { localStorage.setItem(KEY, JSON.stringify(values.concat(done.map((box) => box.id)))); } catch (e) { /* not saved */ }
+
+    if (!on.length) {
+      result.style.removeProperty("--rc");
+      result.textContent = "Check a box to see what your app needs.";
+      return;
+    }
+    const level = values.some((v) => RED.includes(v)) ? "red" : values.some((v) => YELLOW.includes(v)) ? "yellow" : "green";
+    const [color, name, advice] = LEVELS[level];
+    // Everyone starts with "leave it out" and ends with the prompts and the launch steps.
+    const wanted = new Set(["less", "ask", "launch"]);
+    on.forEach((box) => box.dataset.go.split(" ").forEach((id) => wanted.add(id)));
+    if (level === "red") ["net", "login", "money", "data", "run"].forEach((id) => wanted.add(id));
+    const links = [...document.querySelectorAll(".toc a")].filter((a) => wanted.has(a.dataset.sec))
+      .map((a) => `<li><a href="${a.getAttribute("href")}">${a.lastElementChild.textContent}</a></li>`);
+    result.style.setProperty("--rc", `var(${color})`);
+    result.innerHTML = `<b>${name}</b><p>${advice}</p><ul>${links.join("")}</ul>`;
+  }
+
+  document.querySelectorAll(".checks input, #picker input").forEach((box) => box.addEventListener("change", update));
+  document.getElementById("clear").addEventListener("click", () => {
+    document.querySelectorAll(".checks input, #picker input").forEach((box) => { box.checked = false; });
+    update();
+  });
+  update();
+</script>
+<script src="/sky.js"></script>
+</body>
+</html>
