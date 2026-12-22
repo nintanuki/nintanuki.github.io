@@ -84,7 +84,7 @@
   <div class="ch-head"><span class="num">1</span><h2>Why a working app can still be unsafe</h2></div>
   <p class="lead">AI can build you an app that works perfectly and still leaks everything in it. Nothing on the screen will tell you.</p>
   <ul>
-    <li><strong>It happens a lot.</strong> In 2026, the security firm RedAccess looked at thousands of apps made with AI building tools. It reported that about 5,000 had almost no security or login protection. Some exposed medical and financial information.<sup><a href="#src7">[7]</a></sup></li>
+    <li><strong>It happens a lot.</strong> In 2026, the security firm RedAccess looked at thousands of apps made with AI building tools. It reported that more than 5,000 had almost no security or login protection, and close to 2,000 of those seemed to reveal private data. Medical and financial information was among it.<sup><a href="#src7">[7]</a></sup></li>
     <li><strong>AI makes security mistakes.</strong> Veracode tested code from more than 100 AI models in 2025, and 45% of the samples failed its security tests.<sup><a href="#src8">[8]</a></sup></li>
     <li><strong>One backwards line can expose everyone.</strong> In 2026, a researcher reported that an AI-built exam app blocked people who were logged in and let strangers in. The researcher counted 18,697 exposed user records.<sup><a href="#src9">[9]</a></sup></li>
   </ul>
@@ -291,6 +291,10 @@ Don't change anything yet. End by asking me which problem to fix first.</p>
     <li><strong>Start with a few people.</strong> Tell them it's a test, and watch for problems.</li>
     <li><strong>Keep checking.</strong> Run the review again after every big change. A fix in one place can break another.</li>
   </ol>
+  <div class="box soft">
+    <span class="label">Security isn't a one-time checklist</span>
+    <p>If the app is online, someone has to keep taking care of it. If nobody will, take it down and delete the information it holds.</p>
+  </div>
   <div class="box warn">
     <span class="label">Don't launch yet if</span>
     <ul>
@@ -328,9 +332,9 @@ Don't change anything yet. End by asking me which problem to fix first.</p>
     <li id="src4"><a href="https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/">OWASP Top 10, 2025 edition, Broken Access Control</a></li>
     <li id="src5"><a href="https://www.ncsc.gov.uk/blogs/the-vibe-coding-spectrum-approach-to-ai-assisted-software-development">UK National Cyber Security Centre, June 18, 2026, The "vibe coding spectrum" approach</a></li>
     <li id="src6"><a href="https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business">Federal Trade Commission, Data Breach Response: A Guide for Business</a></li>
-    <li id="src7"><a href="https://futurism.com/artificial-intelligence/vibe-coded-apps-spilling-personal-information">Futurism, May 10, 2026, reporting on RedAccess research</a></li>
+    <li id="src7">Research by RedAccess, reported by WIRED in May 2026. The numbers are from <a href="https://yro.slashdot.org/story/26/05/08/1731257/thousands-of-vibe-coded-apps-expose-corporate-and-personal-data-on-the-open-web">Slashdot's excerpt of the WIRED story</a>, May 8, 2026. See also <a href="https://futurism.com/artificial-intelligence/vibe-coded-apps-spilling-personal-information">Futurism</a>, May 10, 2026, where Lovable says setting up an app is the creator's responsibility.</li>
     <li id="src8"><a href="https://www.veracode.com/blog/genai-code-security-report/">Veracode, July 30, 2025, on its 2025 GenAI Code Security Report. Veracode sells security products.</a></li>
-    <li id="src9"><a href="https://vibegraveyard.ai/story/lovable-showcased-edtech-app-18k-users-exposed/">Vibe Graveyard, February 28, 2026, summarizing The Register and researcher Taimur Khan. The counts are the researcher's. Lovable, which hosted the app, said it acted within minutes of getting a proper report and that some of the code wasn't made by its tool.</a></li>
+    <li id="src9">Taimur Khan, the researcher, February 26, 2026, <a href="https://www.linkedin.com/pulse/lovable-more-like-hackable-taimur-khan-cewdf/">Lovable? More Like Hackable</a>. The counts are Khan's own. Lovable, which hosted the app, said it acted within minutes of getting a proper report and that some of the code wasn't made by its tool, according to <a href="https://vibegraveyard.ai/story/lovable-showcased-edtech-app-18k-users-exposed/">Vibe Graveyard's summary</a>, February 28, 2026.</li>
     <li id="src10"><a href="https://www.ftc.gov/business-guidance/resources/start-security-guide-business">Federal Trade Commission, Start with Security: A Guide for Business</a></li>
     <li id="src11"><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html">OWASP, Secrets Management Cheat Sheet</a></li>
     <li id="src12"><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html">OWASP, Secure Coding with AI Cheat Sheet</a></li>
@@ -365,7 +369,7 @@ Don't change anything yet. End by asking me which problem to fix first.</p>
   const RED = ["bank", "sensitive", "kids"];
   const YELLOW = ["share", "login", "personal", "buy"];
   const LEVELS = {
-    red: ["--coral", "High stakes", "Work through every section below, and have a security professional review the app before real people use it."],
+    red: ["--coral", "High stakes", "Work through every section below, and have a security professional review the app before real people use it. Passing an AI review doesn't certify that an app is safe."],
     yellow: ["--sun", "Be careful", "Finish the sections below and the two-account test, if you have logins, before you share it."],
     green: ["--leaf", "Low stakes", "Go ahead and experiment. Check the sections below, and come back if you add anything."],
   };
@@ -388,10 +392,13 @@ Don't change anything yet. End by asking me which problem to fix first.</p>
     const wanted = new Set(["less", "ask", "launch"]);
     on.forEach((box) => box.dataset.go.split(" ").forEach((id) => wanted.add(id)));
     if (level === "red") ["net", "login", "money", "data", "run"].forEach((id) => wanted.add(id));
+    // Bank accounts get their own warning, right where the box was checked.
+    const bank = values.includes("bank")
+      ? "<p><strong>Your app touches bank accounts or moves money, so don't open it to real people based only on an AI review.</strong></p>" : "";
     const links = [...document.querySelectorAll(".toc a")].filter((a) => wanted.has(a.dataset.sec))
       .map((a) => `<li><a href="${a.getAttribute("href")}">${a.lastElementChild.textContent}</a></li>`);
     result.style.setProperty("--rc", `var(${color})`);
-    result.innerHTML = `<b>${name}</b><p>${advice}</p><ul>${links.join("")}</ul>`;
+    result.innerHTML = `<b>${name}</b><p>${advice}</p>${bank}<ul>${links.join("")}</ul>`;
   }
 
   document.querySelectorAll(".checks input, #picker input").forEach((box) => box.addEventListener("change", update));
