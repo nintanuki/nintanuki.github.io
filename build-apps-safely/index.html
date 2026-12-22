@@ -11,8 +11,19 @@
   <link rel="stylesheet" href="/shell.css">
   <link rel="stylesheet" href="/guide.css">
   <style>
-    /* Only what this page adds to guide.css: check boxes, the risk picker, and the sources. */
+    /* Only what this page adds to guide.css: the intro, check boxes, the risk picker, and the sources. */
     section { scroll-margin-top: 4rem; }
+    /* The top gets a solid card too, so stars and clouds never run behind the words (Frankie, 12/22). */
+    .hero { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem; margin-bottom: 2rem; }
+    .hero h1, .hero .sub, .hero .note, .hero .checked { text-shadow: none; }
+    .hero .sub, .hero .note, .hero .checked { color: var(--text); max-width: none; }
+    .hero .sub { margin-bottom: 0.8rem; }
+    .hero .note { margin: 0; }
+    .hero .checked { margin-top: 0.8rem; }
+    .other { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 0.8rem 1.4rem; color: var(--text); }
+    .intro { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem 1.4rem; margin-bottom: 2rem; }
+    .intro h2 { font-size: 1.3rem; }
+    .intro p { margin: 0.6rem 0 0; }
     sup { line-height: 0; }
     .checks { list-style: none; padding: 0 !important; }
     .checks label, .picker label { display: flex; gap: 0.8rem; align-items: flex-start; cursor: pointer; padding: 0.35rem 0; }
@@ -41,6 +52,11 @@
   <p class="note">You can build a real app just by describing it. This page helps you protect the people who use it.</p>
   <p class="checked">Last checked December 2026. This is a starting point, not legal advice or a guarantee that an app is safe.</p>
 </header>
+
+<section class="intro">
+  <h2>What is vibe coding?</h2>
+  <p>Vibe coding means describing the app you want and letting AI write the code, usually without reading that code yourself. It has opened software to people who were shut out of it before. Someone with a good idea no longer needs years of training or the money to hire a developer. The concern is that AI can also build logins, databases and payments for people who don't know how those things fail. Supporters and critics are both describing something real, and how much it matters depends on the app. A mistake in a personal recipe app is an annoyance. A mistake in an app that holds other people's bank information can hurt them.</p>
+</section>
 
 <nav class="toc" aria-label="Contents">
   <h2>What's inside</h2>
