@@ -10,14 +10,14 @@
 <style>
   /* Starfleet panel look. Gold is Data's; each starter button keeps its own color. */
   :root {
-    --chip: #fdf6e6; --card: #fffdf7; --text: #211c12; --muted: #635a47; --line: #dccfae;
+    --chip: #fdf6e6; --card: #fffdf7; --text: #211c12; --muted: #4d4536; --line: #8a7a50;
     --accent: #8a5a00; --accent-text: #ffffff; --mine: #f6e3b0; --error: #a4261d;
     --gold: #f2b21b; --panel: #1b1a17; --panel-text: #f2b21b; --peach: #e8935a; --lilac: #a98fd0; --blue: #6f9fd8;
     --b-budget: #2e7d32; --b-resume: #1f5fae; --b-organize: #8a5a00; --b-business: #7b3fa0; --b-ask: #b0306a;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --chip: #000000; --card: #14130f; --text: #f7f1e1; --muted: #bdb29a; --line: #4a4230;
+      --chip: #000000; --card: #14130f; --text: #f7f1e1; --muted: #ddd3bc; --line: #9a8c68;
       --accent: #f2b21b; --accent-text: #1b1a17; --mine: #3a2f12; --error: #ff8f86; --panel: #14130f;
       --b-budget: #7fd685; --b-resume: #7db2ff; --b-organize: #f0be62; --b-business: #cf9bf0; --b-ask: #ff95c0;
     }
@@ -27,22 +27,24 @@
   #stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
   #home, #chat, footer { color: #f7f1e1; }
   * { box-sizing: border-box; }
-  html { font-size: 20px; }
+  html { font-size: 22px; }   /* the Text size button changes this; everything else is in rem */
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #textSize { width: 100%; margin-bottom: 14px; font-weight: 600; }
   body { margin: 0; color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
   main { max-width: 760px; margin: 0 auto; padding: 16px; }
   h1 { font-size: 1.6rem; margin: 8px 0 4px; }
   p { margin: 0 0 .8em; }
   .muted { color: var(--muted); }
-  #home > .muted, #msgs > .muted, footer { color: #c9bfa8 !important; }
+  #home > .muted, #msgs > .muted, footer { color: #e6dcc6 !important; }
   .hidden { display: none !important; }
-  button, input[type=password], textarea { font: inherit; }
+  button, #pw, textarea { font: inherit; }
   button { min-height: 52px; padding: 10px 18px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
   button:hover { border-color: var(--accent); }
   button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
-  button.small { min-height: 44px; padding: 6px 14px; font-size: .85rem; }
+  button.small { min-height: 44px; padding: 6px 14px; font-size: 1rem; }
   :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
   .card { background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
-  input[type=password], textarea { width: 100%; padding: 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--text); }
+  #pw, textarea { width: 100%; padding: 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--text); }
   .error { color: var(--error); font-weight: 600; min-height: 1.5em; }
   label.row { display: flex; align-items: center; gap: 10px; margin: 12px 0; }
   label.row input { width: 24px; height: 24px; }
@@ -61,7 +63,7 @@
   @keyframes roll { 0%, 35% { transform: translateY(-110%); } 100% { transform: translateY(420%); } }
   @media (prefers-reduced-motion: reduce) { .crt::after { animation: none; } }
   .panel strong { display: block; color: var(--panel-text); font-size: 1.7rem; line-height: 1.1; letter-spacing: .06em; text-transform: uppercase; }
-  .panel span { color: #d9cfb8; font-size: .8rem; }
+  .panel span { color: #e6dcc6; font-size: 1rem; }
   .panel .blocks { width: 54px; display: grid; gap: 6px; }
   .panel .blocks i { background: var(--peach); }
   .panel .blocks i:nth-child(2) { background: var(--lilac); }
@@ -71,7 +73,7 @@
   @media (max-width: 520px) {
     .panel .id { border-left-width: 16px; gap: 10px; padding: 8px; border-radius: 34px 0 0 34px; }
     .panel .crt { width: 96px; height: 96px; }
-    .panel strong { font-size: 1.35rem; } .panel span { font-size: .7rem; }
+    .panel strong { font-size: 1.35rem; }
     .panel .blocks { width: 28px; }
   }
   .who { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
@@ -85,10 +87,10 @@
   .starters button[data-k=organize] { border-color: var(--b-organize); color: var(--b-organize); }
   .starters button[data-k=business] { border-color: var(--b-business); color: var(--b-business); }
   .starters button[data-k=ask] { border-color: var(--b-ask); color: var(--b-ask); }
-  .starters small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; }
+  .starters small { display: block; font-weight: 400; color: var(--muted); font-size: 1rem; }
   .past { list-style: none; padding: 0; margin: 8px 0; }
   .past li { display: flex; gap: 8px; margin-bottom: 8px; }
-  .past li button:first-child { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .past li button:first-child { flex: 1; text-align: left; overflow-wrap: anywhere; min-width: 0; }
 
   /* Chat */
   .bar { display: flex; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 8px; }
@@ -103,14 +105,15 @@
   .msg th, .msg td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
   .msg code { background: var(--chip); padding: 1px 5px; border-radius: 6px; }
   .msg hr { border: 0; border-top: 1px solid var(--line); }
-  .chip { display: inline-block; font-size: .8rem; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; margin: 0 6px 6px 0; background: var(--chip); color: var(--text); }
+  .chip { display: inline-block; font-size: 1rem; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; margin: 0 6px 6px 0; background: var(--chip); color: var(--text); }
   .composer { position: sticky; bottom: 0; background: #04050c; padding: 8px 0 12px; border-top: 1px solid #4a4230; }
   .composer .error { color: #ff8f86; min-height: 0; margin: 4px 0; }
   .composer textarea { min-height: 72px; max-height: 200px; resize: vertical; }
   .composer .row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
   .composer .row .primary { flex: 1; min-width: 140px; }
-  .thinking { color: var(--muted); font-style: italic; }
-  footer { margin: 24px 0 8px; font-size: .75rem; color: var(--muted); }
+  .thinking { color: var(--text); }
+  @media (max-width: 520px) { .composer { position: static; } }   /* on a phone the answer gets the whole screen */
+  footer { margin: 24px 0 8px; font-size: 1rem; color: var(--muted); }
 
   /* Print / Save as PDF: only the answer she chose */
   @media print {
@@ -133,12 +136,16 @@
   <div class="blocks" aria-hidden="true"><i></i><i></i><i></i></div>
 </header>
 
+<button id="textSize" type="button"></button>
+<div id="say" class="sr" role="status" aria-live="polite"></div>
+
 <!-- ===== Password ===== -->
 <section id="login" class="hidden">
   <div class="card">
     <p>Type the password to start.</p>
     <form id="loginForm">
       <input id="pw" type="password" autocomplete="current-password" aria-label="Password" required>
+      <label class="row"><input id="showPw" type="checkbox"> Show the password</label>
       <label class="row"><input id="remember" type="checkbox"> Keep me signed in on this device</label>
       <button class="primary" type="submit">Go</button>
       <p id="loginErr" class="error" role="alert"></p>
@@ -149,29 +156,29 @@
 <!-- ===== Home ===== -->
 <section id="home" class="hidden">
   <h1>What would you like help with?</h1>
-  <p class="muted">Tap one. I will ask you one easy question at a time.</p>
+  <p class="muted">Tap one. I will ask you one question at a time.</p>
   <div class="starters" id="starters"></div>
   <div id="pastBox" class="hidden">
     <h2 style="font-size:1.1rem">Your earlier chats</h2>
     <ul class="past" id="past"></ul>
   </div>
-  <p class="muted" style="font-size:.8rem">Your chats are saved only on this phone or computer. Nobody else can see them here.</p>
+  <p class="muted">Your chats are saved only on this phone or computer. Nobody else can see them here.</p>
   <button class="small" id="signOut">Sign out</button>
 </section>
 
 <!-- ===== Chat ===== -->
 <section id="chat" class="hidden">
   <div class="bar">
-    <button class="small" id="back">← Home</button>
+    <button class="small" id="back"><span aria-hidden="true">←</span> Home</button>
     <button class="small" id="startOver">Start over</button>
   </div>
-  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="msgs" id="msgs"></div>
   <div class="composer">
     <div id="chips"></div>
     <textarea id="box" rows="2" placeholder="Type here…" aria-label="Your message"></textarea>
     <p id="chatErr" class="error" role="alert"></p>
     <div class="row">
-      <button id="attach" type="button">📎 Add a file or photo</button>
+      <button id="attach" type="button"><span aria-hidden="true">📎</span> Add a file or photo</button>
       <button id="send" class="primary" type="button">Send</button>
     </div>
     <input id="file" type="file" accept="application/pdf,image/*" class="hidden">
@@ -242,12 +249,32 @@ function renderHome() {
     const li = document.createElement("li");
     const open = document.createElement("button"); open.type = "button"; open.textContent = c.title;
     open.onclick = () => openChat(c);
-    const del = document.createElement("button"); del.type = "button"; del.textContent = "Delete"; del.className = "small";
+    const del = document.createElement("button"); del.type = "button"; del.textContent = "Delete"; del.className = "small"; del.setAttribute("aria-label", "Delete " + c.title);
     del.onclick = () => { if (confirm("Delete this chat from this device?")) { chats = chats.filter((x) => x !== c); saveChats(); renderHome(); } };
     li.append(open, del); list.appendChild(li);
   }
   show("home");
 }
+
+/* ---------- easier to see and hear ---------- */
+const SIZES = [[22, "Large"], [28, "Larger"], [34, "Very large"], [42, "Largest"]];
+let size = Math.min(SIZES.length - 1, Math.max(0, Number(store.get("ch_size")) || 0));
+function setSize() { document.documentElement.style.fontSize = SIZES[size][0] + "px"; $("textSize").textContent = "Text size: " + SIZES[size][1] + ". Tap to change"; }
+$("textSize").onclick = () => { size = (size + 1) % SIZES.length; store.set("ch_size", size); setSize(); };
+setSize();
+function plain(text) { const d = document.createElement("div"); d.innerHTML = md(text).replace(/<\/(p|li|h3|tr|td|th)>|<br>/g, "$&\n"); return d.textContent.replace(/\n+/g, "\n").trim(); }
+/* For a screen reader: says one thing once, then clears it so it is not found twice. */
+let sayTimer; function announce(t) { clearTimeout(sayTimer); $("say").textContent = t; sayTimer = setTimeout(() => ($("say").textContent = ""), 5000); }
+const canSpeak = "speechSynthesis" in window; let speaking = null;
+function hush() { if (canSpeak) speechSynthesis.cancel(); if (speaking) { speaking.textContent = "Read aloud"; speaking = null; } }
+function readAloud(btn, text) {
+  const again = speaking === btn; hush(); if (again) return;
+  speaking = btn; btn.textContent = "Stop reading";
+  const parts = plain(text).split("\n");   // short pieces: some phones stop partway through a long one
+  parts.forEach((p, i) => { const u = new SpeechSynthesisUtterance(p); u.lang = "en-US"; u.rate = .95;
+    if (i === parts.length - 1) u.onend = () => { if (speaking === btn) hush(); }; speechSynthesis.speak(u); });
+}
+addEventListener("pagehide", hush);
 
 /* ---------- chat ---------- */
 function startChat(s) {
@@ -260,6 +287,7 @@ function startChat(s) {
 function openChat(c) { current = c; pending = []; renderChips(); renderMsgs(); show("chat"); }
 
 function renderMsgs() {
+  hush();
   const box = $("msgs"); box.textContent = "";
   if (!current.msgs.length) {
     const p = document.createElement("p"); p.className = "muted";
@@ -283,11 +311,15 @@ function renderMsgs() {
       copy.onclick = async () => { try { await navigator.clipboard.writeText(m.text); copy.textContent = "Copied"; } catch { copy.textContent = "Could not copy"; } setTimeout(() => (copy.textContent = "Copy"), 1800); };
       const pr = document.createElement("button"); pr.type = "button"; pr.className = "small"; pr.textContent = "Print / Save as PDF";
       pr.onclick = () => printOne(d);
+      if (canSpeak) { const rd = document.createElement("button"); rd.type = "button"; rd.className = "small"; rd.textContent = "Read aloud"; rd.onclick = () => readAloud(rd, m.text); t.append(rd); }
       t.append(copy, pr); d.appendChild(t);
     }
     box.appendChild(d);
   }
-  window.scrollTo(0, document.body.scrollHeight);
+  // Start her at the top of the newest answer, not the end of it.
+  const newest = box.lastElementChild;
+  if (current.msgs.length && newest.classList.contains("assistant")) newest.scrollIntoView({ block: "start" });
+  else window.scrollTo(0, document.body.scrollHeight);
 }
 
 function printOne(el) {
@@ -315,12 +347,12 @@ async function send(text, shown) {
   if (pending.length) memFiles.set(msg, pending);
   pending = []; renderChips();
   current.msgs.push(msg); $("box").value = ""; saveChats(); renderMsgs();
-  const wait = document.createElement("div"); wait.className = "msg assistant thinking"; wait.textContent = "Data is thinking…"; $("msgs").appendChild(wait);
+  const wait = document.createElement("div"); wait.className = "msg assistant thinking"; wait.textContent = "Data is thinking…"; $("msgs").appendChild(wait); announce("Data is thinking.");
   window.scrollTo(0, document.body.scrollHeight);
   busy = true; $("send").disabled = true;
   try {
     const out = await post("/chat", { messages: payload() });
-    if (out.answer) { current.msgs.push({ role: "assistant", text: out.answer }); saveChats(); }
+    if (out.answer) { current.msgs.push({ role: "assistant", text: out.answer }); saveChats(); announce("Data says: " + plain(out.answer)); }
     else $("chatErr").textContent = out.error || "Something went wrong. Try again.";
   } catch (e) {
     if (e.status === 401 || e.status === 429 && e.login) { signOut(); return; }
@@ -434,10 +466,11 @@ $("loginForm").onsubmit = async (e) => {
     $("pw").value = ""; renderHome();
   } catch (err) { password = ""; $("loginErr").textContent = err.message; }
 };
-$("back").onclick = () => renderHome();
+$("showPw").onchange = () => { $("pw").type = $("showPw").checked ? "text" : "password"; };
+$("back").onclick = () => { hush(); renderHome(); };
 $("startOver").onclick = () => {
   if (!confirm("Start over? This clears this chat from this device.")) return;
-  chats = chats.filter((c) => c !== current); saveChats(); current = null; pending = []; renderHome();
+  chats = chats.filter((c) => c !== current); saveChats(); current = null; pending = []; hush(); renderHome();
 };
 $("send").onclick = () => send($("box").value);
 $("box").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send($("box").value); } });
