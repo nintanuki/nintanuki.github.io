@@ -22,6 +22,8 @@
     .intro { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem 1.4rem; margin-bottom: 2rem; }
     .intro h2 { font-size: 1.3rem; }
     .intro p { margin: 0.6rem 0 0; }
+    .pro { color: var(--leaf); }
+    .con { color: var(--coral); }
     sup { line-height: 0; }
     .checks { list-style: none; padding: 0 !important; }
     .checks label, .picker label { display: flex; gap: 0.8rem; align-items: flex-start; cursor: pointer; padding: 0.35rem 0; }
@@ -53,7 +55,10 @@
 
 <section class="intro">
   <h2>What is vibe coding, and what are the security risks?</h2>
-  <p>Vibe coding means describing the app you want and letting AI write the code, usually without reading that code yourself. It has opened software to people who were shut out of it before. Someone with a good idea no longer needs years of training or the money to hire a developer. The security risk is that AI can also make mistakes in the parts that protect people, like logins, databases and payments, and the app will still look finished. Those mistakes are easy to miss, even for professional developers. How much they matter depends on the app. A mistake in a personal recipe app is an annoyance. A mistake in an app that holds other people's bank information can hurt them.</p>
+  <p>Vibe coding means describing the app you want and letting AI write the code, usually without reading that code yourself.<sup><a href="#src1">[1]</a></sup> It lowers the barrier to entry. Someone with a good idea can now build an app without years of training or the money to hire a developer. App development has been democratized, and that has pros and cons.<sup><a href="#src2">[2]</a></sup></p>
+  <p><strong class="pro">The upside</strong> is that more people can solve their own problems, and they can test an idea quickly.<sup><a href="#src3">[3]</a></sup></p>
+  <p><strong class="con">The downside</strong> is security. AI can make mistakes in the parts that protect people, like logins, databases and payments, and the app will still look finished. Professional developers make these mistakes too. The security group OWASP reports that every application in its 2025 testing data had some kind of flaw in who could access what.<sup><a href="#src4">[4]</a></sup></p>
+  <p>How much a mistake matters depends on the app.<sup><a href="#src5">[5]</a></sup> In a personal recipe app, it's an annoyance. In an app that holds other people's bank information, it can lead to stolen money, new accounts opened in their names, and identity theft. The law may also require you to notify everyone affected.<sup><a href="#src6">[6]</a></sup></p>
 </section>
 
 <nav class="toc" aria-label="Contents">
@@ -79,11 +84,11 @@
   <div class="ch-head"><span class="num">1</span><h2>Why a working app can still be unsafe</h2></div>
   <p class="lead">AI can build you an app that works perfectly and still leaks everything in it. Nothing on the screen will tell you.</p>
   <ul>
-    <li><strong>It happens a lot.</strong> In 2026, the security firm RedAccess looked at thousands of apps made with AI building tools. It reported that about 5,000 had almost no security or login protection. Some exposed medical and financial information.<sup><a href="#src1">[1]</a></sup></li>
-    <li><strong>AI makes security mistakes.</strong> Veracode tested code from more than 100 AI models in 2025, and 45% of the samples failed its security tests.<sup><a href="#src2">[2]</a></sup></li>
-    <li><strong>One backwards line can expose everyone.</strong> In 2026, a researcher reported that an AI-built exam app blocked people who were logged in and let strangers in. The researcher counted 18,697 exposed user records.<sup><a href="#src3">[3]</a></sup></li>
+    <li><strong>It happens a lot.</strong> In 2026, the security firm RedAccess looked at thousands of apps made with AI building tools. It reported that about 5,000 had almost no security or login protection. Some exposed medical and financial information.<sup><a href="#src7">[7]</a></sup></li>
+    <li><strong>AI makes security mistakes.</strong> Veracode tested code from more than 100 AI models in 2025, and 45% of the samples failed its security tests.<sup><a href="#src8">[8]</a></sup></li>
+    <li><strong>One backwards line can expose everyone.</strong> In 2026, a researcher reported that an AI-built exam app blocked people who were logged in and let strangers in. The researcher counted 18,697 exposed user records.<sup><a href="#src9">[9]</a></sup></li>
   </ul>
-  <p>Professional programmers make these mistakes too. The difference is that they know what to look for, and this guide gives you a list. The UK's National Cyber Security Centre says the risk comes from "not applying the right safeguards when the stakes are high."<sup><a href="#src4">[4]</a></sup></p>
+  <p>Professional programmers make these mistakes too. The difference is that they know what to look for, and this guide gives you a list. The UK's National Cyber Security Centre says the risk comes from "not applying the right safeguards when the stakes are high."<sup><a href="#src5">[5]</a></sup></p>
   <div class="box warn">
     <span class="label">You are responsible for what you publish</span>
     <p>AI can write the app, explain it and help you test it. It can't promise that the app is safe, and it can't take the blame if other people's information gets out.</p>
@@ -111,7 +116,7 @@
 <!-- 3 -->
 <section class="ch" id="less" style="--c:var(--leaf); --cs:var(--leaf-soft)">
   <div class="ch-head"><span class="num">3</span><h2>The easiest fix: leave it out</h2></div>
-  <p class="lead">Every feature you skip is one you never have to protect. The FTC says it this way: "No one can steal what you don't have."<sup><a href="#src5">[5]</a></sup></p>
+  <p class="lead">Every feature you skip is one you never have to protect. The FTC says it this way: "No one can steal what you don't have."<sup><a href="#src10">[10]</a></sup></p>
   <p>Ask these before you build anything else:</p>
   <ul class="checks">
     <li><label><input type="checkbox" id="less-1"><span><strong>Does it need accounts?</strong> Many apps work fine without anyone logging in.</span></label></li>
@@ -128,13 +133,13 @@
   <p class="lead">Once your app is online, strangers can send it anything, including things your screens would never allow.</p>
   <ul class="checks">
     <li><label><input type="checkbox" id="net-1"><span><strong>All traffic uses HTTPS.</strong> This encrypts information while it travels, so nobody along the way can read it.</span></label></li>
-    <li><label><input type="checkbox" id="net-2"><span><strong>Secret keys stay on the server.</strong> A key is a password that lets your app use another service, such as maps or AI. Anyone can dig a key out of a web page or phone app. Keep keys out of the code and out of GitHub too.</span></label></li>
+    <li><label><input type="checkbox" id="net-2"><span><strong>Secret keys stay on the server.</strong> A key is a password that lets your app use another service, such as maps or AI. Anyone can dig a key out of a web page or phone app. Keep keys out of the code and out of GitHub too.<sup><a href="#src11">[11]</a></sup></span></label></li>
     <li><label><input type="checkbox" id="net-3"><span><strong>The server checks everything it receives.</strong> Checks on the screen are easy to skip. The server has to check again, or an attacker can slip in commands. "SQL injection" and "cross-site scripting" are two common versions.</span></label></li>
     <li><label><input type="checkbox" id="net-4"><span><strong>Every request is checked for permission.</strong> Hiding a button doesn't protect what the button does.</span></label></li>
     <li><label><input type="checkbox" id="net-5"><span><strong>There are limits.</strong> Cap how often someone can log in, upload, or use a service you pay for.</span></label></li>
     <li><label><input type="checkbox" id="net-6"><span><strong>Each service gets the least access it needs.</strong> If it only has to read a calendar, don't let it delete events.</span></label></li>
     <li><label><input type="checkbox" id="net-7"><span><strong>Uploads are restricted.</strong> Limit the type and size of files people can send.</span></label></li>
-    <li><label><input type="checkbox" id="net-8"><span><strong>Outside code is real and up to date.</strong> Apps use packages written by other people. AI sometimes makes up package names, and criminals register those names with harmful code inside.<sup><a href="#src6">[6]</a></sup> Confirm that each one is real before installing it.</span></label></li>
+    <li><label><input type="checkbox" id="net-8"><span><strong>Outside code is real and up to date.</strong> Apps use packages written by other people. AI sometimes makes up package names, and criminals register those names with harmful code inside.<sup><a href="#src3">[3]</a></sup> Confirm that each one is real before installing it.<sup><a href="#src12">[12]</a></sup></span></label></li>
     <li><label><input type="checkbox" id="net-9"><span><strong>Error messages don't give away details.</strong> Users should see "Something went wrong," not the inside of your database.</span></label></li>
   </ul>
 </section>
@@ -143,11 +148,11 @@
 <section class="ch" id="login" style="--c:var(--grape); --cs:var(--grape-soft)">
   <div class="ch-head"><span class="num">5</span><h2>User logins</h2></div>
   <p class="lead">A login answers "Who are you?" The app also has to answer "What are you allowed to see?" Many leaks happen at the second question.</p>
-  <p>Security people call the first one <strong>authentication</strong> and the second one <strong>authorization</strong>. Two-factor login helps with the first and does nothing for the second. Failures of the second kind, called "broken access control," are number 1 on the OWASP Top 10, a widely used list of web app security risks.<sup><a href="#src7">[7]</a></sup></p>
+  <p>Security people call the first one <strong>authentication</strong> and the second one <strong>authorization</strong>. Two-factor login helps with the first and does nothing for the second. Failures of the second kind, called "broken access control," are number 1 on the OWASP Top 10, a widely used list of web app security risks.<sup><a href="#src13">[13]</a></sup></p>
   <ul class="checks">
     <li><label><input type="checkbox" id="login-1"><span><strong>Use a login service that already exists.</strong> Don't have AI invent one. Signing in with Google or Apple also means you never hold a password.</span></label></li>
-    <li><label><input type="checkbox" id="login-2"><span><strong>Never store readable passwords.</strong> If you must store them, they should be "hashed," which scrambles them one way so they can't be turned back.<sup><a href="#src8">[8]</a></sup></span></label></li>
-    <li><label><input type="checkbox" id="login-3"><span><strong>One user can't reach another user's data.</strong> Test this one yourself. The steps are below.</span></label></li>
+    <li><label><input type="checkbox" id="login-2"><span><strong>Never store readable passwords.</strong> If you must store them, they should be "hashed," which scrambles them one way so they can't be turned back.<sup><a href="#src14">[14]</a></sup></span></label></li>
+    <li><label><input type="checkbox" id="login-3"><span><strong>One user can't reach another user's data.</strong> This flaw is extremely common.<sup><a href="#src15">[15]</a></sup> Test it yourself with the steps below.</span></label></li>
     <li><label><input type="checkbox" id="login-4"><span><strong>Two-factor login is available.</strong> Require it for your own admin account.</span></label></li>
     <li><label><input type="checkbox" id="login-5"><span><strong>Admin tools are locked down.</strong> Regular users can't open them, even if they guess the address.</span></label></li>
     <li><label><input type="checkbox" id="login-6"><span><strong>Logins expire, and logging out really logs you out.</strong> This protects people on shared or lost devices.</span></label></li>
@@ -172,8 +177,8 @@
   <h3>Safest to riskiest</h3>
   <ol class="ladder">
     <li><strong>Link to a store.</strong> The store takes the payment, and your app never touches it.</li>
-    <li><strong>Use a hosted checkout page.</strong> A company like Stripe shows the payment page, and card numbers stay off your servers.<sup><a href="#src9">[9]</a></sup> You still have some rules to follow.</li>
-    <li><strong>Connect to bank accounts through a provider.</strong> Plaid is one example. It says it doesn't share bank usernames and passwords with the apps that use it.<sup><a href="#src10">[10]</a></sup> Your app still holds a token that can open that data, so the token needs strong protection.</li>
+    <li><strong>Use a hosted checkout page.</strong> A company like Stripe shows the payment page, and card numbers stay off your servers.<sup><a href="#src16">[16]</a></sup> You still have some rules to follow.</li>
+    <li><strong>Connect to bank accounts through a provider.</strong> Plaid is one example. It says it doesn't share bank usernames and passwords with the apps that use it.<sup><a href="#src17">[17]</a></sup> Your app still holds a token that can open that data, so the token needs strong protection.</li>
     <li><strong>Move people's money.</strong> Don't launch this without professionals, both for security and for the law.</li>
   </ol>
   <ul class="checks">
@@ -187,7 +192,7 @@
   </ul>
   <div class="box warn">
     <span class="label">Get a professional for this one</span>
-    <p>If your app connects to bank accounts or moves money, an AI review isn't enough. Have a security professional test it, and ask a lawyer which rules apply. Some businesses that handle financial information fall under the FTC's Safeguards Rule.<sup><a href="#src11">[11]</a></sup></p>
+    <p>If your app connects to bank accounts or moves money, an AI review isn't enough. Have a security professional test it, and ask a lawyer which rules apply. Some businesses that handle financial information fall under the FTC's Safeguards Rule.<sup><a href="#src18">[18]</a></sup></p>
   </div>
 </section>
 
@@ -202,12 +207,12 @@
     <li><label><input type="checkbox" id="data-4"><span><strong>Old information gets deleted.</strong> Decide how long you need it. Let people delete their account and everything in it.</span></label></li>
     <li><label><input type="checkbox" id="data-5"><span><strong>Logs stay clean.</strong> No passwords, tokens or personal details in the app's activity records.</span></label></li>
     <li><label><input type="checkbox" id="data-6"><span><strong>You know what goes to AI services.</strong> If your app sends user information to an AI company, tell people, and send as little as possible.</span></label></li>
-    <li><label><input type="checkbox" id="data-7"><span><strong>You build and test with fake data.</strong> Don't paste real customer information into an AI chat.</span></label></li>
+    <li><label><input type="checkbox" id="data-7"><span><strong>You build and test with fake data.</strong> Don't paste real customer information into an AI chat.<sup><a href="#src3">[3]</a></sup></span></label></li>
     <li><label><input type="checkbox" id="data-8"><span><strong>There's an honest privacy policy.</strong> Say what you collect, why, and who you share it with.</span></label></li>
   </ul>
   <div class="box warn">
     <span class="label">Some information has its own laws</span>
-    <p>Health, school and financial records can have special rules, and so does information from children under 13.<sup><a href="#src12">[12]</a></sup> Every US state also has a law about notifying people after certain data breaches.<sup><a href="#src13">[13]</a></sup> Other countries have their own rules. Find out which ones apply before you launch.</p>
+    <p>Health, school and financial records can have special rules, and so does information from children under 13.<sup><a href="#src19">[19]</a></sup> Every US state also has a law about notifying people after certain data breaches.<sup><a href="#src6">[6]</a></sup> Other countries have their own rules. Find out which ones apply before you launch.</p>
   </div>
 </section>
 
@@ -282,7 +287,7 @@ Don't change anything yet. End by asking me which problem to fix first.</p>
   <ol>
     <li><strong>Build it with fake data.</strong> Use made-up people and test payments. Experiment as much as you like.</li>
     <li><strong>Work through this page.</strong> Run the prompts, fix the problems, and do the two-account test.</li>
-    <li><strong>Get a human review if the stakes are high.</strong> That means bank accounts, moving money, health information, children, or a lot of personal data. Hire someone with experience securing web apps.</li>
+    <li><strong>Get a human review if the stakes are high.</strong> That means bank accounts, moving money, health information, children, or a lot of personal data. Hire someone with experience securing web apps.<sup><a href="#src3">[3]</a></sup></li>
     <li><strong>Start with a few people.</strong> Tell them it's a test, and watch for problems.</li>
     <li><strong>Keep checking.</strong> Run the review again after every big change. A fix in one place can break another.</li>
   </ol>
@@ -317,21 +322,26 @@ Don't change anything yet. End by asking me which problem to fix first.</p>
 <section class="ch" id="sources" style="--c:var(--sun); --cs:var(--sun-soft)">
   <div class="ch-head"><span class="num">12</span><h2>Sources</h2></div>
   <ol class="sources">
-    <li id="src1"><a href="https://futurism.com/artificial-intelligence/vibe-coded-apps-spilling-personal-information">Futurism, May 10, 2026, reporting on RedAccess research</a></li>
-    <li id="src2"><a href="https://www.veracode.com/blog/genai-code-security-report/">Veracode, July 30, 2025, on its 2025 GenAI Code Security Report. Veracode sells security products.</a></li>
-    <li id="src3"><a href="https://vibegraveyard.ai/story/lovable-showcased-edtech-app-18k-users-exposed/">Vibe Graveyard, February 28, 2026, summarizing The Register and researcher Taimur Khan. The counts are the researcher's. Lovable, which hosted the app, said it acted within minutes of getting a proper report and that some of the code wasn't made by its tool.</a></li>
-    <li id="src4"><a href="https://www.ncsc.gov.uk/blogs/the-vibe-coding-spectrum-approach-to-ai-assisted-software-development">UK National Cyber Security Centre, June 18, 2026, The "vibe coding spectrum" approach</a></li>
-    <li id="src5"><a href="https://www.ftc.gov/business-guidance/resources/start-security-guide-business">Federal Trade Commission, Start with Security: A Guide for Business</a></li>
-    <li id="src6"><a href="https://www.cyber.gc.ca/en/guidance/managing-security-risks-vibe-coding-itsm60043">Canadian Centre for Cyber Security, October 29, 2026, Managing security risks in vibe coding</a></li>
-    <li id="src7"><a href="https://top10.owasp.org/2025/">OWASP Top 10, 2025 edition</a></li>
-    <li id="src8"><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP, Password Storage Cheat Sheet</a></li>
-    <li id="src9"><a href="https://stripe.com/resources/more/which-pci-saq-does-your-business-need">Stripe, guide to payment card security questionnaires</a></li>
-    <li id="src10"><a href="https://plaid.com/how-it-works-for-consumers/">Plaid, How it works for consumers</a></li>
-    <li id="src11"><a href="https://www.ftc.gov/business-guidance/resources/ftc-safeguards-rule-what-your-business-needs-know">Federal Trade Commission, Safeguards Rule: What Your Business Needs to Know</a></li>
-    <li id="src12"><a href="https://www.law.cornell.edu/cfr/text/16/312.2">Children's Online Privacy Protection Rule (COPPA), definitions, 16 CFR 312.2</a></li>
-    <li id="src13"><a href="https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business">Federal Trade Commission, Data Breach Response: A Guide for Business</a></li>
+    <li id="src1"><a href="https://www.engadget.com/2247892/what-is-vibe-coding-explained/">Engadget, What is vibe coding and why does it get so much hate?</a></li>
+    <li id="src2"><a href="https://arxiv.org/abs/2507.21928">Meske and others, Vibe Coding as a Reconfiguration of Intent Mediation in Software Development, research paper, July 2025, revised January 2026</a></li>
+    <li id="src3"><a href="https://www.cyber.gc.ca/en/guidance/managing-security-risks-vibe-coding-itsm60043">Canadian Centre for Cyber Security, October 29, 2026, Managing security risks in vibe coding</a></li>
+    <li id="src4"><a href="https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/">OWASP Top 10, 2025 edition, Broken Access Control</a></li>
+    <li id="src5"><a href="https://www.ncsc.gov.uk/blogs/the-vibe-coding-spectrum-approach-to-ai-assisted-software-development">UK National Cyber Security Centre, June 18, 2026, The "vibe coding spectrum" approach</a></li>
+    <li id="src6"><a href="https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business">Federal Trade Commission, Data Breach Response: A Guide for Business</a></li>
+    <li id="src7"><a href="https://futurism.com/artificial-intelligence/vibe-coded-apps-spilling-personal-information">Futurism, May 10, 2026, reporting on RedAccess research</a></li>
+    <li id="src8"><a href="https://www.veracode.com/blog/genai-code-security-report/">Veracode, July 30, 2025, on its 2025 GenAI Code Security Report. Veracode sells security products.</a></li>
+    <li id="src9"><a href="https://vibegraveyard.ai/story/lovable-showcased-edtech-app-18k-users-exposed/">Vibe Graveyard, February 28, 2026, summarizing The Register and researcher Taimur Khan. The counts are the researcher's. Lovable, which hosted the app, said it acted within minutes of getting a proper report and that some of the code wasn't made by its tool.</a></li>
+    <li id="src10"><a href="https://www.ftc.gov/business-guidance/resources/start-security-guide-business">Federal Trade Commission, Start with Security: A Guide for Business</a></li>
+    <li id="src11"><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html">OWASP, Secrets Management Cheat Sheet</a></li>
+    <li id="src12"><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html">OWASP, Secure Coding with AI Cheat Sheet</a></li>
+    <li id="src13"><a href="https://top10.owasp.org/2025/">OWASP Top 10, 2025 edition</a></li>
+    <li id="src14"><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP, Password Storage Cheat Sheet</a></li>
+    <li id="src15"><a href="https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/">OWASP API Security Top 10, 2023 edition, Broken Object Level Authorization</a></li>
+    <li id="src16"><a href="https://stripe.com/resources/more/which-pci-saq-does-your-business-need">Stripe, guide to payment card security questionnaires</a></li>
+    <li id="src17"><a href="https://plaid.com/how-it-works-for-consumers/">Plaid, How it works for consumers</a></li>
+    <li id="src18"><a href="https://www.ftc.gov/business-guidance/resources/ftc-safeguards-rule-what-your-business-needs-know">Federal Trade Commission, Safeguards Rule: What Your Business Needs to Know</a></li>
+    <li id="src19"><a href="https://www.law.cornell.edu/cfr/text/16/312.2">Children's Online Privacy Protection Rule (COPPA), definitions, 16 CFR 312.2</a></li>
   </ol>
-  <p>For more technical detail, see OWASP's <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html">Secure Coding with AI Cheat Sheet</a>.</p>
 </section>
 
 <p class="other"><span id="progress"></span> Your check marks are saved only in this browser.
