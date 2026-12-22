@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Ask Data</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+  /* Starfleet panel look. Gold is Data's; each starter button keeps its own color. */
+  :root {
+    --chip: #fdf6e6; --card: #fffdf7; --text: #211c12; --muted: #635a47; --line: #dccfae;
+    --accent: #8a5a00; --accent-text: #ffffff; --mine: #f6e3b0; --error: #a4261d;
+    --gold: #f2b21b; --panel: #1b1a17; --panel-text: #f2b21b; --peach: #e8935a; --lilac: #a98fd0; --blue: #6f9fd8;
+    --b-budget: #2e7d32; --b-resume: #1f5fae; --b-organize: #8a5a00; --b-business: #7b3fa0; --b-ask: #b0306a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --chip: #000000; --card: #14130f; --text: #f7f1e1; --muted: #bdb29a; --line: #4a4230;
+      --accent: #f2b21b; --accent-text: #1b1a17; --mine: #3a2f12; --error: #ff8f86; --panel: #14130f;
+      --b-budget: #7fd685; --b-resume: #7db2ff; --b-organize: #f0be62; --b-business: #cf9bf0; --b-ask: #ff95c0;
+    }
+  }
+  /* Space is the background in light and dark mode; the cards change color. */
+  html { background: #04050c; }
+  #stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  #home, #chat, footer { color: #f7f1e1; }
+  * { box-sizing: border-box; }
+  html { font-size: 20px; }
+  body { margin: 0; color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.6rem; margin: 8px 0 4px; }
+  p { margin: 0 0 .8em; }
+  .muted { color: var(--muted); }
+  #home > .muted, #msgs > .muted, footer { color: #c9bfa8 !important; }
+  .hidden { display: none !important; }
+  button, input[type=password], textarea { font: inherit; }
+  button { min-height: 52px; padding: 10px 18px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+  button.small { min-height: 44px; padding: 6px 14px; font-size: .85rem; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .card { background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  input[type=password], textarea { width: 100%; padding: 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--text); }
+  .error { color: var(--error); font-weight: 600; min-height: 1.5em; }
+  label.row { display: flex; align-items: center; gap: 10px; margin: 12px 0; }
+  label.row input { width: 24px; height: 24px; }
+
+  /* The top panel */
+  .panel { display: flex; align-items: stretch; gap: 6px; margin-bottom: 18px; }
+  .panel .id { flex: 1; display: flex; align-items: center; gap: 14px; background: var(--panel); border-left: 26px solid var(--gold); border-radius: 44px 0 0 44px; padding: 10px 14px 10px 10px; min-width: 0; }
+  .panel img, .who img { image-rendering: pixelated; flex: none; }
+  /* Data on a small CRT: glowing screen, scanlines, curved-glass shading, a slow rolling band */
+  .crt { position: relative; flex: none; width: 120px; height: 120px; overflow: hidden; border-radius: 22px / 20px; border: 4px solid #3b372e;
+         background: radial-gradient(circle at 50% 45%, #7fd0cf 0%, #35888f 55%, #0d3a45 100%); box-shadow: 0 0 16px rgba(110, 220, 220, .45); }
+  .crt img { display: block; width: 100%; height: 100%; padding: 4px; filter: saturate(1.15) contrast(1.05) drop-shadow(1px 0 0 rgba(255, 60, 60, .35)) drop-shadow(-1px 0 0 rgba(60, 160, 255, .35)); }
+  .crt::before { content: ""; position: absolute; inset: 0; z-index: 1;
+         background: radial-gradient(ellipse at 30% 16%, rgba(255, 255, 255, .28), transparent 42%), radial-gradient(ellipse at center, transparent 55%, rgba(0, 10, 20, .6) 100%), repeating-linear-gradient(to bottom, rgba(0, 0, 0, .3) 0 1px, transparent 1px 3px); }
+  .crt::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 34%; background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, .16), transparent); transform: translateY(-110%); animation: roll 7s linear infinite; }
+  @keyframes roll { 0%, 35% { transform: translateY(-110%); } 100% { transform: translateY(420%); } }
+  @media (prefers-reduced-motion: reduce) { .crt::after { animation: none; } }
+  .panel strong { display: block; color: var(--panel-text); font-size: 1.7rem; line-height: 1.1; letter-spacing: .06em; text-transform: uppercase; }
+  .panel span { color: #d9cfb8; font-size: .8rem; }
+  .panel .blocks { width: 54px; display: grid; gap: 6px; }
+  .panel .blocks i { background: var(--peach); }
+  .panel .blocks i:nth-child(2) { background: var(--lilac); }
+  .panel .blocks i:nth-child(3) { background: var(--blue); }
+  .panel .blocks i:first-child { border-radius: 0 20px 0 0; }
+  .panel .blocks i:last-child { border-radius: 0 0 20px 0; }
+  @media (max-width: 520px) {
+    .panel .id { border-left-width: 16px; gap: 10px; padding: 8px; border-radius: 34px 0 0 34px; }
+    .panel .crt { width: 96px; height: 96px; }
+    .panel strong { font-size: 1.35rem; } .panel span { font-size: .7rem; }
+    .panel .blocks { width: 28px; }
+  }
+  .who { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+  .who img { width: 40px; height: 40px; padding: 2px; border-radius: 9px; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, .18) 0 1px, transparent 1px 3px), #35888f; }
+
+  /* Home: the five starter buttons, one color each */
+  .starters { display: grid; gap: 12px; margin: 16px 0; }
+  .starters button { text-align: left; font-size: 1.1rem; font-weight: 600; border-width: 3px; border-left-width: 20px; border-radius: 28px 10px 10px 28px; padding: 14px 18px; }
+  .starters button[data-k=budget] { border-color: var(--b-budget); color: var(--b-budget); }
+  .starters button[data-k=resume] { border-color: var(--b-resume); color: var(--b-resume); }
+  .starters button[data-k=organize] { border-color: var(--b-organize); color: var(--b-organize); }
+  .starters button[data-k=business] { border-color: var(--b-business); color: var(--b-business); }
+  .starters button[data-k=ask] { border-color: var(--b-ask); color: var(--b-ask); }
+  .starters small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; }
+  .past { list-style: none; padding: 0; margin: 8px 0; }
+  .past li { display: flex; gap: 8px; margin-bottom: 8px; }
+  .past li button:first-child { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* Chat */
+  .bar { display: flex; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .msgs { display: flex; flex-direction: column; gap: 12px; padding-bottom: 16px; }
+  .msg { max-width: 100%; padding: 12px 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); color: var(--text); overflow-wrap: anywhere; }
+  .msg.user { background: var(--mine); align-self: flex-end; max-width: 92%; }
+  .msg.assistant .tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .msg .body > :last-child { margin-bottom: 0; }
+  .msg h3, .msg h4 { margin: .8em 0 .3em; font-size: 1.05rem; }
+  .msg ul, .msg ol { margin: 0 0 .8em; padding-left: 1.4em; }
+  .msg table { border-collapse: collapse; margin: 0 0 .8em; display: block; overflow-x: auto; }
+  .msg th, .msg td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+  .msg code { background: var(--chip); padding: 1px 5px; border-radius: 6px; }
+  .msg hr { border: 0; border-top: 1px solid var(--line); }
+  .chip { display: inline-block; font-size: .8rem; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; margin: 0 6px 6px 0; background: var(--chip); color: var(--text); }
+  .composer { position: sticky; bottom: 0; background: #04050c; padding: 8px 0 12px; border-top: 1px solid #4a4230; }
+  .composer .error { color: #ff8f86; min-height: 0; margin: 4px 0; }
+  .composer textarea { min-height: 72px; max-height: 200px; resize: vertical; }
+  .composer .row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .composer .row .primary { flex: 1; min-width: 140px; }
+  .thinking { color: var(--muted); font-style: italic; }
+  footer { margin: 24px 0 8px; font-size: .75rem; color: var(--muted); }
+
+  /* Print / Save as PDF: only the answer she chose */
+  @media print {
+    #stars { display: none; } html { background: #fff; }
+    body { background: #fff; color: #000; font-size: 12pt; }
+    body.printing > main > * { display: none !important; }
+    body.printing #chat, body.printing #chat > * { display: block !important; }
+    body.printing #chat .bar, body.printing #chat .composer, body.printing .msg:not(.print-this), body.printing .tools, body.printing .who { display: none !important; }
+    body.printing .msg.print-this { border: 0; padding: 0; background: #fff; color: #000; }
+    body.printing #chat .msgs { display: block; }
+  }
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main>
+
+<header class="panel">
+  <div class="id"><div class="crt"><img id="face" src="data:image/png;base64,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" alt=""></div><div><strong>Ask Data</strong><span>Ready to assist</span></div></div>
+  <div class="blocks" aria-hidden="true"><i></i><i></i><i></i></div>
+</header>
+
+<!-- ===== Password ===== -->
+<section id="login" class="hidden">
+  <div class="card">
+    <p>Type the password to start.</p>
+    <form id="loginForm">
+      <input id="pw" type="password" autocomplete="current-password" aria-label="Password" required>
+      <label class="row"><input id="remember" type="checkbox"> Keep me signed in on this device</label>
+      <button class="primary" type="submit">Go</button>
+      <p id="loginErr" class="error" role="alert"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ===== Home ===== -->
+<section id="home" class="hidden">
+  <h1>What would you like help with?</h1>
+  <p class="muted">Tap one. I will ask you one easy question at a time.</p>
+  <div class="starters" id="starters"></div>
+  <div id="pastBox" class="hidden">
+    <h2 style="font-size:1.1rem">Your earlier chats</h2>
+    <ul class="past" id="past"></ul>
+  </div>
+  <p class="muted" style="font-size:.8rem">Your chats are saved only on this phone or computer. Nobody else can see them here.</p>
+  <button class="small" id="signOut">Sign out</button>
+</section>
+
+<!-- ===== Chat ===== -->
+<section id="chat" class="hidden">
+  <div class="bar">
+    <button class="small" id="back">← Home</button>
+    <button class="small" id="startOver">Start over</button>
+  </div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="composer">
+    <div id="chips"></div>
+    <textarea id="box" rows="2" placeholder="Type here…" aria-label="Your message"></textarea>
+    <p id="chatErr" class="error" role="alert"></p>
+    <div class="row">
+      <button id="attach" type="button">📎 Add a file or photo</button>
+      <button id="send" class="primary" type="button">Send</button>
+    </div>
+    <input id="file" type="file" accept="application/pdf,image/*" class="hidden">
+  </div>
+</section>
+
+<footer>Data is an AI. It can make mistakes, so check important numbers. It does not give investment, legal or medical advice.</footer>
+</main>
+
+<script>
+"use strict";
+
+/* ============ The starter buttons. Edit the words here; nothing personal goes in them. ============ */
+const STARTERS = [
+  { key: "budget", label: "Make a budget", hint: "Where the money comes and goes",
+    title: "Budget",
+    prompt: "I would like help making a budget. Please go one step at a time and ask me only ONE simple question at a time. Use plain words. Start by asking me how I would like to begin, for example with the money that comes in each month. Wait for my answer before the next question. When you have enough, show me a simple budget I can print." },
+  { key: "resume", label: "Write or fix a resume", hint: "Make it clear and ready to send",
+    title: "Resume",
+    prompt: "I would like help with my resume. Please ask me only ONE simple question at a time, in plain words. First ask whether I already have a resume I can add as a file or photo, or whether we should start from scratch. Wait for my answer before the next question. When we are done, show me the finished resume in one clean block I can print." },
+  { key: "organize", label: "Get organized", hint: "Lists, papers, a plan for the week",
+    title: "Get organized",
+    prompt: "I would like help getting organized. Please ask me only ONE simple question at a time, in plain words. First ask me what feels the most messy or stressful right now. Wait for my answer before the next question. Then help me make a short, simple plan with small steps." },
+  { key: "business", label: "Think through a business idea", hint: "Ideas and decisions, step by step",
+    title: "Business idea",
+    prompt: "I would like to think through a business idea or a business decision. Please ask me only ONE simple question at a time, in plain words. First ask me what the idea or decision is. Wait for my answer before the next question. Help me look at the good and the bad honestly, and the next small step." },
+  { key: "ask", label: "Just ask something", hint: "Anything else",
+    title: "Question", prompt: "" },
+];
+/* ================================================================================================= */
+
+/* Where the helper lives. On this computer's test servers it uses the local one. */
+const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
+const WORKER_URL = LOCAL ? "http://127.0.0.1:8787" : "https://home-helper.nintanuki.workers.dev";
+
+const LIMIT_FILE_BYTES = 3 * 1024 * 1024;   // PDFs. Photos are shrunk first.
+const KEEP_FILE_BYTES = 5 * 1024 * 1024;    // files re-sent with a follow-up, newest first
+const MAX_SEND = 20;                         // messages sent per request
+const MAX_CHATS = 30;
+
+const $ = (id) => document.getElementById(id);
+const store = { get: (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+                set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+let password = sessionStorage.getItem("ch_pw") || localStorage.getItem("ch_pw") || "";
+let chats = store.get("ch_chats") || [];     // [{id, title, msgs:[{role, text, shown, fileNames:[]}]}]
+let current = null;                          // the open chat
+const memFiles = new Map();                  // message object -> [{name,type,data}] (this tab only, never saved)
+let pending = [];                            // files waiting to be sent
+let busy = false;
+
+/* ---------- screens ---------- */
+function show(name) { for (const id of ["login", "home", "chat"]) $(id).classList.toggle("hidden", id !== name); window.scrollTo(0, 0); }
+function saveChats() { chats = chats.slice(0, MAX_CHATS); store.set("ch_chats", chats); }
+
+function renderHome() {
+  const box = $("starters"); box.textContent = "";
+  for (const s of STARTERS) {
+    const b = document.createElement("button");
+    b.dataset.k = s.key; b.type = "button"; b.textContent = s.label;
+    const sm = document.createElement("small"); sm.textContent = s.hint; b.appendChild(sm);
+    b.onclick = () => startChat(s);
+    box.appendChild(b);
+  }
+  const list = $("past"); list.textContent = "";
+  $("pastBox").classList.toggle("hidden", !chats.length);
+  for (const c of chats) {
+    const li = document.createElement("li");
+    const open = document.createElement("button"); open.type = "button"; open.textContent = c.title;
+    open.onclick = () => openChat(c);
+    const del = document.createElement("button"); del.type = "button"; del.textContent = "Delete"; del.className = "small";
+    del.onclick = () => { if (confirm("Delete this chat from this device?")) { chats = chats.filter((x) => x !== c); saveChats(); renderHome(); } };
+    li.append(open, del); list.appendChild(li);
+  }
+  show("home");
+}
+
+/* ---------- chat ---------- */
+function startChat(s) {
+  current = { id: Date.now(), title: s.title + " · " + new Date().toLocaleDateString(), msgs: [] };
+  chats.unshift(current); saveChats();
+  pending = []; renderChips(); renderMsgs(); show("chat");
+  if (s.prompt) send(s.prompt, s.label);
+  else { $("box").focus(); }
+}
+function openChat(c) { current = c; pending = []; renderChips(); renderMsgs(); show("chat"); }
+
+function renderMsgs() {
+  const box = $("msgs"); box.textContent = "";
+  if (!current.msgs.length) {
+    const p = document.createElement("p"); p.className = "muted";
+    p.textContent = "Type your question below. You can also add a file or a photo."; box.appendChild(p);
+  }
+  for (const m of current.msgs) {
+    const d = document.createElement("div"); d.className = "msg " + m.role;
+    for (const n of m.fileNames || []) { const c = document.createElement("span"); c.className = "chip"; c.textContent = "📎 " + n; d.appendChild(c); }
+    if (m.role === "assistant") {
+      const who = document.createElement("div"); who.className = "who";
+      const face = document.createElement("img"); face.src = $("face").src; face.alt = "";
+      who.append(face, "Data"); d.appendChild(who);
+    }
+    const body = document.createElement("div"); body.className = "body";
+    if (m.role === "assistant") body.innerHTML = md(m.text);   // md() escapes everything first
+    else body.textContent = m.shown || m.text;
+    d.appendChild(body);
+    if (m.role === "assistant") {
+      const t = document.createElement("div"); t.className = "tools";
+      const copy = document.createElement("button"); copy.type = "button"; copy.className = "small"; copy.textContent = "Copy";
+      copy.onclick = async () => { try { await navigator.clipboard.writeText(m.text); copy.textContent = "Copied"; } catch { copy.textContent = "Could not copy"; } setTimeout(() => (copy.textContent = "Copy"), 1800); };
+      const pr = document.createElement("button"); pr.type = "button"; pr.className = "small"; pr.textContent = "Print / Save as PDF";
+      pr.onclick = () => printOne(d);
+      t.append(copy, pr); d.appendChild(t);
+    }
+    box.appendChild(d);
+  }
+  window.scrollTo(0, document.body.scrollHeight);
+}
+
+function printOne(el) {
+  document.body.classList.add("printing"); el.classList.add("print-this");
+  const done = () => { document.body.classList.remove("printing"); el.classList.remove("print-this"); window.removeEventListener("afterprint", done); };
+  window.addEventListener("afterprint", done); window.print();
+}
+
+function renderChips() {
+  const box = $("chips"); box.textContent = "";
+  pending.forEach((f, i) => {
+    const c = document.createElement("span"); c.className = "chip"; c.textContent = "📎 " + f.name + "  ";
+    const x = document.createElement("button"); x.type = "button"; x.className = "small"; x.textContent = "Remove"; x.style.minHeight = "32px";
+    x.onclick = () => { pending.splice(i, 1); renderChips(); };
+    c.appendChild(x); box.appendChild(c);
+  });
+}
+
+async function send(text, shown) {
+  if (busy) return;
+  text = (text || "").trim();
+  if (!text && !pending.length) return;
+  $("chatErr").textContent = "";
+  const msg = { role: "user", text: text || "Please look at the attached file.", shown, fileNames: pending.map((f) => f.name) };
+  if (pending.length) memFiles.set(msg, pending);
+  pending = []; renderChips();
+  current.msgs.push(msg); $("box").value = ""; saveChats(); renderMsgs();
+  const wait = document.createElement("div"); wait.className = "msg assistant thinking"; wait.textContent = "Data is thinking…"; $("msgs").appendChild(wait);
+  window.scrollTo(0, document.body.scrollHeight);
+  busy = true; $("send").disabled = true;
+  try {
+    const out = await post("/chat", { messages: payload() });
+    if (out.answer) { current.msgs.push({ role: "assistant", text: out.answer }); saveChats(); }
+    else $("chatErr").textContent = out.error || "Something went wrong. Try again.";
+  } catch (e) {
+    if (e.status === 401 || e.status === 429 && e.login) { signOut(); return; }
+    $("chatErr").textContent = e.message || "I could not reach the helper. Check your internet and try again.";
+    // The question stays in the chat; she can tap Send again with the same words.
+    current.msgs.pop(); saveChats(); if (!msg.shown) $("box").value = msg.text;
+  } finally { busy = false; $("send").disabled = false; }
+  renderMsgs();
+}
+
+/* What goes to the server: the last messages, starting with her words, with recent files attached. */
+function payload() {
+  let msgs = current.msgs.slice(-MAX_SEND);
+  while (msgs.length && msgs[0].role !== "user") msgs = msgs.slice(1);
+  let budget = KEEP_FILE_BYTES, count = 0;
+  const filesFor = new Map();
+  for (let i = msgs.length - 1; i >= 0; i--) {
+    const fl = memFiles.get(msgs[i]); if (!fl) continue;
+    const keep = [];
+    for (const f of fl) { if (count < 3 && f.data.length <= budget) { keep.push(f); budget -= f.data.length; count++; } }
+    if (keep.length) filesFor.set(msgs[i], keep);
+  }
+  return msgs.map((m) => {
+    const o = { role: m.role, text: m.text };
+    const fl = filesFor.get(m); if (fl) o.files = fl;
+    else if (m.fileNames && m.fileNames.length) o.text += "\n\n(Earlier files not shown again: " + m.fileNames.join(", ") + ")";
+    return o;
+  });
+}
+
+async function post(path, body) {
+  let res;
+  try {
+    res = await fetch(WORKER_URL + path, { method: "POST", headers: { "Content-Type": "application/json", "X-Access-Key": password }, body: JSON.stringify(body || {}) });
+  } catch { const e = new Error("I could not reach the helper. Check your internet and try again."); throw e; }
+  let data = {}; try { data = await res.json(); } catch {}
+  if (!res.ok) { const e = new Error(data.error || "Something went wrong. Try again."); e.status = res.status; throw e; }
+  return data;
+}
+
+/* ---------- files ---------- */
+$("attach").onclick = () => $("file").click();
+$("file").onchange = async () => {
+  const f = $("file").files[0]; $("file").value = ""; if (!f) return;
+  $("chatErr").textContent = "";
+  try {
+    if (pending.length >= 3) throw new Error("That is enough files for one message. Send this one first.");
+    if (f.type === "application/pdf") {
+      if (f.size > LIMIT_FILE_BYTES) throw new Error("That PDF is too big (over 3 MB). Try a smaller one, or take a photo of the page.");
+      pending.push({ name: f.name, type: f.type, data: await toBase64(f) });
+    } else if (f.type.startsWith("image/")) {
+      pending.push({ name: f.name, type: "image/jpeg", data: await shrink(f) });
+    } else throw new Error("I can read PDFs and photos only.");
+    renderChips();
+  } catch (e) { $("chatErr").textContent = e.message || "I could not read that file."; }
+};
+function toBase64(blob) {
+  return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = () => no(new Error("I could not read that file.")); r.readAsDataURL(blob); });
+}
+async function shrink(file) {   // phone photos are huge; a 1600px JPEG reads just as well
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error("I could not open that picture.")); i.src = url; });
+    const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+    const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    const blob = await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.85));
+    if (!blob || blob.size > LIMIT_FILE_BYTES) throw new Error("That picture is too big. Try a smaller one.");
+    return await toBase64(blob);
+  } finally { URL.revokeObjectURL(url); }
+}
+
+/* ---------- safe text: everything is escaped first, then a few simple marks are turned into tags ---------- */
+function esc(s) { return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function inline(s) {
+  return esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|[\s(])\*([^*\s][^*]*)\*(?=[\s).,!?:;]|$)/g, "$1<em>$2</em>");
+}
+function md(text) {
+  const lines = String(text).replace(/\r/g, "").split("\n"); let out = "", i = 0;
+  while (i < lines.length) {
+    const l = lines[i];
+    if (!l.trim()) { i++; continue; }
+    let m;
+    if ((m = l.match(/^(#{1,4})\s+(.*)$/))) { out += "<h3>" + inline(m[2]) + "</h3>"; i++; continue; }
+    if (/^\s*([-*_])\1{2,}\s*$/.test(l)) { out += "<hr>"; i++; continue; }
+    if (/^\s*[-*•]\s+/.test(l)) { out += "<ul>"; while (i < lines.length && /^\s*[-*•]\s+/.test(lines[i])) { out += "<li>" + inline(lines[i].replace(/^\s*[-*•]\s+/, "")) + "</li>"; i++; } out += "</ul>"; continue; }
+    if (/^\s*\d+[.)]\s+/.test(l)) { out += "<ol>"; while (i < lines.length && /^\s*\d+[.)]\s+/.test(lines[i])) { out += "<li>" + inline(lines[i].replace(/^\s*\d+[.)]\s+/, "")) + "</li>"; i++; } out += "</ol>"; continue; }
+    if (l.includes("|") && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(lines[i + 1])) {
+      const cells = (r) => r.trim().replace(/^\||\|$/g, "").split("|").map((c) => inline(c.trim()));
+      out += "<table><thead><tr>" + cells(l).map((c) => "<th>" + c + "</th>").join("") + "</tr></thead><tbody>"; i += 2;
+      while (i < lines.length && lines[i].includes("|") && lines[i].trim()) { out += "<tr>" + cells(lines[i]).map((c) => "<td>" + c + "</td>").join("") + "</tr>"; i++; }
+      out += "</tbody></table>"; continue;
+    }
+    const para = [];
+    while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|\s*[-*•]\s|\s*\d+[.)]\s)/.test(lines[i])) { para.push(inline(lines[i])); i++; }
+    out += "<p>" + para.join("<br>") + "</p>";
+  }
+  return out;
+}
+
+/* ---------- sign in / out ---------- */
+function signOut() { password = ""; sessionStorage.removeItem("ch_pw"); localStorage.removeItem("ch_pw"); $("pw").value = ""; show("login"); }
+$("signOut").onclick = signOut;
+$("loginForm").onsubmit = async (e) => {
+  e.preventDefault(); $("loginErr").textContent = "";
+  password = $("pw").value;
+  try {
+    await post("/check");
+    sessionStorage.setItem("ch_pw", password);
+    if ($("remember").checked) localStorage.setItem("ch_pw", password);
+    $("pw").value = ""; renderHome();
+  } catch (err) { password = ""; $("loginErr").textContent = err.message; }
+};
+$("back").onclick = () => renderHome();
+$("startOver").onclick = () => {
+  if (!confirm("Start over? This clears this chat from this device.")) return;
+  chats = chats.filter((c) => c !== current); saveChats(); current = null; pending = []; renderHome();
+};
+$("send").onclick = () => send($("box").value);
+$("box").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send($("box").value); } });
+
+/* ---------- start ---------- */
+(async () => {
+  if (!password) return show("login");
+  try { await post("/check"); renderHome(); } catch (e) { if (e.status === 401 || e.status === 429) { password = ""; show("login"); } else renderHome(); }
+})();
+</script>
+<script>
+/* The starfield: slow drift and a soft twinkle. Holds still if the device asks for less motion. */
+(() => {
+  const cv = document.getElementById("stars"), g = cv.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const colors = ["#ffffff", "#ffffff", "#ffffff", "#ffe3a0", "#a9c8ff", "#d9c2ff"];
+  let stars = [], w = 0, h = 0, last = 0;
+  function fit() {
+    const nw = innerWidth, nh = innerHeight;
+    if (nw === w && Math.abs(nh - h) < 120 && nh <= h) return;   // a phone's address bar hiding is not a resize
+    w = nw; h = nh; cv.width = w; cv.height = h;
+    stars = Array.from({ length: Math.min(320, Math.round(w * h / 4200)) }, () => {
+      const near = Math.random();
+      return { x: Math.random() * w, y: Math.random() * h, s: near > .93 ? 3 : near > .65 ? 2 : 1, v: 1.5 + near * 5, p: Math.random() * 6.3, c: colors[Math.floor(Math.random() * colors.length)] };
+    });
+    draw(0, 0);
+  }
+  function draw(t, dt) {
+    g.clearRect(0, 0, w, h);
+    for (const s of stars) {
+      s.x -= s.v * dt; if (s.x < -4) { s.x = w + 2; s.y = Math.random() * h; }
+      g.globalAlpha = .6 + .3 * Math.sin(t / 1400 + s.p); g.fillStyle = s.c;
+      g.fillRect(Math.round(s.x), Math.round(s.y), s.s, s.s);
+    }
+  }
+  function tick(t) {
+    if (!still.matches && t - last > 40) { draw(t, Math.min(.1, (t - last) / 1000)); last = t; }
+    requestAnimationFrame(tick);
+  }
+  addEventListener("resize", fit); fit(); requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
