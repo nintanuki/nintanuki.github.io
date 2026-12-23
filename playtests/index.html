@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mark's Playtests · Frankie's Projects</title>
+<meta name="description" content="Reviews of Frankie's games by Mark, an AI playtester: scores in six categories and what needs fixing.">
+<link rel="icon" type="image/png" href="/logo/logo-64.png">
+<link rel="stylesheet" href="/shell.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Always dark, like the sky behind it. */
+:root{color-scheme:dark;
+  --bg:#04050f;--panel:#161a22;--inner:#1e2430;--ink:#eef1f3;--mute:#a9b3c1;--line:#343c4b;--off:#2d3443;
+  /* one color per category */
+  --teaches:#6aa8ff;--controls:#35d0c0;--clarity:#f2d24b;--depth:#b79cff;--look:#ff85cc;--fun:#ff9d4a;
+  /* one color per issue status */
+  --open:#ff6b5e;--decision:#ece3c4;--fixed:#8fdc5a;
+  /* one color per severity */
+  --small:#8fa0b8;--medium:#d2a679;--large:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:16px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(max-width:860px){html{scroll-padding-top:92px}}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;overflow-wrap:break-word}
+h1,h2,h3,h4,.big{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.15}
+a{color:var(--teaches)}
+a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+main{padding:clamp(20px,4vw,40px) max(3vw,12px)}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2.5vw,24px)}
+h1{font-size:clamp(32px,5vw,48px);margin:0 0 8px}
+h2{font-size:26px;margin:0 0 6px}
+h3{font-size:19px;margin:24px 0 8px}
+p{margin:0 0 8px;max-width:70ch}
+p:last-child{margin-bottom:0}
+.mute{color:var(--mute);font-size:14px}
+
+/* categories */
+.teaches_itself{--c:var(--teaches)}.controls{--c:var(--controls)}.clarity{--c:var(--clarity)}
+.depth{--c:var(--depth)}.look{--c:var(--look)}.fun{--c:var(--fun)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.legend li{background:var(--inner);border-radius:8px;padding:10px 12px;border:2px solid var(--c);border-top-width:6px;font-size:14px;line-height:1.4}
+.legend strong{color:var(--c);display:block;font-size:16px}
+.sc{display:grid;gap:4px;align-content:start}
+.sc .top{display:flex;justify-content:space-between;gap:6px;align-items:baseline;color:var(--c);font-weight:600}
+.sc .top b{font-weight:700;white-space:nowrap}
+.bar{height:8px;border-radius:99px;background:var(--off);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c)}
+
+/* summary board */
+.board{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"who total" "cats cats";gap:10px 14px;align-items:center;
+  background:var(--inner);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);text-decoration:none}
+.row:hover{border-color:var(--ink)}
+.who{grid-area:who}.who strong{display:block;font-size:19px;line-height:1.2}.who span{color:var(--mute);font-size:14px}
+.total{grid-area:total;text-align:right;white-space:nowrap}
+.big{font-size:40px;font-weight:700}
+.of{color:var(--mute);font-size:14px;font-weight:600}
+.cats{grid-area:cats;display:grid;align-items:end;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cats .sc{font-size:12px;line-height:1.25}
+.cats .top{flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:0}
+.cats .bar{height:6px}
+@media(min-width:1180px){
+  .row{grid-template-columns:minmax(0,190px) 118px minmax(0,1fr);grid-template-areas:"who total cats"}
+  .cats{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+
+/* review cards */
+.head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.head .total{flex:none}
+.facts{display:flex;flex-wrap:wrap;gap:6px 8px;margin:8px 0 10px;padding:0;list-style:none;font-size:14px}
+.facts li{background:var(--inner);border-radius:6px;padding:3px 10px}
+blockquote{margin:14px 0 0;padding:12px 16px;background:var(--inner);border-radius:8px;border-left:5px solid var(--ink);font-size:17px}
+blockquote footer{margin-top:4px;color:var(--mute);font-size:14px}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:8px}
+.scores .sc{background:var(--inner);border-radius:8px;border-left:5px solid var(--c);padding:10px 12px}
+.scores p{font-size:14px;line-height:1.45}
+.loved{margin:0;padding-left:20px;max-width:75ch}
+.group h4{display:inline-flex;align-items:center;gap:8px;margin:12px 0 8px;font-size:16px;color:var(--c);border:2px solid var(--c);border-radius:99px;padding:4px 14px}
+.open{--c:var(--open)}.decision{--c:var(--decision)}.fixed{--c:var(--fixed)}
+.issues{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.issue{background:var(--inner);border-radius:8px;border-left:5px solid var(--c);padding:10px 14px}
+.issue .t{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:4px}
+.issue .t strong{font-size:16px}
+.sev{font-size:13px;font-weight:700;border-radius:4px;padding:0 8px;background:var(--s);color:#10131a;white-space:nowrap}
+.sev.small{--s:var(--small)}.sev.medium{--s:var(--medium)}.sev.large{--s:var(--large)}
+.kind{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 8px}
+.issue p{font-size:15px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px;align-items:start}
+figure{margin:0;background:var(--inner);border-radius:8px;padding:8px}
+figure a{display:flex;align-items:center;justify-content:center;height:300px;background:#0b0e14;border-radius:6px}
+figure img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+figure img.pixel{width:100%;height:100%;image-rendering:pixelated}
+figcaption{margin-top:6px;font-size:14px;color:var(--mute)}
+.backlink{margin-top:18px;font-size:14px}
+#reviews{margin:0;width:100%}
+</style>
+</head>
+<body>
+<script src="/shell.js"></script>
+<main>
+<div class="wrap">
+  <header class="panel">
+    <h1>Mark's Playtests</h1>
+    <p>Mark plays each of Frankie's games blind, thinks out loud, then scores it and lists what needs fixing. Mark is an AI playtester, not a real person, and each score is for the build he played on that date.</p>
+    <p class="mute" id="updated"></p>
+  </header>
+
+  <section class="panel" aria-labelledby="h-legend">
+    <h2 id="h-legend">What the six scores mean</h2>
+    <p class="mute">Each category is scored from 0 to 10, and keeps the same color everywhere on this page.</p>
+    <ul class="legend" id="legend"></ul>
+  </section>
+
+  <section class="panel" aria-labelledby="h-board">
+    <h2 id="h-board">All games</h2>
+    <p class="mute">Highest overall score first. Pick a game to read its review.</p>
+    <ol class="board" id="board"></ol>
+  </section>
+
+  <div class="wrap" id="reviews"></div>
+
+  <footer class="panel">
+    <p class="mute">How the playtests are done: Mark starts each game knowing nothing about it, sees only screenshots of the screen, and never sees the code.</p>
+    <noscript><p>The reviews need JavaScript to show.</p></noscript>
+  </footer>
+</div>
+</main>
+<script src="/sky.js"></script>
+<script src="/playtests/data.js"></script>
+<script>
+(function () {
+  const CATS = [
+    ["teaches_itself", "Teaches itself", "Could he learn it from the screen alone?"],
+    ["controls", "Controls", "Does an input do what he meant, every time?"],
+    ["clarity", "Clarity", "Can he tell what is happening, what is legal, and why something was refused?"],
+    ["depth", "Depth", "Real decisions, and reasons to play again."],
+    ["look", "Look", "Art, layout, readability."],
+    ["fun", "Fun", "Did he want to keep playing?"],
+  ];
+  const GROUPS = [["open", "Still open", "●"], ["decision", "Waits on a decision", "?"], ["fixed", "Fixed since he played", "✓"]];
+  const SEVS = { small: "▪ Small", medium: "▪▪ Medium", large: "▪▪▪ Large" };
+  const KINDS = { bug: "Bug", design: "Design", unclear: "Unclear" };
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const list = (v) => Array.isArray(v) ? v : [];
+  const num = (v) => typeof v === "number" && isFinite(v) ? Math.max(0, Math.min(10, v)) : null;
+  const safeUrl = (u) => typeof u === "string" && /^(https?:\/\/|\/|\.)/.test(u) ? u : "";
+  const date = (s) => {
+    const d = new Date(s + "T00:00:00Z");
+    return s && !isNaN(d) ? d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : esc(s);
+  };
+
+  $("legend").innerHTML = CATS.map(([k, name, means]) =>
+    `<li class="${k}"><strong>${name}</strong>${means}</li>`).join("");
+
+  const data = window.PLAYTESTS || {};
+  const games = list(data.games).filter(Boolean).slice().sort((a, b) =>
+    (num(b.overall) ?? -1) - (num(a.overall) ?? -1) || String(a.game).localeCompare(String(b.game)));
+  if (data.updated) $("updated").textContent = "Last updated " + date(data.updated) + ".";
+  if (!games.length) { $("board").innerHTML = "<li>No reviews yet.</li>"; return; }
+  const ids = games.map((g, i) => String(g.slug || "game-" + i).replace(/[^\w-]/g, "-"));
+
+  // tag is "span" inside the board's links, where only inline elements belong.
+  function score(g, [k, name], note, tag) {
+    const v = num((g.scores || {})[k]);
+    const text = v == null ? "not scored" : `${v}/10`;
+    return `<${tag} class="sc ${k}"><span class="top"><span>${name}</span> <b>${text}</b></span>` +
+      `<${tag} class="bar" aria-hidden="true"><i style="display:block;width:${(v || 0) * 10}%"></i></${tag}>` +
+      (note ? `<p>${esc(note)}</p>` : "") + `</${tag}>`;
+  }
+  function total(g) {
+    const v = num(g.overall);
+    return `<span class="total"><span class="of">Overall </span><span class="big">${v == null ? "?" : v}</span><span class="of">/10</span></span>`;
+  }
+
+  $("board").innerHTML = games.map((g, i) =>
+    `<li><a class="row" href="#${ids[i]}"><span class="who"><strong>${esc(g.game)}</strong><span>${esc(g.kind)}</span></span>` +
+    total(g) + `<span class="cats">${CATS.map((c) => score(g, c, "", "span")).join("")}</span></a></li>`).join("");
+
+  function issue(x) {
+    const sev = SEVS[x.severity];
+    return `<li class="issue"><div class="t"><strong>${esc(x.title)}</strong>` +
+      (sev ? `<span class="sev ${x.severity}">${sev}</span>` : "") +
+      (x.kind ? `<span class="kind">${esc(KINDS[x.kind] || x.kind)}</span>` : "") + `</div>` +
+      (x.what ? `<p>${esc(x.what)}</p>` : "") +
+      (x.suggestion ? `<p><b>Try:</b> ${esc(x.suggestion)}</p>` : "") +
+      (x.status_note ? `<p class="mute">${esc(x.status_note)}</p>` : "") + `</li>`;
+  }
+
+  function needs(g) {
+    const all = list(g.issues);
+    // An unknown status counts as open, so nothing drops off the page.
+    const statusOf = (x) => x.status === "fixed" || x.status === "decision" ? x.status : "open";
+    const out = GROUPS.map(([key, name, mark]) => {
+      const mine = all.filter((x) => statusOf(x) === key);
+      return mine.length ? `<div class="group ${key}"><h4><span aria-hidden="true">${mark}</span>${name} (${mine.length})</h4>` +
+        `<ul class="issues">${mine.map(issue).join("")}</ul></div>` : "";
+    }).join("");
+    return out || `<p class="mute">Nothing listed.</p>`;
+  }
+
+  $("reviews").innerHTML = games.map((g, i) => {
+    const link = safeUrl(g.link);
+    const loved = list(g.loved);
+    const shots = list(g.shots).filter((s) => s && safeUrl(s.src));
+    const notes = g.score_notes || {};
+    const facts = [
+      g.build ? "Build: " + esc(g.build) : "",
+      link ? `<a href="${esc(link)}">Play ${esc(g.game)}</a>` : (g.where ? "Where: " + esc(g.where) : ""),
+      g.episode != null ? "Episode " + esc(g.episode) : "",
+      g.date ? "Played " + date(g.date) : "",
+    ].filter(Boolean);
+    return `<article class="panel" id="${ids[i]}" aria-labelledby="${ids[i]}-h">` +
+      `<div class="head"><div><h2 id="${ids[i]}-h">${esc(g.game)}</h2><p class="mute">${esc(g.kind)}</p></div>${total(g)}</div>` +
+      `<ul class="facts">${facts.map((f) => `<li>${f}</li>`).join("")}</ul>` +
+      (g.played ? `<p>${esc(g.played)}</p>` : "") +
+      (g.verdict ? `<blockquote><p>${esc(g.verdict)}</p><footer>Mark</footer></blockquote>` : "") +
+      `<h3>Scores</h3><div class="scores">${CATS.map((c) => score(g, c, notes[c[0]], "div")).join("")}</div>` +
+      (loved.length ? `<h3>What he loved</h3><ul class="loved">${loved.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : "") +
+      `<h3>What needs work</h3>${needs(g)}` +
+      (shots.length ? `<h3>Screenshots</h3><div class="shots">${shots.map((s) =>
+        `<figure><a href="${esc(s.src)}" target="_blank" rel="noopener"><img src="${esc(s.src)}" loading="lazy" alt="${esc(g.game)} screenshot: ${esc(s.caption || "no caption")}"></a>` +
+        (s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : "") + `</figure>`).join("")}</div>` : "") +
+      `<p class="backlink"><a href="#h-board">Back to all games</a></p></article>`;
+  }).join("");
+
+  // Small pictures are pixel art: scale them with hard edges.
+  document.querySelectorAll(".shots img").forEach((img) => {
+    const check = () => { if (img.naturalWidth && img.naturalWidth <= 700 && img.naturalHeight <= 500) img.classList.add("pixel"); };
+    if (img.complete) check(); else img.addEventListener("load", check);
+  });
+
+  // The cards are drawn after the page loads, so follow a #game link by hand.
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+})();
+</script>
+</body>
+</html>
