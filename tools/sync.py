@@ -15,6 +15,7 @@ import datetime
 import os
 import re
 import shutil
+import socket
 import subprocess
 import sys
 
@@ -31,7 +32,8 @@ NAME_CHECK = ""
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATUS_FILE = os.path.join(REPO, "_sync-status.txt")
 LOG_FILE = os.path.join(REPO, "_sync.log")
-MACHINE = os.environ.get("COMPUTERNAME", "unknown")
+# Windows sets COMPUTERNAME. Linux does not, so there it is the host name plus -LINUX: falkor has both.
+MACHINE = os.environ.get("COMPUTERNAME") or socket.gethostname().split(".")[0].upper() + "-LINUX"
 NOW = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
