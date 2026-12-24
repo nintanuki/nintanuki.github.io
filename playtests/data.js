@@ -1,6 +1,6 @@
 // Mark's playtest reviews. Edit this file to change the page.
 window.PLAYTESTS = {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "games": [
   {
    "slug": "dungeon-digger",
@@ -236,8 +236,8 @@ window.PLAYTESTS = {
      "kind": "design",
      "severity": "small",
      "suggestion": "Let ants pass each other or widen busy tunnels, so it doesn't look stuck.",
-     "status": "open",
-     "status_note": "Ants don't collide; they all follow the same one-cell-wide shortest line through the tunnels, so busy stretches draw as a solid queue (the known tunnel jam); fixing it means changing how ants move."
+     "status": "fixed",
+     "status_note": "Ants never collided; they all walked the exact middle of the tunnel, so a busy stretch drew as one solid line. Each ant now keeps a little to its right, so ants going opposite ways pass in two lanes (12/24). Fixed in the game's code; the version on this site is still the older one."
     },
     {
      "title": "Catching on edges at the entrance",
@@ -343,8 +343,8 @@ window.PLAYTESTS = {
      "kind": "design",
      "severity": "medium",
      "suggestion": "Have it weigh how many squares its queens can still reach, or offer a harder level. It gives a reason to play again.",
-     "status": "open",
-     "status_note": "The computer picks random legal moves; a smarter opponent is already planned and was not attempted."
+     "status": "fixed",
+     "status_note": "The computer picked random legal moves. It now looks one move ahead and weighs how many squares each side's queens can still reach (12/24). Fixed in the game's code; the browser version on this site still has the random opponent until it is rebuilt."
     },
     {
      "title": "Refused presses give no feedback",
@@ -473,8 +473,8 @@ window.PLAYTESTS = {
      "kind": "bug",
      "severity": "medium",
      "suggestion": "Refuse the built-in name and ask before reusing an existing name, so a student can't grab a dead look-alike or lose a part. I did not test what overwriting a saved name does.",
-     "status": "open",
-     "status_note": "A student can still name a part NAND or reuse a name, and reusing a name silently replaces the library part; the choice is whether to refuse, warn, or allow it."
+     "status": "fixed",
+     "status_note": "SAVE now refuses a built-in name like NAND and a name that is already in the library (12/24). Fixed in the game's code; the browser version on this site still allows it until it is rebuilt."
     },
     {
      "title": "Refusals and swaps are silent",
@@ -950,8 +950,8 @@ window.PLAYTESTS = {
      "kind": "unclear",
      "severity": "small",
      "suggestion": "If repellent removes it from view, say so; if it's hidden under another symbol, draw the monster on top, so the player can trust the map.",
-     "status": "open",
-     "status_note": "The exit (and in cheat mode the key) is drawn on top of the monster and player, so a monster on the exit is invisible; this is already on your TODO and needs a choice of which symbol wins."
+     "status": "fixed",
+     "status_note": "The exit was drawn on top of the monster, so a monster standing on the exit was invisible. The monster and the player are now drawn last, and the torch legend says when the figure is standing on the exit (12/24)."
     },
     {
      "title": "Missing word in the map legend",
