@@ -21,6 +21,7 @@ OTHER_REPOS = {"/ants/": "ants", "/games/": "games", "/nuitai/": "nuitai"}
 STANDALONE = {
     "odin-landing-page/": "a course project with its own look",
     "odin-recipes/": "a course project with its own look",
+    "ask-data/": "a standalone page, hidden from search engines",
     "Skills.html": "a sheet made by the workspace's tools/spellsheet.py",
 }
 SHELL = {
