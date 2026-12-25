@@ -8,7 +8,7 @@ specific to this repo. `PHILOSOPHY.md` outranks both of the rule files below.
 | File | What it is |
 |---|---|
 | `PHILOSOPHY.md` | Why the repo exists and how to weigh the rules. |
-| `STATUS.md` | What the site is right now and Frankie's calls about it. |
+| `STATUS.md` | What the site is right now. Public, so facts about the site only. |
 | `HANDOFF.md` | The last session and what is next. Rewritten at clock out. |
 | `TODO.md` | Things Frankie asked to keep on the list. |
 | `index.html` | The front page. |
@@ -28,17 +28,19 @@ specific to this repo. `PHILOSOPHY.md` outranks both of the rule files below.
 | `docs/thinking-out-loud/voice.md` in `claude-workspace` | Frankie's essay voice. Read all of it before writing or editing a word of his text. Reference files for the essays are in the same folder. |
 | `inbox/` | What Frankie drops in. Never syncs (public repo). Filed and emptied at clock in or out. |
 | `outbox/` | Finished things that have to leave the repo. Empty is normal. |
-| `archive/` | Old handoffs. |
+| `docs/website/` in the private workspace repo | Frankie's calls about the site and the essays, and the old handoffs. |
 
 ## Rules for every session
 
-1. Read `HANDOFF.md`, then `STATUS.md`, at clock in.
+1. Read `HANDOFF.md`, `STATUS.md`, then `docs/website/STATUS.md` in the private workspace repo, at clock in.
 2. A push here is live on the web. Check the page in the browser pane before
    any change to it is committed.
 3. Nothing private in any file, ever (`PHILOSOPHY.md`). Before a commit, look at what is going in.
 4. A project card links only to a page that exists and that Frankie means to share. A Pages site is
    public even from a private repo.
-5. Frankie's calls go in `STATUS.md` with the date. Claude's choices are labeled as Claude's.
+5. Frankie's calls go in the private workspace repo's `docs/website/STATUS.md` with the date, and so do quotes
+   and anything about him or people he knows. Claude's choices are labeled as Claude's. If that repo
+   can't be reached, tell him instead of writing it here.
 
 ## How rules get added
 

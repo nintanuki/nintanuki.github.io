@@ -5,7 +5,8 @@ description: "Start of a work session in nintanuki.github.io, Frankie's public w
 
 # Clock in (nintanuki.github.io)
 
-1. Check the time (root rule 6) and read `HANDOFF.md`, then `STATUS.md`.
+1. Check the time (root rule 6) and read `HANDOFF.md`, `STATUS.md`, then
+   `docs/website/STATUS.md` in the private workspace repo (the folder above this one).
 2. Read `_sync-status.txt` if it exists (see `rules/machines.md`). Say nothing about it to Frankie
    unless he has to act.
 3. Look in `inbox/`. File anything there where it belongs (`inbox/README.md` has the table), then

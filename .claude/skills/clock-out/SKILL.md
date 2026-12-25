@@ -9,8 +9,10 @@ description: "End of a work session in nintanuki.github.io, Frankie's public web
    the repo goes in `outbox/`.
 2. If the page changed, open `nintanuki.github.io` after the push and check it in the browser pane.
 3. Look at every file going into the commit: nothing private (`PHILOSOPHY.md`).
-4. Rewrite `HANDOFF.md` with the date and time in its heading, and update `STATUS.md` if a call
-   was made. Move the old handoff to `archive/` if it holds anything the new one drops.
+4. Rewrite `HANDOFF.md` with the date and time in its heading, and update `STATUS.md` if the site
+   changed. Both are public: facts about the site only. Frankie's calls and quotes go in
+   `docs/website/STATUS.md` in the private workspace repo (the folder above this one). If the old
+   handoff holds anything the new one drops, move it to `docs/website/archive/` there.
    Before writing it, ask: was a rule added or broken this session that a script could check or
    do instead? If so, that's the clock-out suggestion, and it goes in the handoff (Frankie, 12/10).
    A script never forgets; a paragraph can.
