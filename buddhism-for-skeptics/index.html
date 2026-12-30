@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Buddhism for Skeptics · Frankie's Projects</title>
+  <link rel="icon" type="image/png" href="/logo/logo-64.png">
+  <link rel="stylesheet" href="/shell.css">
+  <link rel="stylesheet" href="/guide.css">
+  <style>
+    /* Only what this page adds to guide.css: the intro card, section titles and resource cards. */
+    .hero { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem; margin-bottom: 2rem; }
+    .hero h1, .hero .sub { text-shadow: none; }
+    .hero .sub { color: var(--text); max-width: none; margin-bottom: 0; }
+    .shelf { margin: 0 0 2.4rem; }
+    /* Section titles get a solid card too, so clouds never run behind the words. */
+    .title { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 0.7rem 1.3rem; margin-bottom: 1rem; }
+    .title h2 { font-size: 1.6rem; }
+    .title p { margin: 0.2rem 0 0; }
+    .res {
+      display: grid; grid-template-columns: 150px minmax(0, 1fr); grid-template-rows: auto 1fr;
+      grid-template-areas: "art head" "art body"; column-gap: 1.3rem; align-items: start;
+      background: var(--card); border: 1px solid var(--border); border-left: 7px solid var(--c);
+      border-radius: 12px; padding: 1.2rem 1.3rem; margin: 0 0 1.2rem;
+    }
+    .art { grid-area: art; }
+    .art img { display: block; width: 100%; height: auto; border-radius: 4px; }
+    .head { grid-area: head; }
+    .body { grid-area: body; }
+    .kind { display: inline-block; background: var(--c); color: var(--card); font-weight: 700; font-size: 0.85rem; padding: 0 0.7rem; border-radius: 99px; }
+    .res h3 { font-size: 1.4rem; margin: 0.45rem 0 0.1rem; }
+    .by { margin: 0; color: var(--muted); font-size: 1rem; }
+    .body p { margin: 0.7rem 0 0; }
+    .take { margin-top: 0.9rem; background: #12151c; border-left: 4px solid var(--c); border-radius: 0 10px 10px 0; padding: 0.6rem 0.9rem; }
+    .take b { color: var(--c); font-size: 0.95rem; }
+    .take p { margin: 0.1rem 0 0; }
+    .go { display: inline-block; margin-top: 0.9rem; font-weight: 600; }
+    .res.small { grid-template-columns: 96px minmax(0, 1fr); font-size: 1rem; }
+    .res.small h3 { font-size: 1.2rem; }
+    .res.ph { border-style: dashed; border-width: 2px 2px 2px 7px; border-color: var(--c); }
+    .todo { color: var(--muted); font-size: 0.95rem; }
+    .wip { margin: 1rem 0 0; border: 2px dashed var(--gold, #ffc83d); border-radius: 10px; padding: 0.6rem 0.9rem; }
+    .watts { background: var(--card); border: 1px solid var(--border); border-left: 7px solid var(--teal); border-radius: 12px; padding: 1.2rem 1.3rem; }
+    .watts h2 { font-size: 1.4rem; color: var(--teal); }
+    .watts p { margin: 0.8rem 0 0; }
+    .watts .slot { border: 2px dashed var(--teal); border-radius: 10px; padding: 0.6rem 0.9rem; color: var(--muted); }
+    @media (max-width: 600px) {
+      .res, .res.small { grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto auto; grid-template-areas: "art head" "body body"; column-gap: 0.9rem; padding: 1rem; border-left-width: 5px; }
+      .res.small { grid-template-columns: 72px minmax(0, 1fr); }
+      .res h3 { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+<script src="/shell.js"></script>
+<main>
+
+<header class="hero">
+  <h1>Buddhism for Skeptics</h1>
+  <p class="sub">These are the books, videos and talks that helped me get into Buddhism without having to believe in anything supernatural.</p>
+  <p class="wip"><b>Under construction.</b> I'm still working on this page.</p>
+</header>
+
+<section class="shelf">
+  <div class="title"><h2>Start here</h2></div>
+  <article class="res" style="--c:var(--sky)">
+    <div class="art"><img src="confession.jpg" alt="Cover of Confession of a Buddhist Atheist" width="320" height="495"></div>
+    <div class="head"><span class="kind">Book</span><h3>Confession of a Buddhist Atheist</h3><p class="by">Stephen Batchelor (2010)</p></div>
+    <div class="body">
+      <p>A memoir by a former monk who trained in the Tibetan and Korean Zen traditions, then gave up his robes. He explains why he stopped believing in things like rebirth, and he goes back to the early texts to look for the Buddha as a real person.</p>
+      <div class="take"><b>My take</b><p>This is the book that made me realize it’s OK to embrace Buddhism without believing in the magic stuff.</p></div>
+      <a class="go" href="https://www.penguinrandomhouse.com/books/9466/confession-of-a-buddhist-atheist-by-stephen-batchelor/">See the book at the publisher</a>
+    </div>
+  </article>
+  <article class="res" style="--c:var(--coral)">
+    <div class="art"><img src="secular-buddhism.jpg" alt="Secular Buddhism channel picture, a brushed circle" width="320" height="320"></div>
+    <div class="head"><span class="kind">Video</span><h3>Secular Buddhism</h3><p class="by">Noah Rasheta, on YouTube</p></div>
+    <div class="body">
+      <p>Episodes of Rasheta’s Secular Buddhism podcast, posted as videos. Each one explains a Buddhist idea in everyday language.</p>
+      <div class="take"><b>My take</b><p>Great neutral explanations, in small pieces.</p></div>
+      <a class="go" href="https://www.youtube.com/@Secularbuddhism">Watch on YouTube</a>
+    </div>
+  </article>
+  <article class="res" style="--c:var(--sun)">
+    <div class="art"><img src="great-courses.jpg" alt="Cover of The Great Courses: Buddhism" width="320" height="425"></div>
+    <div class="head"><span class="kind">Course</span><h3>Buddhism</h3><p class="by">The Great Courses, Malcolm David Eckel</p></div>
+    <div class="body">
+      <p>24 lectures of about half an hour each by a Boston University religion professor. They cover the Buddha’s life, the main teachings, and how Buddhism changed as it spread across Asia.</p>
+      <div class="take"><b>My take</b><p>A good academic explanation.</p></div>
+      <a class="go" href="https://shop.thegreatcourses.com/buddhism">See the course at The Great Courses</a>
+    </div>
+  </article>
+  <article class="res ph" style="--c:var(--grape)">
+    <div class="art"><img class="ai" src="moon.svg" alt="Placeholder drawing of a finger pointing at the moon" width="150" height="150"></div>
+    <div class="head"><span class="kind">Podcast</span><h3>A Zen podcast</h3></div>
+    <div class="body">
+      
+      <div class="take"><b>My take</b><p>A good introduction to Zen.</p></div>
+      <p class="todo">Under construction. The name and link are coming.</p>
+    </div>
+  </article>
+  <article class="res" style="--c:var(--sky)">
+    <div class="art"><img src="heart.jpg" alt="Cover of The Heart of the Buddha’s Teaching" width="308" height="475"></div>
+    <div class="head"><span class="kind">Book</span><h3>The Heart of the Buddha’s Teaching</h3><p class="by">Thich Nhat Hanh (1998)</p></div>
+    <div class="body">
+      <p>A Vietnamese Zen teacher explains the core ideas one at a time, including the Four Noble Truths and the Noble Eightfold Path, and how to use them in daily life.</p>
+      <div class="take"><b>My take</b><p>This is the book that converted me.</p></div>
+      <a class="go" href="https://www.penguinrandomhouse.com/books/74750/the-heart-of-the-buddhas-teaching-by-thich-nhat-hanh/">See the book at the publisher</a>
+    </div>
+  </article>
+  <article class="res" style="--c:var(--sky)">
+    <div class="art"><img src="dhammapada.jpg" alt="Cover of The Dhammapada, translated by Eknath Easwaran" width="249" height="400"></div>
+    <div class="head"><span class="kind">Book</span><h3>The Dhammapada</h3><p class="by">Translated by Eknath Easwaran</p></div>
+    <div class="body">
+      <p>A short collection of verses traditionally attributed to the Buddha, grouped by topic. Easwaran’s introduction and chapter notes give the background.</p>
+      <div class="take"><b>My take</b><p>Sayings of the Buddha himself.</p></div>
+      <a class="go" href="https://www.bmcm.org/store/the-dhammapada/">See the book at the publisher</a>
+    </div>
+  </article>
+</section>
+
+<section class="shelf">
+  <div class="title"><h2>Save for later</h2></div>
+  <article class="res" style="--c:var(--sky)">
+    <div class="art"><img src="zen-mind.jpg" alt="Cover of Zen Mind, Beginner’s Mind" width="255" height="400"></div>
+    <div class="head"><span class="kind">Book</span><h3>Zen Mind, Beginner’s Mind</h3><p class="by">Shunryu Suzuki (1970)</p></div>
+    <div class="body">
+      <p>Short talks by the Zen teacher who founded the San Francisco Zen Center, about how to sit in meditation and what attitude to bring to it.</p>
+      <div class="take"><b>My take</b><p>I recommend it, but not as the first thing you read. It’s not really for beginners, even with that title.</p></div>
+      <a class="go" href="https://www.shambhala.com/products/zen-mind-beginners-mind-50th-anniversary-edition">See the book at the publisher</a>
+    </div>
+  </article>
+</section>
+
+<section class="shelf">
+  <div class="title"><h2>On my list</h2><p>I haven’t read these yet, but I’ve heard good things.</p></div>
+  <article class="res small" style="--c:var(--sky)">
+    <div class="art"><img src="why-buddhism.jpg" alt="Cover of Why Buddhism Is True" width="320" height="494"></div>
+    <div class="head"><span class="kind">Book</span><h3>Why Buddhism Is True</h3><p class="by">Robert Wright (2017)</p></div>
+    <div class="body">
+      <p>Wright uses evolutionary psychology and modern brain science to argue that Buddhism is right about why people suffer and how meditation helps.</p>
+      
+      <a class="go" href="https://www.simonandschuster.com/books/Why-Buddhism-is-True/Robert-Wright/9781439195468">See the book at the publisher</a>
+    </div>
+  </article>
+  <article class="res small" style="--c:var(--sky)">
+    <div class="art"><img src="without-beliefs.jpg" alt="Cover of Buddhism Without Beliefs" width="280" height="475"></div>
+    <div class="head"><span class="kind">Book</span><h3>Buddhism Without Beliefs</h3><p class="by">Stephen Batchelor (1997)</p></div>
+    <div class="body">
+      <p>A short book that treats Buddhism as something you practice, not a set of beliefs you have to accept.</p>
+      
+      <a class="go" href="https://www.penguinrandomhouse.com/books/348402/buddhism-without-beliefs-by-stephen-batchelor/9781573226561/">See the book at the publisher</a>
+    </div>
+  </article>
+</section>
+
+<section class="watts">
+  <h2>A note on Alan Watts</h2>
+  <p>I like Alan Watts, but skip his book <cite>The Way of Zen</cite> if you don’t want to get confused. He does have a good lecture, and it’s mostly good for explaining what koans are for.</p>
+  <p>A koan is a short story or question that Zen teachers give students, like “What is the sound of one hand clapping?”</p>
+  <p class="slot">Under construction. The lecture's title and link are coming.</p>
+</section>
+
+</main>
+<script src="/sky.js"></script>
+</body>
+</html>
