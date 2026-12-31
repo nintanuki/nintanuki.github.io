@@ -16,6 +16,7 @@ repo, `docs/website/STATUS.md`. Read that one before changing a page's words, lo
 | `/app-scoreboard/` | Which apps are worth keeping. Always dark. |
 | `/build-apps-safely/` | A security checklist for anyone building an app with AI |
 | `/ask-data/` | Stands alone on purpose; it doesn't load the site shell. |
+| `/buddhism-for-skeptics/` | Books and talks on Buddhism without the supernatural. Unlisted (`noindex`, not in the menu or What's new). |
 | `/credits/` | Credits and legal |
 
 Playtests, the scoreboard and the checklist aren't in the sidebar menu. Ants, Games and Worldbuilding in
