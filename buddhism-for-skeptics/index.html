@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Buddhism for Skeptics · Frankie's Projects</title>
+  <title>☸️ Buddhism for Skeptics 🔬 · Frankie's Projects</title>
   <link rel="icon" type="image/png" href="/logo/logo-64.png">
   <link rel="stylesheet" href="/shell.css">
   <link rel="stylesheet" href="/guide.css">
@@ -42,9 +42,15 @@
     .warn h2 { font-size: 1.4rem; color: var(--orange, #ff9f5a); }
     .warn p { margin: 0.8rem 0 0; }
     .watts { background: var(--card); border: 1px solid var(--border); border-left: 7px solid var(--teal); border-radius: 12px; padding: 1.2rem 1.3rem; }
+    .watts { display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 1.3rem; }
+    .watts figure { margin: 0; }
+    .watts img { display: block; width: 100%; height: auto; border-radius: 4px; }
+    .watts figcaption { margin-top: 0.4rem; color: var(--muted); font-size: 0.85rem; line-height: 1.4; }
     .watts h3 { font-size: 1.4rem; color: var(--teal); }
     .watts p { margin: 0.8rem 0 0; }
     @media (max-width: 600px) {
+      .watts { display: block; }
+      .watts figure { float: left; width: 120px; margin: 0.3rem 1rem 0.4rem 0; }
       .res, .res.small { grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto auto; grid-template-areas: "art head" "body body"; column-gap: 0.9rem; padding: 1rem; border-left-width: 5px; }
       .res.small { grid-template-columns: 72px minmax(0, 1fr); }
       .res h3 { font-size: 1.2rem; }
@@ -56,7 +62,7 @@
 <main>
 
 <header class="hero">
-  <h1>Buddhism for Skeptics</h1>
+  <h1><span aria-hidden="true">☸️</span> Buddhism for Skeptics <span aria-hidden="true">🔬</span></h1>
   <p class="sub">These are the books, videos and talks that helped me get into Buddhism without having to believe in anything supernatural.</p>
 </header>
 
@@ -126,11 +132,14 @@
     </div>
   </article>
   <div class="watts">
+    <figure><img src="alan-watts.jpg" alt="Alan Watts in a graduation cap and gown" width="294" height="401"><figcaption>Alan Watts in 1958, receiving an honorary doctorate. <a href="https://commons.wikimedia.org/wiki/File:Alan_Watts_UVM_15_June_1958_Hon._D.D_(cropped).jpg">Photo: University of Vermont, public domain</a></figcaption></figure>
+    <div>
     <h3>A note on Alan Watts</h3>
     <p>I like Alan Watts, but skip his book <cite>The Way of Zen</cite> if you don’t want to get confused. He does have a good lecture on Zen, and it includes a helpful explanation of what koans are for.</p>
     <p>A koan is a short story or question that Zen teachers give students, like “What is the sound of one hand clapping?”</p>
     <p><b>Eco Zen</b>, 53 minutes. The part about koans starts around 45 minutes in.</p>
     <a class="go" href="https://www.youtube.com/watch?v=Dxjjh1Jyup8">Watch on YouTube</a>
+  </div>
   </div>
 </section>
 
